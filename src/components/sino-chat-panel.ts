@@ -1,3 +1,4 @@
+import { characterCount, INPUT_CHARACTER_LIMIT, inputLimitMessage, validateInput } from '../lib/text-policy.mjs';
 /**
  * Zero-dependency lazy-loaded Sino Trade Link Customer Assistant Panel.
  * Uses only pure DOM manipulation (no React bundle overhead), calls signed /api/chat proxy,
@@ -17,7 +18,7 @@ interface SupplierCard {
 }
 
 const WELCOME: Record<string, string> = {
-  en: 'Hello! Ask me to search 27,706+ listed Yiwu & China suppliers, filter direct factories, explain OEM/ODM, samples, booth verification, or structure your sourcing brief.',
+  en: 'Hi! Looking for a product or supplier in China? Tell me what you need, and I can help you get started.',
   es: '¡Hola! Puedo buscar entre 27,706 proveedores en Yiwu y China, orientar sobre OEM/ODM, muestras y verificación de puestos, o preparar su solicitud.',
   pt: 'Olá! Posso pesquisar entre 27.706 fornecedores em Yiwu e China, apoiar OEM/ODM, amostras e verificação, ou montar seu resumo.',
   fr: 'Bonjour ! Je peux rechercher parmi 27 706 fournisseurs à Yiwu et en Chine, vous guider pour l’OEM/ODM, les échantillons et préparer votre brief.',
@@ -201,7 +202,6 @@ export function mountSinoChatPanel(
     'flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#075E54]'
   );
   input.type = 'text';
-  input.maxLength = 900;
   input.placeholder = 'Products, material, quantity, destination...';
   input.setAttribute('aria-label', 'Message Sino Trade Link assistant');
   const sendBtn = el(
@@ -213,6 +213,17 @@ export function mountSinoChatPanel(
   input.disabled = limitReached;
   sendBtn.disabled = limitReached;
   form.append(input, sendBtn);
+  const characterStatus = el('div', '', '0/900');
+  characterStatus.style.cssText = 'padding:2px 12px 6px;font-size:11px;color:#64748b';
+  characterStatus.setAttribute('aria-live', 'polite');
+  function updateCharacterStatus() {
+    const count = characterCount(input.value);
+    characterStatus.textContent = count > INPUT_CHARACTER_LIMIT
+      ? `${count}/900 — ${inputLimitMessage(lang)}` : `${count}/900`;
+    characterStatus.style.color = count > INPUT_CHARACTER_LIMIT ? '#b91c1c' : '#64748b';
+    sendBtn.disabled = loading || limitReached || count > INPUT_CHARACTER_LIMIT;
+  }
+  input.addEventListener('input', updateCharacterStatus);
 
   function syncSessionUi(rem: number, reached: boolean) {
     remainingMessages = reached ? 0 : rem;
@@ -236,10 +247,12 @@ export function mountSinoChatPanel(
     e.preventDefault();
     const text = input.value.trim();
     if (!text || loading || limitReached) return;
+    if (validateInput(input.value, lang)) { updateCharacterStatus(); return; }
     const retry = pending?.text === text;
     const requestId = retry ? pending!.requestId : crypto.randomUUID();
     pending = { text, requestId };
     input.value = '';
+    updateCharacterStatus();
     if (!retry) addMessage(text, true);
     loading = true;
     sendBtn.disabled = true;
@@ -307,10 +320,10 @@ export function mountSinoChatPanel(
       addMessage('Assistant is temporarily unavailable. Browse /directory or message WhatsApp +86 134 8272 5985 above.', false);
     } finally {
       loading = false;
-      sendBtn.disabled = limitReached;
+      updateCharacterStatus();
     }
   };
 
-  aside.append(header, bar, stream, draftSummary, form);
+  aside.append(header, bar, stream, draftSummary, form, characterStatus);
   root.replaceChildren(aside);
 }

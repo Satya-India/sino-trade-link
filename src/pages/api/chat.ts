@@ -1,3 +1,4 @@
+import { readBoundedBody, validateInput, INPUT_CHARACTER_LIMIT } from '../../lib/text-policy.mjs';
 /**
  * Drop-in Astro Server Proxy for Sino Trade Link: src/pages/api/chat.ts
  * Signs X-Project-Context v2 server-side + binds tamper-resistant HttpOnly session cookie (_mcb_sid)
@@ -71,10 +72,9 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const rawBody = await request.text();
-  if (rawBody.length > 8192) {
-    return new Response(JSON.stringify({ error: 'Payload too large' }), { status: 413 });
-  }
+  let rawBody: string;
+  try { rawBody = await readBoundedBody(request); }
+  catch { return Response.json({ error: 'Payload too large' }, { status: 413, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }); }
 
   let parsed: Record<string, unknown>;
   try {
@@ -85,6 +85,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   const sess = await resolveSignedSessionCookie(secret, request.headers.get('Cookie') || '');
   const isHandoverClick = parsed?.action === 'handover-click';
+  const inputError = isHandoverClick ? null : validateInput(parsed?.message, typeof parsed?.locale === 'string' ? parsed.locale : 'en');
+  if (inputError) return Response.json({ error: inputError, reason: 'INVALID_MESSAGE', inputCharacterLimit: INPUT_CHARACTER_LIMIT }, { status: 400, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
   const upstreamPath = isHandoverClick ? '/api/chat/handover-click' : '/api/chat';
   const forwardedIp = request.headers.get('CF-Connecting-IP') || '';
   const sanitizedPayload = JSON.stringify(
