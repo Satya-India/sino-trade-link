@@ -53,6 +53,9 @@ export async function enforcePublicRateLimit(
         .first<{ count: number }>();
 
       const count = row?.count ?? 1;
+      if (count === 1) {
+        await db.prepare(`DELETE FROM public_rate_limits WHERE key = ? AND window < ?`).bind(key, windowBucket).run().catch(() => {});
+      }
       if (count > opts.maxRequests) {
         console.warn(JSON.stringify({ event: 'security_rate_limited', scope: opts.scope, count, limit: opts.maxRequests }));
         return { allowed: false, retryAfter };

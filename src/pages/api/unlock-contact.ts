@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getD1Database, getSupplierById } from '../../lib/data';
+import { persistInquiryWithIdempotency, resolveInquiryIdempotency } from '../../lib/idempotency';
 import { dispatchInquiryAlerts } from '../../lib/notifications';
 import { cleanMultiline, cleanSingleLine, enforcePublicRateLimit, getPublicClientIp, readBoundedJson } from '../../lib/rate-limit';
 
@@ -94,6 +95,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const supplierName = supplier.clean_name || supplier.name || 'Listed Supplier';
     const internalPhone = supplier.unmasked_direct_phone || '';
 
+    const idem = await resolveInquiryIdempotency(request, body, [
+      'unlock',
+      cleanShopId,
+      cleanName,
+      cleanEmail,
+      cleanCountry,
+      cleanPhone,
+      cleanNotes
+    ]);
+    if (!idem.ok) {
+      return new Response(JSON.stringify({ success: false, error: idem.error }), {
+        status: idem.status,
+        headers: JSON_HEADERS
+      });
+    }
+
     const inquiryId = crypto.randomUUID();
     const messageNotes = [
       cleanNotes || `Direct factory price & MOQ quote request for ${supplierName} (Booth ${supplier.booth_no || 'N/A'}).`,
@@ -105,10 +122,41 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     if (db) {
       try {
-        await db.prepare(`
-          INSERT INTO inquiries (id, shop_id, buyer_name, buyer_email, buyer_country, message, status, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, 'PENDING', CURRENT_TIMESTAMP)
-        `).bind(inquiryId, cleanShopId, cleanName, cleanEmail, cleanCountry, messageNotes).run();
+        const outcome = await persistInquiryWithIdempotency(db, {
+          effectiveIdemKey: idem.effectiveIdemKey,
+          requestHash: idem.requestHash,
+          inquiryId,
+          shopId: cleanShopId,
+          buyerName: cleanName,
+          buyerEmail: cleanEmail,
+          buyerCountry: cleanCountry,
+          message: messageNotes
+        });
+        if (outcome.status === 'conflict') {
+          return new Response(JSON.stringify({
+            success: false,
+            error: 'Idempotency key has already been used for a different quote request payload.'
+          }), {
+            status: 409,
+            headers: JSON_HEADERS
+          });
+        }
+        if (outcome.status === 'deduplicated') {
+          return new Response(JSON.stringify({
+            success: true,
+            deduplicated: true,
+            inquiry_id: outcome.inquiryId,
+            shop_id: cleanShopId,
+            supplier_name: supplierName,
+            contact_person: supplier.contact_person || 'Factory Manager',
+            booth_no: supplier.booth_no || '',
+            district: supplier.district || '',
+            status: 'QUOTE_REQUESTED'
+          }), {
+            status: 200,
+            headers: JSON_HEADERS
+          });
+        }
       } catch (logErr) {
         console.error('[D1 Lead Insert Error]:', logErr);
       }

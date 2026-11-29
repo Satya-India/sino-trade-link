@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "china-trade-link",
   "compatibility_date": "2026-10-01",
+  "workers_dev": false,
   "d1_databases": [
     {
       "binding": "DB",

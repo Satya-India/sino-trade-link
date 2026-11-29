@@ -450,10 +450,12 @@
 
       if (res.ok && data.success) {
         rfqFeedback.className = 'mt-2 p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-        rfqFeedback.innerHTML = `
-          <div class="font-bold text-emerald-900">✅ Specifications Added!</div>
-          <div>Our China sourcing desk will include these details in your quote${currentBooth ? ` for Booth ${currentBooth}` : ''}.</div>
-        `;
+        const heading = document.createElement('div');
+        heading.className = 'font-bold text-emerald-900';
+        heading.textContent = '✅ Specifications Added!';
+        const details = document.createElement('div');
+        details.textContent = `Our China sourcing desk will include these details in your quote${currentBooth ? ` for Booth ${currentBooth}` : ''}.`;
+        rfqFeedback.replaceChildren(heading, details);
         rfqForm.reset();
       } else {
         rfqFeedback.className = 'mt-2 p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200';

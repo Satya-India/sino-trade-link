@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { env as cfEnv } from 'cloudflare:workers';
 
 const PROD_ALLOWED_ORIGINS = new Set(['https://sinotradelink.com']);
 const DEV_ALLOWED_ORIGINS = new Set([
@@ -167,9 +168,33 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     const proxyHeaders = new Headers(context.request.headers);
+    proxyHeaders.delete('x-sino-client-ip');
+    proxyHeaders.delete('x-sino-proxy-ts');
+    proxyHeaders.delete('x-sino-proxy-sig');
     proxyHeaders.set('Host', 'sino-trade-ai.pages.dev');
     proxyHeaders.set('X-Forwarded-Host', url.hostname);
     proxyHeaders.set('X-Forwarded-Proto', 'https');
+
+    const clientIp = context.request.headers.get('CF-Connecting-IP')?.trim();
+    const proxySecret =
+      (cfEnv as Record<string, unknown> | undefined)?.PROJECT_CONTEXT_SECRET ||
+      (context.locals as any)?.runtime?.env?.PROJECT_CONTEXT_SECRET;
+    if (clientIp && typeof proxySecret === 'string' && proxySecret.length > 0) {
+      const ts = String(Math.floor(Date.now() / 1000));
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(proxySecret),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+      );
+      const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`ip:${clientIp}:${ts}`));
+      const sigHex = Array.from(new Uint8Array(sigBuf), (b) => b.toString(16).padStart(2, '0')).join('');
+      proxyHeaders.set('X-Sino-Client-IP', clientIp);
+      proxyHeaders.set('X-Sino-Proxy-TS', ts);
+      proxyHeaders.set('X-Sino-Proxy-Sig', sigHex);
+    }
 
     const hasBody = !['GET', 'HEAD'].includes(method);
     const proxyReq = new Request(targetUrl.toString(), {

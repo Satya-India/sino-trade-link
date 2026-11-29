@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getD1Database } from '../../lib/data';
+import { persistInquiryWithIdempotency, resolveInquiryIdempotency } from '../../lib/idempotency';
 import { dispatchInquiryAlerts } from '../../lib/notifications';
 import { cleanMultiline, cleanSingleLine, enforcePublicRateLimit, readBoundedJson, validateHttpUrl } from '../../lib/rate-limit';
 
@@ -8,27 +9,6 @@ const JSON_HEADERS = {
   'Cache-Control': 'no-store, private',
   'X-Content-Type-Options': 'nosniff'
 };
-
-const idempotencyReady = new WeakSet<object>();
-
-async function sha256Hex(input: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function ensureIdempotencyTable(db: any) {
-  if (idempotencyReady.has(db)) return;
-  await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS inquiry_idempotency (
-      idempotency_key TEXT PRIMARY KEY,
-      inquiry_id TEXT NOT NULL,
-      request_hash TEXT NOT NULL,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )`),
-    db.prepare(`CREATE INDEX IF NOT EXISTS idx_inquiry_idempotency_created ON inquiry_idempotency(created_at)`)
-  ]);
-  idempotencyReady.add(db);
-}
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
@@ -119,26 +99,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     const cleanShopId = cleanSingleLine(body.shop_id, 64) || (cleanAlibabaUrl ? 'PRODUCT_SOURCING' : 'GENERAL');
     const cleanCountry = cleanSingleLine(body.buyer_country, 80) || 'Global';
-    const requestHash = await sha256Hex(
-      JSON.stringify([cleanShopId, cleanBuyerName, cleanBuyerEmail, cleanCountry, details])
-    );
-
-    const explicitKey = cleanSingleLine(
-      request.headers.get('Idempotency-Key') || request.headers.get('X-Idempotency-Key') || body.idempotency_key,
-      128
-    );
-    if (explicitKey && !/^[A-Za-z0-9._:-]{8,128}$/.test(explicitKey)) {
-      return new Response(JSON.stringify({ success: false, error: 'Invalid idempotency key format.' }), {
-        status: 400,
+    const idem = await resolveInquiryIdempotency(request, body, [
+      cleanShopId,
+      cleanBuyerName,
+      cleanBuyerEmail,
+      cleanCountry,
+      details
+    ]);
+    if (!idem.ok) {
+      return new Response(JSON.stringify({ success: false, error: idem.error }), {
+        status: idem.status,
         headers: JSON_HEADERS
       });
     }
-
-    // 10-minute deterministic content-window deduplication fallback when client omits Idempotency-Key
-    const bucket10m = Math.floor(Date.now() / 600_000);
-    const effectiveIdemKey = explicitKey
-      ? `explicit:${explicitKey}`
-      : `auto:${await sha256Hex(`${requestHash}:${bucket10m}`)}`;
 
     const db = await getD1Database();
     if (!db) {
@@ -156,71 +129,39 @@ export const POST: APIRoute = async ({ request, locals }) => {
     let persisted = false;
 
     try {
-      await ensureIdempotencyTable(db);
-
-      // Check existing idempotency entry before attempting insert
-      const existing = await db
-        .prepare(`SELECT inquiry_id, request_hash FROM inquiry_idempotency WHERE idempotency_key = ? LIMIT 1`)
-        .bind(effectiveIdemKey)
-        .first<{ inquiry_id: string; request_hash: string }>();
-
-      if (existing?.inquiry_id) {
-        if (existing.request_hash !== requestHash) {
-          return new Response(JSON.stringify({
-            success: false,
-            error: 'Idempotency key has already been used for a different inquiry payload.'
-          }), {
-            status: 409,
-            headers: JSON_HEADERS
-          });
-        }
+      const outcome = await persistInquiryWithIdempotency(db, {
+        effectiveIdemKey: idem.effectiveIdemKey,
+        requestHash: idem.requestHash,
+        inquiryId: id,
+        shopId: cleanShopId,
+        buyerName: cleanBuyerName,
+        buyerEmail: cleanBuyerEmail,
+        buyerCountry: cleanCountry,
+        message: details
+      });
+      if (outcome.status === 'conflict') {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Idempotency key has already been used for a different inquiry payload.'
+        }), {
+          status: 409,
+          headers: JSON_HEADERS
+        });
+      }
+      if (outcome.status === 'deduplicated') {
         return new Response(JSON.stringify({
           success: true,
           deduplicated: true,
-          inquiryId: existing.inquiry_id,
+          inquiryId: outcome.inquiryId,
           message: 'Inquiry already received. Our sourcing team and stall manager will follow up shortly.'
         }), {
           status: 200,
           headers: JSON_HEADERS
         });
       }
-
-      // Atomic D1 batch transaction: either BOTH idempotency lock AND inquiry row commit, or NEITHER commits
-      await db.batch([
-        db.prepare(`INSERT INTO inquiry_idempotency (idempotency_key, inquiry_id, request_hash) VALUES (?, ?, ?)`)
-          .bind(effectiveIdemKey, id, requestHash),
-        db.prepare(`
-          INSERT INTO inquiries (id, shop_id, buyer_name, buyer_email, buyer_country, message, status, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, 'PENDING', CURRENT_TIMESTAMP)
-        `).bind(id, cleanShopId, cleanBuyerName, cleanBuyerEmail, cleanCountry, details)
-      ]);
       persisted = true;
     } catch (dbErr: any) {
       const errMsg = String(dbErr?.message || dbErr || '');
-      // Handle concurrent duplicate race where inquiry_idempotency PRIMARY KEY already exists
-      if (/UNIQUE constraint failed:\s*inquiry_idempotency\.idempotency_key/i.test(errMsg)) {
-        try {
-          const raced = await db
-            .prepare(`SELECT inquiry_id, request_hash FROM inquiry_idempotency WHERE idempotency_key = ? LIMIT 1`)
-            .bind(effectiveIdemKey)
-            .first<{ inquiry_id: string; request_hash: string }>();
-          if (raced?.inquiry_id) {
-            if (raced.request_hash !== requestHash) {
-              return new Response(JSON.stringify({
-                success: false,
-                error: 'Idempotency key conflict with a different inquiry payload.'
-              }), { status: 409, headers: JSON_HEADERS });
-            }
-            return new Response(JSON.stringify({
-              success: true,
-              deduplicated: true,
-              inquiryId: raced.inquiry_id,
-              message: 'Inquiry already received. Our sourcing team and stall manager will follow up shortly.'
-            }), { status: 200, headers: JSON_HEADERS });
-          }
-        } catch {}
-      }
-
       console.error('[D1 Persistence Failure] Failed to persist inquiry:', errMsg);
       return new Response(JSON.stringify({
         success: false,
