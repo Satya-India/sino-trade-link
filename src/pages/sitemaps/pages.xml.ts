@@ -2,8 +2,6 @@ import type { APIRoute } from 'astro';
 import { CATEGORY_HUBS } from '../../lib/categories';
 
 export const GET: APIRoute = async () => {
-  const today = new Date().toISOString().split('T')[0];
-
   const staticUrls = [
     { loc: 'https://sinotradelink.com/', priority: '1.0', changefreq: 'daily' },
     { loc: 'https://sinotradelink.com/directory', priority: '0.9', changefreq: 'daily' },
@@ -31,7 +29,6 @@ export const GET: APIRoute = async () => {
 
   const xmlEntries = staticUrls.map(u => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join('\n');
