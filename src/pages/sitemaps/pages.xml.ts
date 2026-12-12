@@ -15,16 +15,6 @@ export const GET: APIRoute = async () => {
       priority: '0.9',
       changefreq: 'weekly'
     })),
-    // District Directory Filters
-    { loc: 'https://sinotradelink.com/directory?factory=true', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=1', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=2', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=3', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=4', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=5', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=6', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=7', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=60', priority: '0.85', changefreq: 'weekly' },
   ];
 
   const xmlEntries = staticUrls.map(u => `  <url>
