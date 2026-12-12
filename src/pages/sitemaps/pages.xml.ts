@@ -2,8 +2,6 @@ import type { APIRoute } from 'astro';
 import { CATEGORY_HUBS } from '../../lib/categories';
 
 export const GET: APIRoute = async () => {
-  const today = new Date().toISOString().split('T')[0];
-
   const staticUrls = [
     { loc: 'https://sinotradelink.com/', priority: '1.0', changefreq: 'daily' },
     { loc: 'https://sinotradelink.com/directory', priority: '0.9', changefreq: 'daily' },
@@ -11,27 +9,20 @@ export const GET: APIRoute = async () => {
     { loc: 'https://sinotradelink.com/sourcing-guide', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://sinotradelink.com/countries', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://sinotradelink.com/for-suppliers', priority: '0.8', changefreq: 'weekly' },
+    { loc: 'https://sinotradelink.com/privacy', priority: '0.5', changefreq: 'monthly' },
+    { loc: 'https://sinotradelink.com/terms', priority: '0.5', changefreq: 'monthly' },
+    { loc: 'https://sinotradelink.com/refund', priority: '0.5', changefreq: 'monthly' },
+    { loc: 'https://sinotradelink.com/takedown', priority: '0.5', changefreq: 'monthly' },
     // All 24 Dedicated Programmatic Category Hubs (/category/[slug])
     ...CATEGORY_HUBS.map(hub => ({
       loc: `https://sinotradelink.com/category/${hub.slug}`,
       priority: '0.9',
       changefreq: 'weekly'
     })),
-    // District Directory Filters
-    { loc: 'https://sinotradelink.com/directory?factory=true', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=1', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=2', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=3', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=4', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=5', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=6', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=7', priority: '0.85', changefreq: 'weekly' },
-    { loc: 'https://sinotradelink.com/directory?district=60', priority: '0.85', changefreq: 'weekly' },
   ];
 
   const xmlEntries = staticUrls.map(u => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join('\n');

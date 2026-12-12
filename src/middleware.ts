@@ -41,7 +41,7 @@ function applySecurityHeaders(headers: Headers, opts: { isApi: boolean; allowedO
   if (opts.isApi) {
     if (opts.allowedOrigin) {
       headers.set('Access-Control-Allow-Origin', opts.allowedOrigin);
-      headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      headers.set('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
       headers.set('Access-Control-Allow-Headers', 'Content-Type');
       headers.set('Access-Control-Max-Age', '600');
       headers.set('Vary', 'Origin');
@@ -62,7 +62,7 @@ function withHeaders(res: Response, mutate: (h: Headers) => void): Response {
 }
 
 function dispatchWaitUntil(context: any, promise: Promise<any>) {
-  const cfCtx = context.locals?.cfContext || context.locals?.runtime?.ctx || context.locals?.runtime;
+  const cfCtx = context.locals?.cfContext;
   if (cfCtx && typeof cfCtx.waitUntil === 'function') {
     cfCtx.waitUntil(promise);
   }
@@ -89,7 +89,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // 1.5. Clean unlocalized root routes mistakenly requested with a locale prefix
   // e.g. /es/supplier/12345 -> /supplier/12345, /fr/category/toys -> /category/toys
-  const unlocalizedLocaleMatch = pathname.match(/^\/(?:es|pt|fr|de|ar|ru|it)\/(supplier|category|market-map|sourcing-guide|for-suppliers)(\/.*)?$/);
+  const unlocalizedLocaleMatch = pathname.match(/^\/(?:es|pt|fr|de|ar|ru|it)\/(supplier|category|market-map|sourcing-guide|for-suppliers|privacy|terms|refund|takedown)(\/.*)?$/);
   if (unlocalizedLocaleMatch) {
     const canonicalPath = `/${unlocalizedLocaleMatch[1]}${unlocalizedLocaleMatch[2] || ''}`;
     url.pathname = canonicalPath;
@@ -176,9 +176,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     proxyHeaders.set('X-Forwarded-Proto', 'https');
 
     const clientIp = context.request.headers.get('CF-Connecting-IP')?.trim();
-    const proxySecret =
-      (cfEnv as Record<string, unknown> | undefined)?.PROJECT_CONTEXT_SECRET ||
-      (context.locals as any)?.runtime?.env?.PROJECT_CONTEXT_SECRET;
+    const proxySecret = (cfEnv as Record<string, unknown> | undefined)?.PROJECT_CONTEXT_SECRET;
     if (clientIp && typeof proxySecret === 'string' && proxySecret.length > 0) {
       const ts = String(Math.floor(Date.now() / 1000));
       const enc = new TextEncoder();
@@ -254,7 +252,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const isSafeMethod = method === 'GET' || method === 'HEAD';
   const isPrivateOrMutation =
     pathname.startsWith('/api/unlock-contact') ||
-    pathname.startsWith('/api/inquiry');
+    pathname.startsWith('/api/inquiry') ||
+    pathname.startsWith('/api/privacy/erase');
 
   if (!isSafeMethod || isPrivateOrMutation) {
     const res = await next();

@@ -13,7 +13,15 @@ export interface InquiryNotificationPayload {
 }
 
 export async function dispatchInquiryAlerts(payload: InquiryNotificationPayload, customEnv?: any): Promise<void> {
-  let env: any = (customEnv && (customEnv.runtime?.env || customEnv)) || {};
+  let env: any = {};
+  if (customEnv && typeof customEnv === 'object') {
+    try {
+      env = { ...(customEnv.runtime?.env || customEnv) };
+    } catch {
+      // Astro v6 throws if runtime.env getter is accessed; fall through to cloudflare:workers
+      env = {};
+    }
+  }
   try {
     // @ts-ignore
     const cf = await import('cloudflare:workers');
@@ -36,11 +44,23 @@ export async function dispatchInquiryAlerts(payload: InquiryNotificationPayload,
   }
 
   // 2. Email Notification (via Resend)
-  const resendApiKey = env.RESEND_API_KEY;
-  const notificationEmail = env.NOTIFICATION_EMAIL || 'satya.africa@gmail.com';
+  const resendApiKey = typeof env.RESEND_API_KEY === 'string' ? env.RESEND_API_KEY.trim() : '';
+  const notificationEmail =
+    (typeof env.ADMIN_NOTIFICATION_EMAIL === 'string' && env.ADMIN_NOTIFICATION_EMAIL.trim()) ||
+    (typeof env.NOTIFICATION_EMAIL === 'string' && env.NOTIFICATION_EMAIL.trim()) ||
+    '';
+  const resendFromEmail = typeof env.RESEND_FROM_EMAIL === 'string' ? env.RESEND_FROM_EMAIL.trim() : '';
 
-  if (resendApiKey && notificationEmail) {
-    promises.push(sendResendEmail(resendApiKey, notificationEmail, payload));
+  if (resendApiKey) {
+    if (!notificationEmail || !resendFromEmail) {
+      console.warn(JSON.stringify({
+        event: 'resend_notification_skipped',
+        reason: !notificationEmail ? 'ADMIN_NOTIFICATION_EMAIL_unset' : 'RESEND_FROM_EMAIL_unset',
+        inquiryId: payload.inquiryId
+      }));
+    } else {
+      promises.push(sendResendEmail(resendApiKey, resendFromEmail, notificationEmail, payload));
+    }
   }
 
   // 3. Webhook (Discord / Slack / Zapier / Make / n8n)
@@ -91,7 +111,7 @@ ${p.targetBooth ? `🏬 <b>Target Stall:</b> Booth ${escapeHtml(p.targetBooth)}\
   }
 }
 
-async function sendResendEmail(apiKey: string, toEmail: string, p: InquiryNotificationPayload): Promise<void> {
+async function sendResendEmail(apiKey: string, fromEmail: string, toEmail: string, p: InquiryNotificationPayload): Promise<void> {
   try {
     const html = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; padding: 24px; border-radius: 12px;">
@@ -149,7 +169,7 @@ async function sendResendEmail(apiKey: string, toEmail: string, p: InquiryNotifi
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: 'SinoTradeLink <onboarding@resend.dev>',
+        from: fromEmail.includes('<') ? fromEmail : `SinoTradeLink <${fromEmail}>`,
         to: [toEmail],
         subject: `[New Lead] ${String(p.buyerName || '').replace(/[\r\n]+/g, ' ').slice(0, 80)} (${String(p.buyerCountry || 'Global').replace(/[\r\n]+/g, ' ').slice(0, 40)}) - ${p.targetBooth ? `Booth ${String(p.targetBooth).replace(/[\r\n]+/g, ' ').slice(0, 40)}` : 'Wholesale RFQ'}`,
         html

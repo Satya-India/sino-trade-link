@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getD1Database } from '../../lib/data';
-import { persistInquiryWithIdempotency, resolveInquiryIdempotency } from '../../lib/idempotency';
+import { persistInquiryWithIdempotency, resolveInquiryIdempotency, sha256Hex } from '../../lib/idempotency';
+import { ensureUserConsentsTable, LEGAL_POLICY_VERSION } from '../../lib/legal';
 import { dispatchInquiryAlerts } from '../../lib/notifications';
-import { cleanMultiline, cleanSingleLine, enforcePublicRateLimit, readBoundedJson, validateHttpUrl } from '../../lib/rate-limit';
+import { cleanMultiline, cleanSingleLine, enforcePublicRateLimit, getPublicClientIp, readBoundedJson, validateHttpUrl } from '../../lib/rate-limit';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json',
@@ -33,6 +34,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     const body = parsed.data;
+    if (body.consentAccepted !== true) {
+      return new Response(JSON.stringify({ success: false, error: 'Please accept the Privacy Policy and Terms of Service to continue.' }), {
+        status: 400,
+        headers: JSON_HEADERS
+      });
+    }
+    const policyVersion = typeof body.policy_version === 'string' && /^[A-Za-z0-9._-]{1,32}$/.test(body.policy_version.trim())
+      ? body.policy_version.trim()
+      : LEGAL_POLICY_VERSION;
     const isQuickWhatsApp = Boolean(body.quick_whatsapp);
     const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,63}$/i;
 
@@ -160,6 +170,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
         });
       }
       persisted = true;
+      await ensureUserConsentsTable(db);
+      const ipHash = await sha256Hex(getPublicClientIp(request));
+      const userAgent = cleanSingleLine(request.headers.get('User-Agent') || '', 300);
+      const consentType = cleanShopId === 'SUPPLIER_APPLICATION' ? 'supplier_application' : 'public_inquiry';
+      await db.prepare(
+        `INSERT INTO user_consents(id, user_or_subject_id, consent_type, policy_version, accepted_at, ip_hash, user_agent)
+         VALUES(?, ?, ?, ?, ?, ?, ?)`
+      ).bind(crypto.randomUUID(), cleanBuyerEmail, consentType, policyVersion, Math.floor(Date.now() / 1000), ipHash, userAgent).run();
     } catch (dbErr: any) {
       const errMsg = String(dbErr?.message || dbErr || '');
       console.error('[D1 Persistence Failure] Failed to persist inquiry:', errMsg);
@@ -195,9 +213,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }, locals).catch(err => console.error('[Notification Dispatch Error]:', err));
 
     try {
-      const waitUntil = (locals as any)?.runtime?.ctx?.waitUntil || (locals as any)?.cfContext?.waitUntil;
-      if (typeof waitUntil === 'function') {
-        waitUntil(alertPromise);
+      const cfCtx = (locals as any)?.cfContext;
+      if (cfCtx && typeof cfCtx.waitUntil === 'function') {
+        cfCtx.waitUntil(alertPromise);
       }
     } catch {
       // Non-workerd runtime

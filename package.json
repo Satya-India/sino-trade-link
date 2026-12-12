@@ -13,14 +13,13 @@
     "preview": "astro preview",
     "seo:bing": "node scripts/bing-seo-sync.mjs"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
     "@astrojs/cloudflare": "^14.3.4",
     "@tailwindcss/vite": "^4.1.18",
-    "astro": "^7.3.5",
-    "tailwindcss": "^4.1.18"
-  },
-  "devDependencies": {
     "@types/node": "^22.13.9",
+    "astro": "^7.3.5",
+    "tailwindcss": "^4.1.18",
     "typescript": "^5.7.3"
   }
 }
