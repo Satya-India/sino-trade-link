@@ -4,6 +4,7 @@ import SupplierCard from '../components/SupplierCard.astro';
 import ContactUnlockModal from '../components/ContactUnlockModal.astro';
 import { getSuppliersPaginated } from '../lib/data';
 import { CATEGORY_HUBS } from '../lib/categories';
+import { DISTRICT_HUBS } from '../lib/districts';
 
 const url = new URL(Astro.request.url);
 const districtFilter = url.searchParams.get('district') || '';
@@ -266,14 +267,41 @@ const directoryJsonLd = {
         )}
       </div>
 
-      <!-- 24 Dedicated SEO Category Hubs Grid -->
+      <!-- 7 Indexable Yiwu Market District Hubs -->
       <div class="mt-16 pt-12 border-t border-slate-200">
+        <div class="mb-6">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+            Yiwu Market District Hubs
+          </span>
+          <h2 class="text-xl font-black text-slate-900">
+            Browse Suppliers by Wholesale Market Building (7 Districts)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Explore dedicated district directories for Futian Trade City Districts 1–5, Huangyuan Clothing Market, and Production Materials Market.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+          {DISTRICT_HUBS.map(dist => (
+            <a
+              href={`/district/${dist.slug}`}
+              class="p-4 rounded-2xl border border-slate-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition-all flex flex-col justify-between group"
+            >
+              <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-700 line-clamp-1">{dist.name}</span>
+              <span class="text-[10px] text-slate-500 mt-1 line-clamp-1">{dist.primarySectors.slice(0, 3).join(', ')}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Dedicated SEO Category Hubs Grid -->
+      <div class="pt-10 border-t border-slate-200">
         <div class="mb-6">
           <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
             Direct Category Landing Pages
           </span>
           <h2 class="text-xl font-black text-slate-900">
-            Browse Yiwu Wholesale Stalls by Specialized Sector (24 Hubs)
+            Browse Yiwu Wholesale Stalls by Specialized Sector ({CATEGORY_HUBS.length} Hubs)
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Each category hub includes supplier listings, typical MOQs, master carton CBM specs, and field engineer QC checklists.

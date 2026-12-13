@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { CATEGORY_HUBS } from '../../lib/categories';
+import { DISTRICT_HUBS } from '../../lib/districts';
 
 export const GET: APIRoute = async () => {
   const staticUrls = [
@@ -13,7 +14,13 @@ export const GET: APIRoute = async () => {
     { loc: 'https://sinotradelink.com/terms', priority: '0.5', changefreq: 'monthly' },
     { loc: 'https://sinotradelink.com/refund', priority: '0.5', changefreq: 'monthly' },
     { loc: 'https://sinotradelink.com/takedown', priority: '0.5', changefreq: 'monthly' },
-    // All 24 Dedicated Programmatic Category Hubs (/category/[slug])
+    // Clean, indexable Yiwu Market District Hubs (/district/[slug])
+    ...DISTRICT_HUBS.map(hub => ({
+      loc: `https://sinotradelink.com/district/${hub.slug}`,
+      priority: '0.85',
+      changefreq: 'weekly'
+    })),
+    // Dedicated Programmatic Category Hubs (/category/[slug])
     ...CATEGORY_HUBS.map(hub => ({
       loc: `https://sinotradelink.com/category/${hub.slug}`,
       priority: '0.9',

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SupplierCard from '../../components/SupplierCard.astro';
 import ContactUnlockModal from '../../components/ContactUnlockModal.astro';
 import { CATEGORY_HUBS, getCategoryBySlug } from '../../lib/categories';
+import { getDistrictUrlById } from '../../lib/districts';
 import { getSuppliersPaginated } from '../../lib/data';
 
 const { slug } = Astro.params;
@@ -149,7 +150,7 @@ const categoryJsonLd = {
         <span>/</span>
         <a href="/directory" class="hover:text-white">Yiwu Directory</a>
         <span>/</span>
-        <a href={`/directory?district=${category.district}`} class="hover:text-white">{category.districtLabel}</a>
+        <a href={getDistrictUrlById(category.district)} class="hover:text-white">{category.districtLabel}</a>
         <span>/</span>
         <span class="text-slate-200">{category.shortName}</span>
       </nav>
@@ -273,10 +274,10 @@ const categoryJsonLd = {
         </div>
 
         <a
-          href={`/directory?district=${category.district}&q=${encodeURIComponent(category.searchQuery)}`}
+          href={getDistrictUrlById(category.district)}
           class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
         >
-          Search All {result.total.toLocaleString()} Stalls in Live Directory &rarr;
+          Browse All {category.districtLabel} Stalls &rarr;
         </a>
       </div>
 

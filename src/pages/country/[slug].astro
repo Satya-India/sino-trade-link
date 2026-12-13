@@ -434,8 +434,8 @@ const pageJsonLd = {
 
         <a
           href={isCategoryMode && category
-            ? `/directory?district=${category.district}&q=${encodeURIComponent(category.searchQuery)}`
-            : `/directory?factory=1`}
+            ? `/category/${category.slug}`
+            : `/directory`}
           class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
         >
           Search All {result.total.toLocaleString()} Stalls in Live Directory &rarr;

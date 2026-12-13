@@ -1,0 +1,264 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SupplierCard from '../../components/SupplierCard.astro';
+import ContactUnlockModal from '../../components/ContactUnlockModal.astro';
+import { DISTRICT_HUBS, getDistrictBySlug } from '../../lib/districts';
+import { CATEGORY_HUBS } from '../../lib/categories';
+import { getSuppliersPaginated } from '../../lib/data';
+
+const { slug } = Astro.params;
+const district = slug ? getDistrictBySlug(slug) : undefined;
+
+if (!district) {
+  return Astro.redirect('/directory', 301);
+}
+
+const [allResult, factoryResult] = await Promise.all([
+  getSuppliersPaginated({
+    district: district.districtId,
+    page: 1,
+    pageSize: 18,
+  }),
+  getSuppliersPaginated({
+    district: district.districtId,
+    isFactory: true,
+    page: 1,
+    pageSize: 1,
+  }),
+]);
+
+const matchingCategories = CATEGORY_HUBS.filter((c) => c.district === district.districtId);
+const canonicalUrl = `https://sinotradelink.com/district/${district.slug}`;
+const seoTitle = `${district.headline} | Sino Trade Link`;
+const seoDescription = `Browse ${allResult.total.toLocaleString()} listed stalls and ${factoryResult.total.toLocaleString()} direct factory showrooms in ${district.name} (${district.chineseName}). Request RMB factory quotes, catalog details, and China-wide consolidation through our bilingual desk.`;
+const seoKeywords = [
+  `${district.name} suppliers`,
+  `${district.name} wholesale directory`,
+  `${district.chineseName} booths`,
+  ...district.primarySectors.map((s) => `Yiwu ${s} wholesale`),
+  'Yiwu wholesale market booth numbers',
+].join(', ');
+
+const whatsappDistrictUrl = `https://wa.me/8613482725985?text=${encodeURIComponent(
+  `Hi Sino Trade Link, I am looking to source products from ${district.name} (${district.chineseName}). Can your bilingual team help coordinate supplier quotes and samples?`
+)}`;
+
+const districtJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      name: district.headline,
+      description: seoDescription,
+      url: canonicalUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: allResult.total,
+        itemListElement: allResult.suppliers.slice(0, 12).map((s, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `https://sinotradelink.com/supplier/${s.shop_id}`,
+          name: `${s.clean_name || s.name} (Booth ${s.booth_no || 'N/A'})`,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sinotradelink.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Directory', item: 'https://sinotradelink.com/directory' },
+        { '@type': 'ListItem', position: 3, name: district.name, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `What products are sold in ${district.name} (${district.chineseName})?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `${district.name} specializes in ${district.primarySectors.join(', ')}. Sino Trade Link currently lists ${allResult.total.toLocaleString()} booths and suppliers in this district.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `How do international buyers request quotes from ${district.name} suppliers?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Open any listed supplier profile to submit an RFQ or contact Sino Trade Link's bilingual sourcing desk on WhatsApp (+86 134 8272 5985). Written specifications and third-party pre-shipment inspection should be confirmed before bulk payment.`,
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  keywords={seoKeywords}
+  canonicalUrl={canonicalUrl}
+  jsonLd={districtJsonLd}
+  activePage="directory"
+>
+  <section class="bg-slate-900 text-white py-12 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-slate-400 mb-4">
+        <a href="/" class="hover:text-white">Home</a>
+        <span>/</span>
+        <a href="/directory" class="hover:text-white">Directory</a>
+        <span>/</span>
+        <a href="/market-map" class="hover:text-white">Market Map</a>
+        <span>/</span>
+        <span class="text-slate-200">{district.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold">
+              {district.locationNote}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-xs font-mono">
+              {district.chineseName}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+              {allResult.total.toLocaleString()} Listed Suppliers &bull; {factoryResult.total.toLocaleString()} Direct Factory Listings
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            {district.headline}
+          </h1>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+            {district.description}
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={whatsappDistrictUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all"
+            >
+              WhatsApp Bilingual Sourcing Desk &rarr;
+            </a>
+            <a
+              href="/directory"
+              class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors"
+            >
+              Open Interactive Directory Search
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-slate-950/70 border border-slate-800 rounded-3xl p-5 space-y-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400 block mb-1">District Floor Guide</span>
+            <p class="text-xs text-slate-400">{district.boothScale}</p>
+          </div>
+          <div class="space-y-2">
+            {district.floors.map((fl) => (
+              <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800 text-xs">
+                <span class="font-bold text-white">{fl.level}:</span>{' '}
+                <span class="text-slate-300">{fl.categories.join(', ')}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {matchingCategories.length > 0 && (
+        <div>
+          <h2 class="text-lg font-black text-slate-900 mb-3">
+            Specialized Sector Hubs in {district.name}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {matchingCategories.map((hub) => (
+              <a
+                href={`/category/${hub.slug}`}
+                class="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-blue-50/70 hover:border-blue-300 transition-all group"
+              >
+                <span class="text-xs font-bold text-slate-900 group-hover:text-blue-700 block">{hub.shortName}</span>
+                <span class="text-[11px] text-slate-500 mt-1 block">{hub.floor} &bull; {hub.gateGuide}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6">
+        <h2 class="text-base font-black text-slate-900 mb-3">
+          Buyer Procurement Checklist for {district.name}
+        </h2>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700 leading-relaxed">
+          {district.buyerGuidance.map((item, idx) => (
+            <li class="bg-white rounded-2xl p-4 border border-slate-200">
+              <span class="font-black text-blue-600 block mb-1">Step {idx + 1}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            Featured Listed Suppliers in {district.name}
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Showing {allResult.suppliers.length} of {allResult.total.toLocaleString()} indexed booths. Open any profile to submit a direct factory quote inquiry.
+          </p>
+        </div>
+        <a
+          href="/sourcing-guide"
+          class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-bold text-slate-800 transition-colors self-start"
+        >
+          Freight &amp; OEM Sourcing Playbook &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {allResult.suppliers.map((s) => (
+          <SupplierCard supplier={s} />
+        ))}
+      </div>
+
+      <div class="mt-14 pt-10 border-t border-slate-200">
+        <h2 class="text-lg font-black text-slate-900 mb-4">
+          Explore Other Yiwu Wholesale Market Districts
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {DISTRICT_HUBS.filter((d) => d.slug !== district.slug).map((other) => (
+            <a
+              href={`/district/${other.slug}`}
+              class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all flex items-center justify-between gap-3"
+            >
+              <div>
+                <span class="text-xs font-bold text-slate-900 block">{other.name}</span>
+                <span class="text-[11px] text-slate-500">{other.primarySectors.slice(0, 3).join(', ')}</span>
+              </div>
+              <span class="text-xs font-bold text-blue-600 shrink-0">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactUnlockModal />
+</Layout>
