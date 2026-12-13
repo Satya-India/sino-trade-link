@@ -1,6 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { resolveLegalConfig } from '../lib/legal';
 
+const legal = await resolveLegalConfig(Astro.locals);
+const canonicalUrl = 'https://sinotradelink.com/sourcing-guide';
+const seoTitle = 'China Sourcing, OEM Manufacturing & Shipping Cost Playbook | Sino Trade Link';
+const seoDescription = 'Complete guide to importing from Yiwu & China: 7 shipping methods & landed cost calculator, 9-step private label manufacturing roadmap, MOQ negotiation scripts, and supplier visit guidance.';
 const freightEstimateNote = 'Rates shown are illustrative estimates, not quotes. Confirm current rates with your merchant before shipping.';
 
 const shippingMethods = [
@@ -206,7 +211,7 @@ const importChecklist = [
   },
   {
     q: "3. What are the 8 essential checkpoints to verify a Chinese supplier before wiring a deposit?",
-    a: "(1) Official Chinese AIC Business License (Unified Social Credit Code & registered capital); (2) Business scope check (confirming 'manufacturing/production' vs pure 'wholesale/trading'); (3) Physical booth & factory coordinate verification (District, Gate, Floor, Booth No. or industrial park); (4) Factory registration & owner identity verification by our on-ground team; (5) Operating history & years active in Chinese wholesale hubs; (6) Sample workmanship & specification adherence; (7) Valid export & product compliance certificates (CE, RoHS, CPC, FDA); and (8) Corporate bank account beneficiary match."
+    a: "(1) Official Chinese AIC Business License (Unified Social Credit Code & registered capital); (2) Business scope check (confirming 'manufacturing/production' vs pure 'wholesale/trading'); (3) Physical booth & factory coordinate verification (District, Gate, Floor, Booth No. or industrial park); (4) Business licence & owner identity verification (available through Sino Trade Link for qualified buyers under agreed terms); (5) Operating history & years active in Chinese wholesale hubs; (6) Sample workmanship & specification adherence; (7) Valid export & product compliance certificates (CE, RoHS, CPC, FDA); and (8) Corporate bank account beneficiary match."
   },
   {
     q: "4. What six details should you consider including in your purchase order or pro forma invoice before production?",
@@ -217,11 +222,71 @@ const importChecklist = [
     a: "Combining samples into one parcel can reduce repeated courier minimum charges. Compare actual weights, volumetric weights, and carrier quotes before arranging a shipment."
   }
 ];
+
+const sourcingGuideJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      "headline": seoTitle,
+      "description": seoDescription,
+      "url": canonicalUrl,
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://sinotradelink.com/#organization",
+        "name": "Sino Trade Link",
+        "legalName": legal.LEGAL_ENTITY_NAME
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://sinotradelink.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#calculator`,
+      "name": "China-to-US Volumetric Weight, CBM & Landed Freight Calculator",
+      "url": `${canonicalUrl}#freight-calculator`,
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      "inLanguage": "en",
+      "mainEntity": importChecklist.map((item) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a
+        }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sinotradelink.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Sourcing Playbook", "item": canonicalUrl }
+      ]
+    }
+  ]
+};
 ---
 
 <Layout
-  title="China Sourcing, OEM Manufacturing & Shipping Cost Playbook | Sino Trade Link"
-  description="Complete guide to importing from Yiwu & China: 7 shipping methods & landed cost calculator, 9-step private label manufacturing roadmap, MOQ negotiation scripts, and supplier visit guidance."
+  title={seoTitle}
+  description={seoDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={sourcingGuideJsonLd}
   activePage="guide"
 >
   <!-- Hero Section -->
@@ -628,7 +693,10 @@ const importChecklist = [
           <a href="/directory" class="px-4 py-2.5 rounded-xl bg-white text-slate-950 font-black text-xs hover:bg-slate-100 transition-colors">
             Search 27,706 Listed Suppliers
           </a>
-          <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors">Contact us on WhatsApp</a>
+          <a href="/how-it-works" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors">
+            How Verification Works
+          </a>
+          <a href="/contact" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors">Contact Our Yiwu Desk</a>
         </div>
       </div>
     </div>

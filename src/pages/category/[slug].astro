@@ -56,6 +56,21 @@ const whatsappCategoryUrl = `https://wa.me/8613482725985?text=${encodeURICompone
   `Hi SinoTradeLink, I am sourcing "${category.shortName}" in Yiwu (${category.districtLabel}, ${category.floor}). Can your on-ground team help inspect stalls or consolidate samples?`
 )}`;
 
+const categoryFaqs = [
+  {
+    q: `Which district and floor in Yiwu Market has ${category.shortName} suppliers?`,
+    a: `Wholesale ${category.shortName} stalls and direct factory showrooms are concentrated in ${category.districtLabel}, ${category.floor} (best accessed via ${category.gateGuide}). Official Chinese market classification: ${category.chineseCategory}.`
+  },
+  {
+    q: `What is the typical MOQ and master carton CBM for ${category.shortName} in Yiwu?`,
+    a: `Typical minimum order quantity (MOQ) is ${category.typicalMoq}, with an average master carton volume of ${category.avgMasterCartonCbm}.`
+  },
+  {
+    q: `How do buyers evaluate ${category.shortName} quality before paying a deposit?`,
+    a: `Buyers should review written product specifications covering: ${category.qcChecklist.join('; ')}. For qualified buyers with genuine commercial sourcing requirements, Sino Trade Link's Yiwu team can discuss dedicated supplier verification or quality inspection under agreed service terms.`
+  }
+];
+
 const categoryJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -103,32 +118,14 @@ const categoryJsonLd = {
     {
       "@type": "FAQPage",
       "@id": `${canonicalUrl}#faq`,
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `Which district and floor in Yiwu Market has ${category.shortName} suppliers?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Wholesale ${category.shortName} stalls and direct factory showrooms are concentrated in ${category.districtLabel}, ${category.floor} (best accessed via ${category.gateGuide}). Official Chinese market classification: ${category.chineseCategory}.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `What is the typical MOQ and master carton CBM for ${category.shortName} in Yiwu?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Typical minimum order quantity (MOQ) is ${category.typicalMoq}, with an average master carton volume of ${category.avgMasterCartonCbm}.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `How do I verify ${category.shortName} quality before paying a 30% deposit?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Sino Trade Link's bilingual Yiwu field engineers can discuss supplier checks covering: ${category.qcChecklist.join('; ')}.`
-          }
+      "mainEntity": categoryFaqs.map((item) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a
         }
-      ]
+      }))
     }
   ]
 };
@@ -230,10 +227,10 @@ const categoryJsonLd = {
         <div class="space-y-2 max-w-3xl">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">
-              Yiwu Field Engineer QC Protocol
+              Buyer Quality Checklist
             </span>
             <span class="text-xs font-semibold text-slate-500">
-              What we inspect at {category.shortName} stalls:
+              Key {category.shortName} checks before deposit (qualified-buyer verification available under agreed terms):
             </span>
           </div>
           <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
@@ -287,14 +284,29 @@ const categoryJsonLd = {
         ))}
       </div>
 
-      <!-- Explore All 24 Yiwu Wholesale Category Hubs (Internal SEO Link Mesh) -->
-      <div class="mt-16 pt-12 border-t border-slate-200">
+      <!-- Visible Category FAQs (Matches FAQPage JSON-LD) -->
+      <div class="mt-14 pt-10 border-t border-slate-200">
+        <h2 class="text-xl font-black text-slate-900 mb-4">
+          Frequently Asked Questions: {category.shortName} in Yiwu
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+          {categoryFaqs.map((item) => (
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <h3 class="text-sm font-black text-slate-900 mb-2">{item.q}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Explore All {CATEGORY_HUBS.length} Yiwu Wholesale Category Hubs (Internal SEO Link Mesh) -->
+      <div class="pt-10 border-t border-slate-200">
         <div class="mb-6">
           <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
             Yiwu Market Category Index
           </span>
           <h2 class="text-xl font-black text-slate-900">
-            Explore All 24 Yiwu Wholesale Category Hubs
+            Explore All {CATEGORY_HUBS.length} Yiwu Wholesale Category Hubs
           </h2>
         </div>
 

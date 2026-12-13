@@ -4,8 +4,8 @@ import { LEGAL_POLICY_VERSION, resolveLegalConfig } from '../lib/legal';
 
 const legal = await resolveLegalConfig(Astro.locals);
 const canonicalUrl = 'https://sinotradelink.com/contact';
-const seoTitle = 'Contact Sino Trade Link | Yiwu Office, Sourcing Desk & Legal Inquiries';
-const seoDescription = `Contact Sino Trade Link in Yiwu, Zhejiang, China: buyer inquiry desk (support@sinotradelink.com, WhatsApp +86 134 8272 5985), legal (${legal.LEGAL_EMAIL}), and listing takedown support.`;
+const seoTitle = 'Contact Sino Trade Link | Registered Office, Yiwu Team & Buyer Inquiries';
+const seoDescription = `Contact ${legal.LEGAL_ENTITY_NAME} (operator of Sino Trade Link) at ${legal.LEGAL_ADDRESS}: buyer & legal support (support@sinotradelink.com), WhatsApp +86 134 8272 5985, and qualified-buyer verification inquiries.`;
 
 const contactJsonLd = {
   '@context': 'https://schema.org',
@@ -38,11 +38,6 @@ const contactJsonLd = {
           '@type': 'ContactPoint',
           contactType: 'legal and privacy',
           email: legal.LEGAL_EMAIL,
-        },
-        {
-          '@type': 'ContactPoint',
-          contactType: 'ip takedown and opt-out',
-          email: legal.TAKEDOWN_EMAIL,
         },
       ],
     },
@@ -82,14 +77,14 @@ const contactJsonLd = {
         <span class="text-slate-200">Contact Us</span>
       </nav>
       <p class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2">
-        Yiwu Correspondence Office &amp; Support Desks
+        Registered Office &amp; Support Desks
       </p>
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
         Contact Sino Trade Link
       </h1>
       <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-        Reach the appropriate desk directly for supplier quotation inquiries, privacy or billing questions, or listing
-        removal and IP takedown requests.
+        Reach {legal.LEGAL_ENTITY_NAME} and our 5-person Yiwu team for supplier quotation inquiries, qualified-buyer
+        verification requests, legal notices, or directory listing corrections.
       </p>
     </div>
   </section>
@@ -97,9 +92,11 @@ const contactJsonLd = {
   <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2 text-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Buyer &amp; Supplier Desk</p>
-        <h2 class="text-base font-black text-slate-900">Directory &amp; Quote Inquiries</h2>
-        <p class="text-slate-600 leading-relaxed">Questions about listed booths, category catalogs, or product sourcing inquiries.</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Customer Support &amp; Sourcing Desk</p>
+        <h2 class="text-base font-black text-slate-900">Directory, RFQs &amp; Verification</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Supplier quotes, catalog requests, and qualified commercial verification inquiries (subject to assessment and agreed terms).
+        </p>
         <p class="pt-1 font-semibold">Email: <a href="mailto:support@sinotradelink.com" class="text-blue-700 underline">support@sinotradelink.com</a></p>
         <p class="font-semibold">WhatsApp: <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-700 underline">+86 134 8272 5985</a></p>
       </div>
@@ -107,8 +104,8 @@ const contactJsonLd = {
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2 text-xs">
         <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Legal, Billing &amp; Privacy</p>
         <h2 class="text-base font-black text-slate-900">Compliance &amp; Account Desk</h2>
-        <p class="text-slate-600 leading-relaxed">Billing reviews, subscription refunds, privacy rights, and legal notices.</p>
-        <p class="pt-1 font-semibold">Email: <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a></p>
+        <p class="text-slate-600 leading-relaxed">Legal notices, Sino Trade AI (<code>/app</code>) billing reviews, refunds, and privacy requests.</p>
+        <p class="pt-1 font-semibold">Legal Email: <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a></p>
         <p><a href="/refund" class="text-blue-700 underline font-semibold">Refund &amp; Credits Policy &rarr;</a></p>
       </div>
 
@@ -122,16 +119,19 @@ const contactJsonLd = {
     </div>
 
     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-xs text-slate-700 space-y-1.5">
-      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Registered Office &amp; Mailing Address</p>
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Registered Office &amp; Physical Team</p>
       <p class="text-sm font-bold text-slate-900">{legal.LEGAL_ENTITY_NAME}</p>
-      <p>{legal.LEGAL_ADDRESS} (Postal Code: {legal.LEGAL_POSTAL}), People&rsquo;s Republic of China</p>
+      <p><strong>Operated Brands:</strong> Sino Trade Link (<code>sinotradelink.com</code>) &amp; Sino Trade AI (<code>/app</code>)</p>
+      <p><strong>Registered Office:</strong> {legal.LEGAL_ADDRESS} (Postal Code: {legal.LEGAL_POSTAL}), People&rsquo;s Republic of China</p>
+      <p><strong>Physical Team:</strong> 5 staff members working in Yiwu, China</p>
     </div>
 
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
       <div>
-        <h2 class="text-xl font-black text-slate-900">Send a Direct Business Inquiry</h2>
+        <h2 class="text-xl font-black text-slate-900">Send a Direct Business or Verification Inquiry</h2>
         <p class="text-xs text-slate-600 mt-1">
-          Submit your message below. All inquiries require explicit acknowledgment of our Privacy Policy and Terms of Service.
+          Submit your sourcing or verification request below. Dedicated supplier visits, licence checks, sample verification,
+          and quality inspections are evaluated only for qualified buyers with genuine commercial requirements under agreed service terms.
         </p>
       </div>
 
@@ -140,6 +140,22 @@ const contactJsonLd = {
         data-policy-version={LEGAL_POLICY_VERSION}
         class="space-y-4"
       >
+        <div>
+          <label for="contact-service-type" class="block text-xs font-bold text-slate-700 mb-1">Inquiry Topic *</label>
+          <select
+            id="contact-service-type"
+            name="service_type"
+            required
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+          >
+            <option value="General Contact & Directory Inquiry">General Contact &amp; Directory Inquiry</option>
+            <option value="Supplier Quote / Factory RFQ">Supplier Quote / Factory RFQ</option>
+            <option value="Qualified Buyer Verification & Inspection Inquiry">Qualified Buyer Supplier Verification / Inspection Inquiry (Subject to Assessment &amp; Agreed Terms)</option>
+            <option value="Legal, Privacy & Directory Correction">Legal, Privacy &amp; Directory Correction</option>
+            <option value="Merchant Workspace (/app) Support">Merchant Workspace (Sino Trade AI /app) Support</option>
+          </select>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="contact-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
@@ -202,7 +218,7 @@ const contactJsonLd = {
             required
             minlength="10"
             maxlength="4000"
-            placeholder="Describe the products, target market, or question you would like our Yiwu team to review..."
+            placeholder="Describe your product specs, target order volume, supplier booth/company name, or verification requirement..."
             class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
           ></textarea>
         </div>
@@ -259,7 +275,7 @@ const contactJsonLd = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             shop_id: 'GENERAL_CONTACT',
-            service_type: 'General Contact Inquiry',
+            service_type: String(fd.get('service_type') || 'General Contact Inquiry'),
             buyer_name: String(fd.get('buyer_name') || ''),
             buyer_email: String(fd.get('buyer_email') || ''),
             buyer_country: String(fd.get('buyer_country') || 'Global'),

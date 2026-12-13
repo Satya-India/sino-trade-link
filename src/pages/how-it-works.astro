@@ -9,8 +9,17 @@ const [stats, legal] = await Promise.all([
 ]);
 
 const canonicalUrl = 'https://sinotradelink.com/how-it-works';
-const seoTitle = 'How Sino Trade Link Works | Supplier Discovery, RFQs & Due Diligence';
-const seoDescription = `Step-by-step overview of how buyers browse ${stats.totalSuppliers.toLocaleString()} listed Chinese suppliers, submit quotation requests, work with our Yiwu desk, understand fees, and verify suppliers.`;
+const seoTitle = 'How Sino Trade Link Works | Supplier Discovery, RFQs & Qualified Buyer Verification';
+const seoDescription = `Step-by-step overview of how ${legal.LEGAL_ENTITY_NAME} operates Sino Trade Link: browse ${stats.totalSuppliers.toLocaleString()} listed Chinese suppliers free, submit RFQs, and request qualified-buyer Yiwu verification services.`;
+
+const verificationServices = [
+  'Physical supplier visits',
+  'Business licence verification',
+  'Factory or showroom inspections',
+  'Product sample verification',
+  'Product quality inspections',
+  'Supplier background checks',
+];
 
 const faqs = [
   {
@@ -19,15 +28,19 @@ const faqs = [
   },
   {
     q: 'Why do inquiries go through the Sino Trade Link desk instead of showing raw supplier mobile numbers publicly?',
-    a: 'Keeping direct contact routing inside our bilingual desk reduces automated scraping and contact abuse while allowing our staff to request clear written EXW/FOB RMB quotes and specifications in Chinese on your behalf.',
+    a: 'Keeping direct contact routing inside our Yiwu team reduces automated scraping and contact abuse while allowing our staff to request clear written EXW/FOB RMB quotes and specifications in Chinese on your behalf.',
   },
   {
-    q: 'Are suppliers on Sino Trade Link audited or guaranteed?',
-    a: 'No. Directory profiles, booth numbers, and manufacturer classifications are provided strictly "AS-IS" for discovery and reference. Buyers remain responsible for confirming written specifications, compliance documents, sample quality, and independent pre-shipment inspection before making commercial commitments.',
+    q: 'Are suppliers listed in the directory pre-verified or guaranteed?',
+    a: 'No. Directory profiles, booth numbers, and manufacturer classifications are provided strictly "AS-IS" for discovery and reference. Listing on Sino Trade Link does not mean every supplier has been independently verified, and buyers should confirm written terms before making commercial commitments.',
+  },
+  {
+    q: 'Does your Yiwu team provide supplier verification and quality inspections?',
+    a: 'Yes. Our 5-person Yiwu ground team provides physical supplier visits, business licence verification, factory or showroom inspections, product sample verification, product quality inspections, and supplier background checks — strictly for qualified customers with genuine commercial sourcing requirements, subject to assessment and agreed service terms.',
   },
   {
     q: 'When do paid fees apply?',
-    a: 'Public buyer browsing and submitting quote inquiries cost nothing. Optional off-platform sourcing or consolidation assistance is scoped separately in writing, while paid Sino Trade AI (/app) merchant memberships apply only to registered exporter accounts under our Refund, Credits & Subscription Policy.',
+    a: 'Public buyer browsing and submitting quote inquiries cost nothing. Dedicated verification or inspection engagements for qualified commercial buyers are agreed separately in writing, while Sino Trade AI (/app) merchant plans apply only to registered exporter accounts under our Refund, Credits & Subscription Policy.',
   },
 ];
 
@@ -42,6 +55,14 @@ const howItWorksJsonLd = {
       url: 'https://sinotradelink.com/',
       email: 'support@sinotradelink.com',
       telephone: '+86 134 8272 5985',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: legal.LEGAL_ADDRESS,
+        addressLocality: 'Yiwu',
+        addressRegion: 'Zhejiang',
+        postalCode: legal.LEGAL_POSTAL,
+        addressCountry: 'CN',
+      },
     },
     {
       '@type': 'WebPage',
@@ -54,8 +75,8 @@ const howItWorksJsonLd = {
     {
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,
-      name: 'Sino Trade Link Supplier Discovery & Bilingual Quotation Desk',
-      serviceType: 'B2B Supplier Directory and Quotation Coordination',
+      name: 'Sino Trade Link Supplier Discovery & Yiwu Desk',
+      serviceType: 'B2B Supplier Directory, Quotation Coordination, and Qualified-Buyer Verification',
       provider: { '@id': 'https://sinotradelink.com/#organization' },
       areaServed: 'Worldwide',
       url: canonicalUrl,
@@ -100,14 +121,14 @@ const howItWorksJsonLd = {
         <span class="text-slate-200">How It Works</span>
       </nav>
       <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">
-        Buyer Workflow, Desk Coordination &amp; Data Limitations
+        Buyer Workflow, Qualified Verification &amp; Data Limitations
       </p>
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
         How Sino Trade Link Works
       </h1>
       <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-        Understand how buyers find suppliers across Yiwu and Chinese industrial hubs, submit quote inquiries, use our
-        bilingual coordination desk, and run independent due diligence before ordering.
+        Operated by <strong>{legal.LEGAL_ENTITY_NAME}</strong> in Yiwu, China. Learn how buyers discover listed suppliers,
+        submit quote inquiries, request qualified-buyer supplier verification, and confirm commercial commitments safely.
       </p>
     </div>
   </section>
@@ -129,7 +150,7 @@ const howItWorksJsonLd = {
         <h2 class="text-lg font-black text-slate-900">Submit a Consent-Logged Quote Inquiry</h2>
         <p class="text-xs text-slate-600 leading-relaxed">
           From any supplier profile or via <a href="/contact" class="text-blue-700 underline font-semibold">Contact Us</a>, share your target specs, quantity,
-          and destination country. Inquiries are logged with versioned privacy consent (<code>POST /api/inquiry</code>) and routed to our bilingual team.
+          and destination country. Inquiries are logged with versioned privacy consent and routed to our 5-person Yiwu team.
         </p>
       </div>
 
@@ -145,12 +166,54 @@ const howItWorksJsonLd = {
 
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
         <span class="inline-flex px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">Step 4</span>
-        <h2 class="text-lg font-black text-slate-900">Independent Verification &amp; Contract Control</h2>
+        <h2 class="text-lg font-black text-slate-900">Verification &amp; Independent Due Diligence</h2>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Directory entries are provided strictly <strong>&ldquo;AS-IS&rdquo;</strong> (<a href="/terms" class="text-blue-700 underline">Terms of Service</a>).
-          Buyers should obtain written pro-forma invoices, inspect physical samples, confirm required destination certificates,
-          and arrange third-party pre-shipment inspection prior to final balance payment.
+          Directory entries are provided strictly <strong>&ldquo;AS-IS&rdquo;</strong> (<a href="/terms" class="text-blue-700 underline">Terms of Service</a>)
+          and are not pre-verified. Qualified commercial buyers may inquire below for dedicated Yiwu ground-team
+          verification or arrange independent third-party inspection before final payment.
         </p>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">Yiwu Ground Team (5 Staff in Yiwu, China)</p>
+        <h2 class="text-xl font-black text-slate-900">Supplier Verification Services for Qualified Commercial Buyers</h2>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          When buyers have genuine commercial sourcing requirements, our ground team in Yiwu can evaluate requests for:
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
+        {verificationServices.map((svc) => (
+          <li class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-semibold text-slate-800">
+            {svc}
+          </li>
+        ))}
+      </ul>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 leading-relaxed">
+        <strong>Commercial Eligibility Notice:</strong> Verification and inspection services are available only to qualified
+        customers with genuine commercial sourcing requirements, subject to assessment and agreed written service terms.
+        They are not automatically available to every visitor and do not imply blanket verification or guaranteed reliability
+        for listed directory stalls.
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href="/contact"
+          class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors"
+        >
+          Request Verification or Commercial RFQ &rarr;
+        </a>
+        <a
+          href="https://wa.me/8613482725985"
+          target="_blank"
+          rel="noopener"
+          class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition-colors"
+        >
+          Message Yiwu Desk on WhatsApp
+        </a>
       </div>
     </div>
 
@@ -175,10 +238,10 @@ const howItWorksJsonLd = {
     </div>
 
     <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-blue-700">
-      <a href="/about" class="hover:underline">About Sino Trade Link &rarr;</a>
-      <a href="/contact" class="hover:underline">Contact &amp; Office Details &rarr;</a>
+      <a href="/about" class="hover:underline">About {legal.LEGAL_ENTITY_NAME} &rarr;</a>
+      <a href="/contact" class="hover:underline">Contact &amp; Registered Office &rarr;</a>
       <a href="/sourcing-guide" class="hover:underline">China Sourcing &amp; Freight Playbook &rarr;</a>
-      <a href="/directory" class="hover:underline">Search 27,706 Suppliers &rarr;</a>
+      <a href="/directory" class="hover:underline">Search {stats.totalSuppliers.toLocaleString()} Suppliers &rarr;</a>
     </div>
   </section>
 </Layout>

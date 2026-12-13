@@ -43,6 +43,17 @@ const whatsappDistrictUrl = `https://wa.me/8613482725985?text=${encodeURICompone
   `Hi Sino Trade Link, I am looking to source products from ${district.name} (${district.chineseName}). Can your bilingual team help coordinate supplier quotes and samples?`
 )}`;
 
+const districtFaqs = [
+  {
+    q: `What products are sold in ${district.name} (${district.chineseName})?`,
+    a: `${district.name} specializes in ${district.primarySectors.join(', ')}. Sino Trade Link currently lists ${allResult.total.toLocaleString()} booths and suppliers in this district.`,
+  },
+  {
+    q: `How do international buyers request quotes from ${district.name} suppliers?`,
+    a: `Open any listed supplier profile to submit an RFQ or contact Sino Trade Link's bilingual desk on WhatsApp (+86 134 8272 5985). Dedicated verification and inspection services are available only to qualified commercial buyers under agreed service terms; buyers should always confirm written specs before bulk payment.`,
+  },
+];
+
 const districtJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -75,24 +86,14 @@ const districtJsonLd = {
     {
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: `What products are sold in ${district.name} (${district.chineseName})?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `${district.name} specializes in ${district.primarySectors.join(', ')}. Sino Trade Link currently lists ${allResult.total.toLocaleString()} booths and suppliers in this district.`,
-          },
+      mainEntity: districtFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
         },
-        {
-          '@type': 'Question',
-          name: `How do international buyers request quotes from ${district.name} suppliers?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Open any listed supplier profile to submit an RFQ or contact Sino Trade Link's bilingual sourcing desk on WhatsApp (+86 134 8272 5985). Written specifications and third-party pre-shipment inspection should be confirmed before bulk payment.`,
-          },
-        },
-      ],
+      })),
     },
   ],
 };
@@ -239,6 +240,18 @@ const districtJsonLd = {
       </div>
 
       <div class="mt-14 pt-10 border-t border-slate-200">
+        <h2 class="text-lg font-black text-slate-900 mb-4">
+          Frequently Asked Questions: {district.name}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+          {districtFaqs.map((item) => (
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <h3 class="text-sm font-black text-slate-900 mb-2">{item.q}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+
         <h2 class="text-lg font-black text-slate-900 mb-4">
           Explore Other Yiwu Wholesale Market Districts
         </h2>

@@ -1,57 +1,46 @@
 # Sino Trade Link (Full Specification)
 
-> B2B supplier directory and offline sourcing intelligence platform for China's physical wholesale markets.
+> China-wide B2B supplier discovery directory, wholesale market intelligence, and quotation desk operated by Longhongmaoyi Trading (龙鸿贸易).
 
-Sino Trade Link provides 100% free-to-browse access to 27,706 listed suppliers operating inside Yiwu International Trade City (Futian Market Districts 1–5), Huangyuan Garment Market, and the International Production Materials Market in Zhejiang, alongside nationwide China factory procurement (Shenzhen, Guangzhou, Dongguan, Ningbo, Foshan & beyond).
+- **Registered Business Entity:** Longhongmaoyi Trading (龙鸿贸易)
+- **Registered Office:** 711, Dingfu Plaza, Futian Street, Yiwu City, Zhejiang Province, China (`322000`)
+- **Physical Ground Team:** 5 staff members working in Yiwu, China
+- **Customer Support & Legal Contact:** `support@sinotradelink.com` (WhatsApp: `+86 134 8272 5985`)
+- **Operated Brands:** Sino Trade Link (`https://sinotradelink.com`) and Sino Trade AI (`https://sinotradelink.com/app`, `https://app.sinotradelink.com`)
 
-## Core Navigation & Directories
+Sino Trade Link provides free-to-browse public access to 27,706 listed suppliers across Yiwu International Trade City (Futian Market Districts 1–5), Huangyuan Clothing Market, and the International Production Materials Market, along with 26 category hubs and 100 country import corridors. All listings are provided "AS-IS" without blanket verification. Dedicated supplier verification services (physical visits, business licence checks, factory/showroom inspections, sample verification, quality inspections, supplier background checks) are available strictly to qualified commercial buyers under agreed service terms.
 
-- [Wholesale Market Directory](https://sinotradelink.com/directory): Search 27,706 listed suppliers and their booth coordinates free of charge and request managed factory quotes via Sino Trade Link.
-- [Market Floor Map](https://sinotradelink.com/market-map): Interactive district floor plan and physical navigation guide for Yiwu Futian Market.
-- [100-Country Sourcing Corridors](https://sinotradelink.com/countries): Landed customs compliance and Ningbo sea/air freight schedules for 100 global import markets.
-- [Global Supplier Onboarding](https://sinotradelink.com/for-suppliers): Application portal for manufacturers and international trade suppliers to list on the platform.
-- [Public Suppliers API](https://sinotradelink.com/api/suppliers.json): JSON feed of listed market suppliers and stall locations.
+## Core Navigation & Credibility Pages
 
-## Market Districts Overview
+- [Wholesale Market Directory](https://sinotradelink.com/directory): Search 27,706 listed suppliers free of charge and submit consent-logged quotation inquiries.
+- [About Longhongmaoyi Trading (龙鸿贸易)](https://sinotradelink.com/about): Entity disclosures, brand separation, fee clarity, and due diligence limitations.
+- [How Sino Trade Link Works](https://sinotradelink.com/how-it-works): Four-step buyer workflow and qualified-buyer verification terms.
+- [Contact & Yiwu Office](https://sinotradelink.com/contact): Direct business and verification inquiry intake (`support@sinotradelink.com`).
+- [Market Floor Map](https://sinotradelink.com/market-map): Floor-by-floor layout, 5 niche complexes, and 14 specialized streets.
+- [China Sourcing, OEM & Freight Playbook](https://sinotradelink.com/sourcing-guide): Interactive CBM & volumetric freight calculator, shipping modes, OEM roadmap, and checklists.
+- [100-Country Sourcing Corridors](https://sinotradelink.com/countries): Port, transit, and customs compliance references for 100 import destinations.
+- [Supplier Directory Listing Application](https://sinotradelink.com/for-suppliers): Public supplier onboarding portal.
 
-### District 1
-- [District 1 Directory](https://sinotradelink.com/directory?district=1): 5,665+ stalls across 4 floors.
-- Categories: Toys, plush animals, artificial flowers, jewelry, ornaments, crystal, decorative crafts, and porcelain.
-- Floors: 1st Floor (Toys & Plush), 2nd Floor (Jewelry & Accessories), 3rd Floor (Crafts & Porcelain), 4th Floor (Factory Outlets).
+## Canonical Market Districts
 
-### District 2
-- [District 2 Directory](https://sinotradelink.com/directory?district=2): 5,075+ stalls across 5 floors.
-- Categories: Hardware tools, locks, electrical equipment, kitchenware, household appliances, telecommunications, clocks, watches, luggage, and bags.
+- [Yiwu Futian District 1](https://sinotradelink.com/district/futian-district-1): Toys, plush animals, artificial flowers, fashion jewelry, ornaments, and crafts.
+- [Yiwu Futian District 2](https://sinotradelink.com/district/futian-district-2): Hardware tools, locks, electrical supplies, kitchenware, small appliances, watches, clocks, and luggage.
+- [Yiwu Futian District 3](https://sinotradelink.com/district/futian-district-3): Stationery, office/school supplies, eyewear, sunglasses, cosmetics, sporting goods, zippers, and buttons.
+- [Yiwu Futian District 4](https://sinotradelink.com/district/futian-district-4): Socks, hosiery, daily necessities, footwear, hats, gloves, scarves, and sewing supplies.
+- [Yiwu Futian District 5](https://sinotradelink.com/district/futian-district-5): Home textiles, bedding, curtains, fabrics, auto accessories, and imported goods.
+- [Huangyuan Clothing Market](https://sinotradelink.com/district/huangyuan-clothing-market): Men's, women's, and children's wholesale garments and denim.
+- [International Production Materials Market](https://sinotradelink.com/district/production-materials-market): Machinery, commercial lighting, leather, raw materials, and packaging.
 
-### District 3
-- [District 3 Directory](https://sinotradelink.com/directory?district=3): 5,142+ stalls across 5 floors.
-- Categories: Stationery, school supplies, office equipment, eyewear, sunglasses, sporting goods, recreation equipment, zippers, and garment buttons.
+## Legal & XML Sitemaps (31,174 Public Canonical URLs)
 
-### District 4
-- [District 4 Directory](https://sinotradelink.com/directory?district=4): 5,041+ stalls across 5 floors.
-- Categories: Socks, hosiery, daily necessities, cosmetics, gloves, hats, footwear, shoes, belts, scarves, and sewing materials.
-
-### District 5
-- [District 5 Directory](https://sinotradelink.com/directory?district=5): 4,100+ stalls across 5 floors.
-- Categories: Home textiles, bedsheets, curtains, raw textile fabrics, auto parts, vehicle accessories, and imported international food & lifestyle goods.
-
-### District 6 (Huangyuan Garment Market)
-- [Huangyuan Market Directory](https://sinotradelink.com/directory?district=6): 1,850+ apparel stalls across 8 floors.
-- Categories: Men's apparel, women's fashion, jeans and denim, children's wear, knitwear, and leather outerwear.
-
-### District 7 (Production Materials Market)
-- [Production Materials Directory](https://sinotradelink.com/directory?district=7): 464+ industrial supplier stalls.
-- Categories: Plastic injection molding supplies, packaging materials, commercial printing, machinery accessories.
-
-## Sitemaps & Feeds
-
-- [Main XML Sitemap](https://sinotradelink.com/sitemap.xml): Primary sitemap index for search engine discovery.
-- [Static Pages & Categories Sitemap](https://sinotradelink.com/sitemaps/pages.xml): Sitemap of core marketing, sourcing playbook, and 24 category hub pages.
-- [100-Country Corridors Sitemap](https://sinotradelink.com/sitemaps/countries.xml): 2,501 dedicated country & country-category corridor URLs.
-- [Multilingual Localized Sitemap](https://sinotradelink.com/sitemaps/i18n.xml): 735 localized pages across es, pt, fr, de, ar, ru, and it.
-- [Suppliers Sitemap Batch 1](https://sinotradelink.com/sitemaps/suppliers-1.xml): XML sitemap for supplier stall profiles (1–5,000).
-- [Suppliers Sitemap Batch 2](https://sinotradelink.com/sitemaps/suppliers-2.xml): XML sitemap for supplier stall profiles (5,001–10,000).
-- [Suppliers Sitemap Batch 3](https://sinotradelink.com/sitemaps/suppliers-3.xml): XML sitemap for supplier stall profiles (10,001–15,000).
-- [Suppliers Sitemap Batch 4](https://sinotradelink.com/sitemaps/suppliers-4.xml): XML sitemap for supplier stall profiles (15,001–20,000).
-- [Suppliers Sitemap Batch 5](https://sinotradelink.com/sitemaps/suppliers-5.xml): XML sitemap for supplier stall profiles (20,001–25,000).
-- [Suppliers Sitemap Batch 6](https://sinotradelink.com/sitemaps/suppliers-6.xml): XML sitemap for supplier stall profiles (25,001–27,706).
+- [Privacy Policy](https://sinotradelink.com/privacy) · [Terms of Service](https://sinotradelink.com/terms) · [Refund & Credits Policy](https://sinotradelink.com/refund) · [Takedown & PII Erasure](https://sinotradelink.com/takedown)
+- [Main XML Sitemap Index](https://sinotradelink.com/sitemap.xml): Primary sitemap index for search engines.
+- [Static Pages, Districts & 26 Category Hubs](https://sinotradelink.com/sitemaps/pages.xml): 46 core, trust, legal, district, and category hub URLs.
+- [100-Country Corridors Sitemap](https://sinotradelink.com/sitemaps/countries.xml): 2,701 country and country-category corridor URLs.
+- [Multilingual Localized Sitemap](https://sinotradelink.com/sitemaps/i18n.xml): 721 localized URLs across `es`, `pt`, `fr`, `de`, `ar`, `ru`, and `it`.
+- [Suppliers Sitemap Batch 1](https://sinotradelink.com/sitemaps/suppliers-1.xml): Supplier profiles 1–5,000.
+- [Suppliers Sitemap Batch 2](https://sinotradelink.com/sitemaps/suppliers-2.xml): Supplier profiles 5,001–10,000.
+- [Suppliers Sitemap Batch 3](https://sinotradelink.com/sitemaps/suppliers-3.xml): Supplier profiles 10,001–15,000.
+- [Suppliers Sitemap Batch 4](https://sinotradelink.com/sitemaps/suppliers-4.xml): Supplier profiles 15,001–20,000.
+- [Suppliers Sitemap Batch 5](https://sinotradelink.com/sitemaps/suppliers-5.xml): Supplier profiles 20,001–25,000.
+- [Suppliers Sitemap Batch 6](https://sinotradelink.com/sitemaps/suppliers-6.xml): Supplier profiles 25,001–27,706.
