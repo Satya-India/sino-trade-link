@@ -64,7 +64,8 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
-      'X-Content-Type-Options': 'nosniff'
+      'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, nofollow'
     }
   });
 };

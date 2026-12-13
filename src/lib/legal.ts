@@ -18,11 +18,11 @@ export interface LegalConfig {
 }
 
 export const DEFAULT_LEGAL_CONFIG: LegalConfig = {
-  LEGAL_ENTITY_NAME: 'Sino Trade Link / Sino Trade AI (LONGHONGMAOYI)',
-  LEGAL_ADDRESS: '711 Dingfu Plaza, Futian Street, Yiwu City, Zhejiang Province, China',
+  LEGAL_ENTITY_NAME: 'Longhongmaoyi Trading (龙鸿贸易)',
+  LEGAL_ADDRESS: '711, Dingfu Plaza, Futian Street, Yiwu City, Zhejiang Province, China',
   LEGAL_POSTAL: '322000',
-  LEGAL_EMAIL: 'legal@sinotradelink.com',
-  TAKEDOWN_EMAIL: 'satya@yiwutradelink.com',
+  LEGAL_EMAIL: 'support@sinotradelink.com',
+  TAKEDOWN_EMAIL: 'support@sinotradelink.com',
 };
 
 function pickEnvValue(env: Record<string, unknown> | undefined, key: keyof LegalConfig): string {

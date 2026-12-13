@@ -1,10 +1,78 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { WHOLESALE_MARKETS, NICHE_MARKETS, SPECIALIZED_STREETS } from '../lib/markets';
-import { getDistrictUrlById } from '../lib/districts';
+import { DISTRICT_HUBS, getDistrictUrlById } from '../lib/districts';
 import { getFloorStats } from '../lib/data';
+import { resolveLegalConfig } from '../lib/legal';
 
-const floorStats = await getFloorStats();
+const [floorStats, legal] = await Promise.all([
+  getFloorStats(),
+  resolveLegalConfig(Astro.locals),
+]);
+
+const canonicalUrl = 'https://sinotradelink.com/market-map';
+const seoTitle = 'Yiwu Market Map, 5 Niche Markets & 14 Stock Streets | Sino Trade Link';
+const seoDescription = 'Complete floor-by-floor navigation guide for Yiwu Futian International Trade City (Districts 1–5), 5 Niche Wholesale Markets, and 14 Specialized Stock-Lot Streets with Chinese taxi addresses.';
+
+const marketMapJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: seoTitle,
+      description: seoDescription,
+      inLanguage: 'en',
+      isPartOf: { '@id': 'https://sinotradelink.com/#website' },
+      about: { '@id': `${canonicalUrl}#place` },
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://sinotradelink.com/#organization',
+        name: 'Sino Trade Link',
+        legalName: legal.LEGAL_ENTITY_NAME,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        name: 'Yiwu Wholesale Market District Hubs',
+        numberOfItems: DISTRICT_HUBS.length,
+        itemListElement: DISTRICT_HUBS.map((hub, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `https://sinotradelink.com/district/${hub.slug}`,
+          name: `${hub.name} (${hub.chineseName})`,
+        })),
+      },
+    },
+    {
+      '@type': 'Place',
+      '@id': `${canonicalUrl}#place`,
+      name: 'Yiwu International Trade City (Futian Market)',
+      alternateName: '义乌国际商贸城',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'No. 69, Chouzhou North Road',
+        addressLocality: 'Yiwu',
+        addressRegion: 'Zhejiang',
+        postalCode: '322000',
+        addressCountry: 'CN',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 29.3269,
+        longitude: 120.1058,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sinotradelink.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Market Map', item: canonicalUrl },
+      ],
+    },
+  ],
+};
 
 const tipsByDistrict: Record<string, string[]> = {
   'district-1': [
@@ -41,8 +109,10 @@ const tipsByDistrict: Record<string, string[]> = {
 ---
 
 <Layout 
-  title="Yiwu Market Map, 5 Niche Markets & 14 Stock Streets | Sino Trade Link"
-  description="Complete floor-by-floor navigation guide for Yiwu Futian International Trade City (Districts 1–5), 5 Niche Wholesale Markets, and 14 Specialized Stock-Lot Streets with Chinese taxi addresses."
+  title={seoTitle}
+  description={seoDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={marketMapJsonLd}
   activePage="map"
 >
   <!-- Hero Section -->

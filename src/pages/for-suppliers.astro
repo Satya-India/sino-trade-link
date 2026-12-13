@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getStats } from '../lib/data';
+
+const stats = await getStats();
 ---
 
 <Layout title="List Your Factory or Export Business | SinoTradeLink Global Trade Directory" activePage="suppliers">
@@ -22,23 +25,23 @@ import Layout from '../layouts/Layout.astro';
         Connect directly with importers, volume distributors, and procurement managers from the US, Europe, Middle East, and Latin America. Apply for a supplier listing on SinoTradeLink.
       </p>
 
-      <!-- Trust Metrics -->
+      <!-- Directory Telemetry -->
       <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-center">
         <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-          <div class="text-xl sm:text-2xl font-black text-white">50,000+</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Global Buyer Searches</div>
+          <div class="text-xl sm:text-2xl font-black text-white">{stats.totalSuppliers.toLocaleString()}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Listed Suppliers</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-          <div class="text-xl sm:text-2xl font-black text-amber-400">0%</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Middleman Markups</div>
+          <div class="text-xl sm:text-2xl font-black text-amber-400">Free</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Buyer Directory Browsing</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
           <div class="text-xl sm:text-2xl font-black text-emerald-400">Direct</div>
           <div class="text-[11px] text-slate-400 mt-0.5">WhatsApp & RFQ Leads</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-          <div class="text-xl sm:text-2xl font-black text-blue-400">AI-Indexed</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">LLM & Search Visibility</div>
+          <div class="text-xl sm:text-2xl font-black text-blue-400">100</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Country Trade Corridors</div>
         </div>
       </div>
     </div>
@@ -52,9 +55,9 @@ import Layout from '../layouts/Layout.astro';
         <div class="absolute -top-32 -right-32 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="border-b border-slate-800 pb-6 mb-8">
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Supplier Verification & Listing Application</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Supplier Directory Listing Application</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-            Fill in your business credentials. Our international trade team will review your product catalog and contact you within 24 hours on WhatsApp or email to review your listing.
+            Submit your business details for directory review by Longhongmaoyi Trading (龙鸿贸易), operator of Sino Trade Link. Our Yiwu team reviews submitted details and follows up via WhatsApp or email.
           </p>
         </div>
 
@@ -264,30 +267,30 @@ import Layout from '../layouts/Layout.astro';
   <!-- How It Works Section -->
   <section class="py-16 bg-slate-900 border-t border-slate-800 text-slate-300">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h3 class="text-xl font-bold text-white text-center mb-10">How Verification & Listing Works</h3>
+      <h3 class="text-xl font-bold text-white text-center mb-10">How Directory Listing Review Works</h3>
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
           <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm mb-4">1</div>
           <h4 class="text-white font-bold text-sm mb-2">Submit Business Details</h4>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Provide your factory location, business license or export credentials, and key product catalogs.
+            Provide your factory or booth location, product categories, and business contact details.
           </p>
         </div>
 
         <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
           <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-sm mb-4">2</div>
-          <h4 class="text-white font-bold text-sm mb-2">Ground & Catalog Review</h4>
+          <h4 class="text-white font-bold text-sm mb-2">Directory &amp; Catalog Review</h4>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Our trade desk verifies your physical booth or factory credentials and indexes your products for search and AI discovery.
+            Our Yiwu team reviews your application details for spam prevention and directory completeness before publication. Listing does not constitute independent certification.
           </p>
         </div>
 
         <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
           <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm mb-4">3</div>
-          <h4 class="text-white font-bold text-sm mb-2">Direct Buyer Leads</h4>
+          <h4 class="text-white font-bold text-sm mb-2">Receive Buyer Inquiries</h4>
           <p class="text-xs text-slate-400 leading-relaxed">
-            International importers contact you directly via your WhatsApp number and RFQ inbox. Zero middleman fees.
+            Buyers discover your listed profile and submit quotation inquiries routed through our desk. Read <a href="/about" class="text-blue-400 underline">About Us</a> and <a href="/how-it-works" class="text-blue-400 underline">How It Works</a>.
           </p>
         </div>
       </div>
@@ -365,7 +368,7 @@ ${description}`;
           feedback.innerHTML = `
             <div class="font-bold text-sm text-emerald-300 mb-1">✅ Application Received!</div>
             <p>Thank you, <strong>${contactPerson}</strong>. Your listing request for <strong>${company}</strong> has been registered (Ref: <code class="font-mono text-amber-300">${data.inquiryId ? data.inquiryId.slice(0, 8) : 'SUBMITTED'}</code>).</p>
-            <p class="mt-2">Our trade onboarding desk will reach out to your WhatsApp (<strong class="font-mono">${phone}</strong>) within 24 hours.</p>
+            <p class="mt-2">Our Yiwu onboarding team will review your submission and follow up via WhatsApp (<strong class="font-mono">${phone}</strong>) or email.</p>
           `;
           feedback.classList.remove('hidden');
           form.reset();

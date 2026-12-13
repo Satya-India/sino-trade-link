@@ -116,6 +116,29 @@ const whatsappPrefillMsg = encodeURIComponent(
 );
 const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefillMsg}`;
 
+const supplierFaqs = [
+  {
+    q: `Where is ${supplierName} located inside Yiwu Wholesale Market?`,
+    a: `${supplierName} operates a listed wholesale stall in ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}${supplier.street ? `, Street ${supplier.street}` : ''}, Booth ${supplier.booth_no || 'N/A'} (${supplier.full_location || 'Yiwu International Trade City, Zhejiang, China'}).`
+  },
+  {
+    q: `Is ${supplierName} (${boothLabel}) listed as a direct factory or trading stall?`,
+    a: isDirectFactory
+      ? `${supplierName} (${supplier.company_name || supplierName}) is listed in the directory as a direct manufacturer showroom in Yiwu Futian Market${supplier.years_in_futian ? ` with ${supplier.years_in_futian} years in Futian` : ''}. Directory classifications are provided "AS-IS"; qualified commercial buyers can contact Sino Trade Link to inquire about supplier verification under agreed service terms.`
+      : `${supplierName} is a listed wholesale market distributor at ${boothLabel} in ${districtName}. Contact Sino Trade Link to request supplier outreach, product catalogs, and EXW/FOB wholesale quotations.`
+  },
+  {
+    q: `What wholesale products does ${supplierName} supply?`,
+    a: sampleProducts.length > 0
+      ? `${supplierName} lists wholesale ${sampleProducts.join(', ')}${translatedCategory ? ` under market category ${translatedCategory}` : ''}.`
+      : `${supplierName} lists wholesale merchandise in ${districtName}${translatedCategory ? ` (${translatedCategory})` : ''}.`
+  },
+  {
+    q: `How do I request a factory quote or inquire about verification for ${supplierName}?`,
+    a: `Submit a quote request on this page or message Sino Trade Link's bilingual desk on WhatsApp (+86 134 8272 5985). Our team reaches out to request RMB pricing and specifications, and offers supplier visits, business licence checks, sample verification, or quality inspections strictly for qualified commercial buyers under agreed service terms.`
+  }
+];
+
 // Multi-entity Schema.org JSON-LD (@graph: WholesaleStore + BreadcrumbList + FAQPage)
 const supplierJsonLd = {
   "@context": "https://schema.org",
@@ -196,44 +219,14 @@ const supplierJsonLd = {
     {
       "@type": "FAQPage",
       "@id": `${canonicalUrl}#faq`,
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `Where is ${supplierName} located inside Yiwu Wholesale Market?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `${supplierName} operates a physical wholesale stall in ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}${supplier.street ? `, Street ${supplier.street}` : ''}, Booth ${supplier.booth_no || 'N/A'} (${supplier.full_location || 'Yiwu International Trade City, Zhejiang, China'}).`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `Is ${supplierName} (Booth ${supplier.booth_no || 'N/A'}) a direct factory or trading company?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": isDirectFactory
-              ? `Yes, ${supplierName} (${supplier.company_name || supplierName}) is classified as a direct manufacturer showroom in Yiwu Futian Market${supplier.years_in_futian ? ` with ${supplier.years_in_futian}+ years of market history` : ''}. Buyers can book a supplier visit through Sino Trade Link.`
-              : `${supplierName} is a listed wholesale market distributor located at Booth ${supplier.booth_no || 'N/A'} in ${districtName}. Contact Sino Trade Link to request direct supplier outreach, product catalogs, and EXW/FOB wholesale quotations.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `What wholesale products does ${supplierName} supply?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": sampleProducts.length > 0
-              ? `${supplierName} specializes in wholesale ${sampleProducts.join(', ')}${translatedCategory ? ` under official market category ${translatedCategory}` : ''}.`
-              : `${supplierName} supplies wholesale merchandise in ${districtName}${translatedCategory ? ` (${translatedCategory})` : ''}.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `How do I request a factory quote or place an order with ${supplierName}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Submit a quote request on this page or message Sino Trade Link's bilingual China sourcing desk on WhatsApp. Our team contacts ${supplier.contact_person || 'the Stall Manager'} at Booth ${supplier.booth_no || 'N/A'} or partner factories across China to request direct RMB pricing, product specifications, and quotation terms.`
-          }
+      "mainEntity": supplierFaqs.map((item) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a
         }
-      ]
+      }))
     }
   ]
 };
@@ -491,37 +484,17 @@ const supplierJsonLd = {
               Frequently Asked Questions About {supplierName}
             </h2>
             <div class="space-y-2.5">
-              <details name="stall-faq-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4" open>
-                <summary class="font-bold text-xs text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-                  <span>Where is {supplierName} located inside Yiwu Wholesale Market?</span>
-                  <span class="text-blue-600 font-black group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  <strong>{supplierName}</strong> operates a physical showroom in <strong>{districtName}</strong>, located at <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}{supplier.street ? `, Street ${supplier.street}` : ''}, Booth {supplier.booth_no || 'N/A'}</strong> ({supplier.full_location || 'Yiwu International Trade City, Zhejiang, China'}). You can view the full building layout on our <a href="/market-map" class="text-blue-600 font-semibold hover:underline">Interactive Yiwu Market Floor Map</a>.
-                </p>
-              </details>
-
-              <details name="stall-faq-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-                <summary class="font-bold text-xs text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-                  <span>Is {supplierName} a direct manufacturer or a wholesale trading booth?</span>
-                  <span class="text-blue-600 font-black group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  {isDirectFactory
-                    ? `Yes — ${supplierName} (${supplier.company_name || supplierName}) is listed as a direct manufacturer showroom in Yiwu Futian Market. For OEM custom molds or bulk orders over $5,000, we recommend booking a supplier visit.`
-                    : `${supplierName} is a listed wholesale market stall at ${boothLabel} in ${districtName}. Sino Trade Link can coordinate with this supplier on your behalf to request catalog details, production capabilities, and EXW/FOB quotations.`}
-                </p>
-              </details>
-
-              <details name="stall-faq-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-                <summary class="font-bold text-xs text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-                  <span>What is the typical MOQ and lead time when ordering from {boothLabel}?</span>
-                  <span class="text-blue-600 font-black group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  For ready-stock wholesale items in {districtName}, stalls typically accept minimum orders of <strong>1 to 5 master cartons</strong> (with 3–7 day delivery to Yiwu consolidation warehouses or Ningbo Port). For custom private-label packaging or OEM production runs, see our <a href="/sourcing-guide#oem-roadmap" class="text-blue-600 font-semibold hover:underline">MOQ Negotiation Scripts & OEM Playbook</a>.
-                </p>
-              </details>
+              {supplierFaqs.map((item, idx) => (
+                <details name="stall-faq-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4" open={idx === 0}>
+                  <summary class="font-bold text-xs text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
+                    <span>{item.q}</span>
+                    <span class="text-blue-600 font-black group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
