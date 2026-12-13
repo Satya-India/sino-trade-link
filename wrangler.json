@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "china-trade-link",
+  "name": "sino-trade-link",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "d1_databases": [
@@ -19,5 +19,20 @@
   "vars": {
     "CHATBOT_ENABLED": "true",
     "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com"
+  },
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "c1493b32cbd54dd09c1ca4ea9dd61439"
+      }
+    ],
+    "images": {
+      "binding": "IMAGES"
+    },
+    "vars": {
+      "CHATBOT_ENABLED": "true",
+      "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com"
+    }
   }
 }

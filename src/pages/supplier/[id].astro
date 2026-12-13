@@ -111,7 +111,7 @@ const seoKeywords = [
 const canonicalUrl = `https://sinotradelink.com/supplier/${supplier.shop_id}`;
 
 const whatsappPrefillMsg = encodeURIComponent(
-  `Hi SinoTradeLink, I am reviewing supplier "${supplierName}" (Booth ${supplier.booth_no || 'N/A'}, ${districtName}). Can your on-ground team visit this stall for inspection/pricing?`
+  `Hi SinoTradeLink, I am reviewing supplier "${supplierName}" (Booth ${supplier.booth_no || 'N/A'}, ${districtName}). Can your sourcing desk request a quotation and product specs for this listing?`
 );
 const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefillMsg}`;
 
@@ -211,7 +211,7 @@ const supplierJsonLd = {
             "@type": "Answer",
             "text": isDirectFactory
               ? `Yes, ${supplierName} (${supplier.company_name || supplierName}) is classified as a direct manufacturer showroom in Yiwu Futian Market${supplier.years_in_futian ? ` with ${supplier.years_in_futian}+ years of market history` : ''}. Buyers can book a supplier visit through Sino Trade Link.`
-              : `${supplierName} is a listed wholesale market distributor located at Booth ${supplier.booth_no || 'N/A'} in ${districtName}. Our on-ground Yiwu field engineers can visit this stall to verify their factory source, real-time stock, and EXW/FOB wholesale pricing.`
+              : `${supplierName} is a listed wholesale market distributor located at Booth ${supplier.booth_no || 'N/A'} in ${districtName}. Contact Sino Trade Link to request direct supplier outreach, product catalogs, and EXW/FOB wholesale quotations.`
           }
         },
         {
@@ -229,7 +229,7 @@ const supplierJsonLd = {
           "name": `How do I request a factory quote or place an order with ${supplierName}?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Submit a quote request on this page or message Sino Trade Link's bilingual China sourcing desk on WhatsApp. Our on-ground team contacts ${supplier.contact_person || 'the Stall Manager'} at Booth ${supplier.booth_no || 'N/A'} to negotiate direct RMB pricing, arrange a supplier visit across Yiwu or partner factories anywhere in China.`
+            "text": `Submit a quote request on this page or message Sino Trade Link's bilingual China sourcing desk on WhatsApp. Our team contacts ${supplier.contact_person || 'the Stall Manager'} at Booth ${supplier.booth_no || 'N/A'} or partner factories across China to request direct RMB pricing, product specifications, and quotation terms.`
           }
         }
       ]
@@ -474,10 +474,10 @@ const supplierJsonLd = {
             </h2>
             <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
               <p>
-                <strong>1. Managed Factory Negotiation (Zero Markup):</strong> Unlike traditional Yiwu trading companies that add a <span class="text-slate-900 font-semibold">5%–10% hidden commission</span> on top of factory prices, our bilingual China sourcing team contacts <strong>{supplier.contact_person || 'the Stall Manager'}</strong> at <strong>{supplierName}</strong> directly on your behalf — or matches your target product across partner factories anywhere in China (Yiwu, Shenzhen, Guangzhou, Ningbo) — to secure genuine RMB <code>EXW</code> or <code>FOB</code> rates and live showroom videos.
+                <strong>1. Managed Factory Negotiation (Zero Markup):</strong> Unlike traditional Yiwu trading companies that add a <span class="text-slate-900 font-semibold">5%–10% hidden commission</span> on top of factory prices, our bilingual China sourcing team contacts <strong>{supplier.contact_person || 'the Stall Manager'}</strong> at <strong>{supplierName}</strong> directly on your behalf — or matches your target product across partner factories anywhere in China (Yiwu, Shenzhen, Guangzhou, Ningbo) — to request genuine RMB <code>EXW</code> or <code>FOB</code> rates and product specifications.
               </p>
               <p>
-                <strong>2. On-Ground Supplier Visit:</strong> Before wiring a 30% T/T deposit to {boothLabel}, you can dispatch a bilingual Sino Trade Link field engineer to walk directly to <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>. We shoot unedited 4K video of their physical samples, verify material tolerances and GSM/weight specs, and confirm their registered Chinese business license (<code>营业执照</code>).
+                <strong>2. Pre-Order Due Diligence &amp; Documentation:</strong> Before wiring a deposit to {boothLabel}, buyers should request written product specifications, material tolerances, packaging details, and independent third-party pre-shipment inspection where needed. Sino Trade Link assists with bilingual supplier communication and quotation coordination for <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>.
               </p>
               <p>
                 <strong>3. Freight, CBM & Sample Consolidation:</strong> Ordering samples from multiple stalls in {districtName}? Use our <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-600 font-bold hover:underline">sample consolidation</a> to combine samples from up to 20 booths into one master DHL/FedEx carton, or calculate your exact sea/air landed cost per unit using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM & Volumetric Freight Calculator</a>.
@@ -509,7 +509,7 @@ const supplierJsonLd = {
                 <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
                   {isDirectFactory
                     ? `Yes — ${supplierName} (${supplier.company_name || supplierName}) is listed as a direct manufacturer showroom in Yiwu Futian Market. For OEM custom molds or bulk orders over $5,000, we recommend booking a supplier visit.`
-                    : `${supplierName} is a listed wholesale market stall at ${boothLabel} in ${districtName}. Our bilingual Yiwu ground team can visit this booth to inspect their physical stock, verify whether they hold direct factory tooling, and negotiate Tier-1 EXW pricing.`}
+                    : `${supplierName} is a listed wholesale market stall at ${boothLabel} in ${districtName}. Sino Trade Link can coordinate with this supplier on your behalf to request catalog details, production capabilities, and EXW/FOB quotations.`}
                 </p>
               </details>
 
@@ -598,16 +598,16 @@ const supplierJsonLd = {
             </button>
           </div>
 
-          <!-- On-Demand Stall Audit CTA -->
+          <!-- Direct Sourcing Desk CTA -->
           <div class="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800">
             <span class="text-[10px] uppercase font-bold text-emerald-400 block mb-1">
-              Ground Service in Yiwu
+              Bilingual Sourcing Desk
             </span>
             <h3 class="text-base font-bold text-white mb-2">
-              Contact Us for a Stall Visit
+              Coordinate Outreach for {boothLabel}
             </h3>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              Our bilingual field staff walks to {boothLabel}, inspects their real samples, shoots 4K video, and verifies their wholesale pricing.
+              Message our bilingual sourcing team to request product catalogs, sample quotes, and EXW/FOB pricing from {boothLabel}.
             </p>
             <div class="space-y-2">
               <a 

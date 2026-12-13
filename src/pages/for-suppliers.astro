@@ -221,6 +221,20 @@ import Layout from '../layouts/Layout.astro';
             ></textarea>
           </div>
 
+          <!-- Consent Checkbox (Explicit Opt-In) -->
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-300 cursor-pointer">
+            <input
+              id="supplier-consent"
+              name="consent_accepted"
+              type="checkbox"
+              required
+              class="mt-0.5 h-4 w-4 rounded border-slate-600 text-amber-500 focus:ring-amber-500"
+            />
+            <span>
+              I agree to the <a href="/privacy" target="_blank" rel="noopener" class="text-amber-400 underline">Privacy Policy</a> (including PIPL cross-border business contact processing), <a href="/terms" target="_blank" rel="noopener" class="text-amber-400 underline">Terms of Service</a>, and <a href="/takedown" target="_blank" rel="noopener" class="text-amber-400 underline">Directory &amp; Opt-Out Policy</a>. *
+            </span>
+          </label>
+
           <!-- Status Message -->
           <div id="form-feedback" class="hidden p-4 rounded-xl text-xs font-medium"></div>
 
@@ -290,6 +304,14 @@ import Layout from '../layouts/Layout.astro';
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const consentCheckbox = document.getElementById('supplier-consent');
+      if (!consentCheckbox || !consentCheckbox.checked) {
+        feedback.className = 'p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs';
+        feedback.innerText = 'Please accept the Privacy Policy and Terms of Service before submitting.';
+        feedback.classList.remove('hidden');
+        return;
+      }
       
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Submitting Application...</span>';
@@ -331,7 +353,9 @@ ${description}`;
             phone: String(phone),
             service_type: 'Supplier Listing Application',
             target_booth: String(cityAddress).slice(0, 50),
-            message: combinedMessage
+            message: combinedMessage,
+            consentAccepted: true,
+            policy_version: '2026-12-07'
           })
         });
 

@@ -67,7 +67,17 @@ export async function enforcePublicRateLimit(
   }
 
   // Fallback to Cloudflare KV SESSION binding if D1 is unavailable
-  const kv = locals?.runtime?.env?.SESSION;
+  let kv: any = null;
+  try {
+    // @ts-ignore
+    const cf = await import('cloudflare:workers');
+    kv = cf?.env?.SESSION ?? null;
+  } catch {
+    kv = null;
+  }
+  if (!kv && locals && typeof locals === 'object' && 'SESSION' in locals) {
+    kv = locals.SESSION;
+  }
   if (kv && typeof kv.get === 'function' && typeof kv.put === 'function') {
     try {
       const kvKey = `rl:${key}:${windowBucket}`;

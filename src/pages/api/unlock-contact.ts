@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getD1Database, getSupplierById } from '../../lib/data';
-import { persistInquiryWithIdempotency, resolveInquiryIdempotency } from '../../lib/idempotency';
+import { persistInquiryWithIdempotency, resolveInquiryIdempotency, sha256Hex } from '../../lib/idempotency';
+import { ensureUserConsentsTable, LEGAL_POLICY_VERSION } from '../../lib/legal';
 import { dispatchInquiryAlerts } from '../../lib/notifications';
 import { cleanMultiline, cleanSingleLine, enforcePublicRateLimit, getPublicClientIp, readBoundedJson } from '../../lib/rate-limit';
 
@@ -33,6 +34,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     const body = parsed.data;
+    if (body.consentAccepted !== true) {
+      return new Response(JSON.stringify({ success: false, error: 'Please accept the Privacy Policy and Terms of Service to continue.' }), {
+        status: 400,
+        headers: JSON_HEADERS
+      });
+    }
+    const policyVersion = typeof body.policy_version === 'string' && /^[A-Za-z0-9._-]{1,32}$/.test(body.policy_version.trim())
+      ? body.policy_version.trim()
+      : LEGAL_POLICY_VERSION;
     const cleanShopId = cleanSingleLine(body.shop_id, 64);
     if (!cleanShopId || !/^[a-zA-Z0-9_-]{1,64}$/.test(cleanShopId)) {
       return new Response(JSON.stringify({ success: false, error: 'Invalid or missing supplier identifier.' }), {
@@ -61,7 +71,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cleanCountry = cleanSingleLine(body.buyer_country, 80) || 'Global';
     const cleanPhone = cleanSingleLine(body.buyer_phone, 40);
     const cleanNotes = cleanMultiline(body.message, 2000);
-    const clientIp = getPublicClientIp(request);
 
     const db = await getD1Database();
 
@@ -116,8 +125,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       cleanNotes || `Direct factory price & MOQ quote request for ${supplierName} (Booth ${supplier.booth_no || 'N/A'}).`,
       supplier.booth_no ? `[Target Booth: ${supplier.booth_no}]` : null,
       `[Service: Factory Quote Request]`,
-      cleanPhone ? `[Contact Phone/WA: ${cleanPhone}]` : null,
-      `[IP: ${clientIp}]`
+      cleanPhone ? `[Contact Phone/WA: ${cleanPhone}]` : null
     ].filter(Boolean).join('\n');
 
     if (db) {
@@ -157,6 +165,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
             headers: JSON_HEADERS
           });
         }
+        await ensureUserConsentsTable(db);
+        const ipHash = await sha256Hex(getPublicClientIp(request));
+        const userAgent = cleanSingleLine(request.headers.get('User-Agent') || '', 300);
+        await db.prepare(
+          `INSERT INTO user_consents(id, user_or_subject_id, consent_type, policy_version, accepted_at, ip_hash, user_agent)
+           VALUES(?, ?, 'contact_unlock_quote', ?, ?, ?, ?)`
+        ).bind(crypto.randomUUID(), cleanEmail, policyVersion, Math.floor(Date.now() / 1000), ipHash, userAgent).run();
       } catch (logErr) {
         console.error('[D1 Lead Insert Error]:', logErr);
       }

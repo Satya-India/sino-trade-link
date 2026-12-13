@@ -17,15 +17,69 @@ interface SupplierCard {
   url?: string;
 }
 
+const HEADER_COPY: Record<string, { title: string; subtitle: string; notice: string }> = {
+  en: {
+    title: 'Sino Trade Link AI Sourcing Assistant',
+    subtitle: 'AI System (EU AI Act Art. 50) · 27,706+ Listed Suppliers',
+    notice: 'You are interacting with an automated AI system. Outputs are informational estimates only.',
+  },
+  es: {
+    title: 'Asistente de Compras con IA · Sino Trade Link',
+    subtitle: 'Sistema de IA (Art. 50 Ley de IA de la UE) · 27.706+ proveedores',
+    notice: 'Está interactuando con un sistema de IA automatizado. Las respuestas son solo informativas.',
+  },
+  pt: {
+    title: 'Assistente de Compras com IA · Sino Trade Link',
+    subtitle: 'Sistema de IA (Art. 50 AI Act da UE) · 27.706+ fornecedores',
+    notice: 'Você está interagindo com um sistema de IA automatizado. As respostas são apenas informativas.',
+  },
+  fr: {
+    title: 'Assistant Sourcing IA · Sino Trade Link',
+    subtitle: 'Système d’IA (Art. 50 AI Act UE) · 27 706+ fournisseurs',
+    notice: 'Vous interagissez avec un système d’IA automatisé. Les réponses sont fournies à titre indicatif.',
+  },
+  de: {
+    title: 'Sino Trade Link KI-Einkaufsassistent',
+    subtitle: 'KI-System (EU AI Act Art. 50) · 27.706+ Anbieter',
+    notice: 'Sie interagieren mit einem automatisierten KI-System. Antworten dienen nur zur Orientierung.',
+  },
+  ar: {
+    title: 'مساعد التوريد بالذكاء الاصطناعي · Sino Trade Link',
+    subtitle: 'نظام ذكاء اصطناعي (المادة 50 من قانون الذكاء الاصطناعي الأوروبي) · 27,706+ مورد',
+    notice: 'أنت تتفاعل مع نظام ذكاء اصطناعي آلي. الردود استرشادية فقط ولا تُعد عرضاً ملزماً.',
+  },
+  ru: {
+    title: 'ИИ-помощник по закупкам · Sino Trade Link',
+    subtitle: 'Система ИИ (ст. 50 EU AI Act) · 27 706+ поставщиков',
+    notice: 'Вы взаимодействуете с автоматизированной системой ИИ. Ответы носят справочный характер.',
+  },
+  it: {
+    title: 'Assistente Acquisti IA · Sino Trade Link',
+    subtitle: 'Sistema di IA (Art. 50 AI Act UE) · 27.706+ fornitori',
+    notice: 'Stai interagendo con un sistema di IA automatizzato. Le risposte hanno scopo puramente informativo.',
+  },
+};
+
+const AI_REPLY_BADGE: Record<string, string> = {
+  en: 'AI-generated · Non-binding estimate',
+  es: 'Generado por IA · Estimación no vinculante',
+  pt: 'Gerado por IA · Estimativa não vinculativa',
+  fr: 'Généré par IA · Estimation non contractuelle',
+  de: 'KI-generiert · Unverbindliche Schätzung',
+  ar: 'مُنشأ بالذكاء الاصطناعي · تقدير غير ملزم',
+  ru: 'Создано ИИ · Не является офертой',
+  it: 'Generato da IA · Stima non vincolante',
+};
+
 const WELCOME: Record<string, string> = {
-  en: 'Hi! Looking for a product or supplier in China? Tell me what you need, and I can help you get started.',
-  es: '¡Hola! Puedo buscar entre 27,706 proveedores en Yiwu y China, orientar sobre OEM/ODM, muestras y verificación de puestos, o preparar su solicitud.',
-  pt: 'Olá! Posso pesquisar entre 27.706 fornecedores em Yiwu e China, apoiar OEM/ODM, amostras e verificação, ou montar seu resumo.',
-  fr: 'Bonjour ! Je peux rechercher parmi 27 706 fournisseurs à Yiwu et en Chine, vous guider pour l’OEM/ODM, les échantillons et préparer votre brief.',
-  de: 'Hallo! Ich suche für Sie in 27.706 gelisteten Anbietern in Yiwu & China, berate zu OEM/Muster/Standprüfung und erstelle Ihren Anfrageentwurf.',
-  ar: 'مرحباً! يمكنني البحث في دليل يضم 27,706 مورداً في إيوو والصين، وتوضيح التصنيع المخصص والعينات وفحص المواقع وتنظيم طلب التوريد.',
-  ru: 'Здравствуйте! Помогу найти поставщиков среди 27 706 профилей Иу и фабрик Китая, подсказать по OEM, образцам и подготовить запрос.',
-  it: 'Ciao! Posso cercare tra 27.706 fornitori a Yiwu e in Cina, supportare OEM/ODM, campioni e verifica stand o preparare la tua bozza.',
+  en: 'Hi! You are chatting with Sino Trade Link AI, an automated AI assistant. Tell me what product or supplier you need in China, and I can help you search our directory. AI responses are non-binding estimates.',
+  es: '¡Hola! Está conversando con Sino Trade Link IA, un asistente de inteligencia artificial. Puedo buscar entre 27.706 proveedores en Yiwu y China o preparar su solicitud. Las respuestas de IA son estimaciones no vinculantes.',
+  pt: 'Olá! Você está conversando com a IA da Sino Trade Link, um assistente de inteligência artificial. Posso pesquisar entre 27.706 fornecedores em Yiwu e China ou montar seu resumo. As respostas da IA são estimativas não vinculativas.',
+  fr: 'Bonjour ! Vous échangez avec Sino Trade Link IA, un assistant d’intelligence artificielle. Je peux rechercher parmi 27 706 fournisseurs à Yiwu et en Chine et préparer votre brief. Les réponses de l’IA sont des estimations non contractuelles.',
+  de: 'Hallo! Sie chatten mit Sino Trade Link KI, einem automatisierten KI-Assistenten. Ich suche für Sie in 27.706 gelisteten Anbietern in Yiwu & China und erstelle Ihren Anfrageentwurf. KI-Antworten sind unverbindliche Schätzungen.',
+  ar: 'مرحباً! أنت تتحدث الآن مع مساعد الذكاء الاصطناعي من Sino Trade Link. يمكنني البحث في دليل يضم 27,706 مورداً في إيوو والصين وتنظيم طلب التوريد. ردود الذكاء الاصطناعي تقديرات استرشادية غير ملزمة.',
+  ru: 'Здравствуйте! Вы общаетесь с ИИ-помощником Sino Trade Link. Помогу найти поставщиков среди 27 706 профилей Иу и фабрик Китая и подготовить запрос. Ответы ИИ являются ориентировочными и не являются офертой.',
+  it: 'Ciao! Stai chattando con Sino Trade Link IA, un assistente di intelligenza artificiale. Posso cercare tra 27.706 fornitori a Yiwu e in Cina o preparare la tua bozza. Le risposte dell’IA sono stime non vincolanti.',
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -66,11 +120,12 @@ export function mountSinoChatPanel(
   aside.setAttribute('aria-label', 'Sino Trade Link Sourcing Assistant');
 
   // Header
-  const header = el('div', 'bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between border-b-2 border-sky-400');
-  const titleWrap = el('div');
+  const headerUi = HEADER_COPY[lang] || HEADER_COPY.en;
+  const header = el('div', 'bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between border-b border-sky-400/50');
+  const titleWrap = el('div', 'min-w-0');
   titleWrap.append(
-    el('div', 'font-bold text-sm', 'Sino Trade Link Sourcing Desk'),
-    el('div', 'text-[11px] text-sky-300', '27,706+ Listed Suppliers · China Sourcing')
+    el('div', 'font-bold text-sm truncate', headerUi.title),
+    el('div', 'text-[11px] text-sky-300 truncate', headerUi.subtitle)
   );
   const closeBtn = el('button', 'text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 cursor-pointer', '✕');
   closeBtn.type = 'button';
@@ -83,9 +138,17 @@ export function mountSinoChatPanel(
     aside.hidden = false;
   });
   const counterBadge = el('span', 'text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200', `${remainingMessages}/5`);
-  const headerRight = el('div', 'flex items-center gap-2');
+  const headerRight = el('div', 'flex items-center gap-2 shrink-0');
   headerRight.append(counterBadge, closeBtn);
   header.append(titleWrap, headerRight);
+
+  // EU AI Act Art. 50(1) First-Interaction Disclosure Bar
+  const aiNoticeBar = el(
+    'div',
+    'px-3 py-1.5 bg-sky-50 border-b border-sky-200 text-[11px] text-slate-700 leading-snug'
+  );
+  aiNoticeBar.setAttribute('data-testid', 'stl-ai-disclosure');
+  aiNoticeBar.textContent = headerUi.notice;
 
   // Human channels + Directory bar
   const bar = el('div', 'px-3 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5 text-[11px]');
@@ -139,13 +202,23 @@ export function mountSinoChatPanel(
   };
   draftSummary.append(draftText, downloadBtn);
 
-  function addMessage(text: string, mine: boolean, suppliers: SupplierCard[] = []) {
+  function addMessage(text: string, mine: boolean, suppliers: SupplierCard[] = [], isWelcome = false) {
     const bubble = el(
       'div',
       `p-2.5 rounded-xl max-w-[92%] ${mine ? 'ml-auto bg-[#0f172a] text-white' : 'bg-white border border-slate-200 text-slate-900 shadow-xs'}`
     );
     const body = el('div', 'whitespace-pre-wrap leading-relaxed', text);
     bubble.append(body);
+
+    if (!mine && !isWelcome) {
+      const badge = el(
+        'div',
+        'mt-2 pt-1.5 border-t border-slate-100 text-[10px] font-medium text-slate-500',
+        AI_REPLY_BADGE[lang] || AI_REPLY_BADGE.en
+      );
+      badge.setAttribute('data-testid', 'stl-ai-reply-badge');
+      bubble.append(badge);
+    }
 
     if (suppliers.length > 0) {
       const list = el('div', 'mt-2 grid grid-cols-1 gap-1.5');
@@ -193,7 +266,7 @@ export function mountSinoChatPanel(
     stream.scrollTop = stream.scrollHeight;
   }
 
-  addMessage(WELCOME[lang] || WELCOME.en, false);
+  addMessage(WELCOME[lang] || WELCOME.en, false, [], true);
 
   // Form
   const form = el('form', 'p-2.5 border-t border-slate-200 flex gap-2 bg-white');
@@ -324,6 +397,6 @@ export function mountSinoChatPanel(
     }
   };
 
-  aside.append(header, bar, stream, draftSummary, form, characterStatus);
+  aside.append(header, aiNoticeBar, bar, stream, draftSummary, form, characterStatus);
   root.replaceChildren(aside);
 }

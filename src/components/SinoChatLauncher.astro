@@ -19,14 +19,14 @@ const pathname = Astro.url.pathname;
 const isExcluded = pathname.startsWith('/app') || pathname.includes('/admin');
 
 const LABELS: Record<string, { btn: string; aria: string }> = {
-  en: { btn: 'Ask Supplier AI', aria: 'Open Sino Trade Link Sourcing Assistant' },
-  es: { btn: 'Asistente IA', aria: 'Abrir asistente de proveedores Sino Trade Link' },
-  pt: { btn: 'Assistente IA', aria: 'Abrir assistente de fornecedores Sino Trade Link' },
-  fr: { btn: 'Assistant IA', aria: 'Ouvrir l’assistant fournisseurs Sino Trade Link' },
-  de: { btn: 'Lieferanten-KI', aria: 'Sino Trade Link Einkaufsassistent öffnen' },
-  ar: { btn: 'مساعد الموردين', aria: 'افتح مساعد الموردين Sino Trade Link' },
-  ru: { btn: 'ИИ по фабрикам', aria: 'Открыть помощник Sino Trade Link' },
-  it: { btn: 'Assistente IA', aria: 'Apri assistente fornitori Sino Trade Link' },
+  en: { btn: 'Ask Supplier AI', aria: 'Open Sino Trade Link AI Sourcing Assistant' },
+  es: { btn: 'Asistente IA', aria: 'Abrir asistente de IA para proveedores Sino Trade Link' },
+  pt: { btn: 'Assistente IA', aria: 'Abrir assistente de IA para fornecedores Sino Trade Link' },
+  fr: { btn: 'Assistant IA', aria: 'Ouvrir l’assistant IA fournisseurs Sino Trade Link' },
+  de: { btn: 'Lieferanten-KI', aria: 'Sino Trade Link KI-Einkaufsassistent öffnen' },
+  ar: { btn: 'مساعد الموردين بالذكاء الاصطناعي', aria: 'افتح مساعد الموردين بالذكاء الاصطناعي Sino Trade Link' },
+  ru: { btn: 'ИИ по фабрикам', aria: 'Открыть ИИ-помощник Sino Trade Link' },
+  it: { btn: 'Assistente IA', aria: 'Apri assistente IA fornitori Sino Trade Link' },
 };
 const ui = LABELS[locale] || LABELS.en;
 ---

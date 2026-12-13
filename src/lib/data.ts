@@ -104,7 +104,7 @@ function convertIndexItem(item: any): Supplier {
     english_category: englishCat,
     full_location: `District ${item.d}, Floor ${item.fl}, Gate ${item.g}, Street ${item.st}, Booth ${item.b}`,
     delivery_address: `Yiwu International Trade City District ${item.d}, Booth ${item.b}`,
-    trust_badges: item.f === 1 ? 'Direct Factory' : 'Verified Stall',
+    trust_badges: item.f === 1 ? 'Direct Factory' : 'Directory Listing',
     all_wechats: item.p || '',
     email: ''
   };
