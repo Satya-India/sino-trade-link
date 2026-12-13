@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getStats } from '../lib/data';
+import { LEGAL_POLICY_VERSION, resolveLegalConfig } from '../lib/legal';
+
+const [stats, legal] = await Promise.all([
+  getStats(),
+  resolveLegalConfig(Astro.locals),
+]);
+
+const canonicalUrl = 'https://sinotradelink.com/about';
+const seoTitle = 'About Sino Trade Link | China Supplier Directory & Yiwu Desk';
+const seoDescription = `Learn who operates Sino Trade Link (sinotradelink.com), how buyers discover ${stats.totalSuppliers.toLocaleString()} listed China suppliers free, how inquiries and fees work, and data limitations.`;
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://sinotradelink.com/#organization',
+      name: 'Sino Trade Link',
+      legalName: legal.LEGAL_ENTITY_NAME,
+      url: 'https://sinotradelink.com/',
+      logo: 'https://sinotradelink.com/brand/social-card.png',
+      email: 'support@sinotradelink.com',
+      telephone: '+86 134 8272 5985',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: legal.LEGAL_ADDRESS,
+        addressLocality: 'Yiwu',
+        addressRegion: 'Zhejiang',
+        postalCode: legal.LEGAL_POSTAL,
+        addressCountry: 'CN',
+      },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: 'support@sinotradelink.com',
+          telephone: '+86 134 8272 5985',
+        },
+        {
+          '@type': 'ContactPoint',
+          contactType: 'legal and privacy',
+          email: legal.LEGAL_EMAIL,
+        },
+      ],
+    },
+    {
+      '@type': 'AboutPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: seoTitle,
+      description: seoDescription,
+      inLanguage: 'en',
+      mainEntity: { '@id': 'https://sinotradelink.com/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sinotradelink.com/' },
+        { '@type': 'ListItem', position: 2, name: 'About', item: canonicalUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalUrl={canonicalUrl}
+  jsonLd={aboutJsonLd}
+  activePage="about"
+>
+  <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <a href="/" class="hover:text-white">Home</a>
+        <span>/</span>
+        <span class="text-slate-200">About Sino Trade Link</span>
+      </nav>
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2">
+        Operator Profile &amp; Platform Transparency
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+        About Sino Trade Link
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+        Sino Trade Link (<code>sinotradelink.com</code>) is an independent B2B China wholesale supplier discovery directory,
+        market district guide, and bilingual quotation desk built to help international buyers find and evaluate Chinese
+        market booths and manufacturers without brokerage lock-in.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8 text-sm text-slate-700 leading-relaxed">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs">
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Platform Operator</p>
+          <p class="font-bold text-slate-900">{legal.LEGAL_ENTITY_NAME}</p>
+          <p>{legal.LEGAL_ADDRESS}</p>
+          <p>Postal Code: <span class="font-mono">{legal.LEGAL_POSTAL}</span>, China</p>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Direct Channels</p>
+          <p>Buyer Support Desk: <a href="mailto:support@sinotradelink.com" class="text-blue-700 underline">support@sinotradelink.com</a></p>
+          <p>WhatsApp Sourcing Desk: <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-700 underline">+86 134 8272 5985</a></p>
+          <p>Legal &amp; Privacy: <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a></p>
+          <p>Takedown &amp; Corrections: <a href={`mailto:${legal.TAKEDOWN_EMAIL}`} class="text-blue-700 underline">{legal.TAKEDOWN_EMAIL}</a></p>
+        </div>
+      </div>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-black text-slate-900">1. What Sino Trade Link Does</h2>
+        <p>
+          We maintain a free-to-browse public directory of <strong>{stats.totalSuppliers.toLocaleString()} listed suppliers</strong> across
+          Yiwu International Trade City (Futian Market Districts 1–5), Huangyuan Clothing Market, and the International
+          Production Materials Market, alongside category hubs, floor navigation maps, freight/CBM calculators, and 100
+          country import corridor references. We also host the Sino Trade AI workspace entry at <code>/app</code> for
+          registered Chinese export suppliers.
+        </p>
+        <p>
+          Sino Trade Link operates strictly as an independent trade directory, workflow platform, and bilingual quotation
+          coordination desk. We are <strong>not</strong> a bank escrow provider, payment processor, customs broker, or legal
+          guarantor of third-party suppliers or buyers.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-black text-slate-900">2. How Buyers Discover Suppliers &amp; Submit Inquiries</h2>
+        <p>
+          Buyers browse supplier profiles, booth numbers, product categories, and market districts on{' '}
+          <a href="/directory" class="text-blue-700 underline">sinotradelink.com/directory</a> without creating an account.
+          When you click to request a quote or contact a supplier, your inquiry is submitted through our consent-logged intake
+          form to our bilingual team in Yiwu, which coordinates product specifications, catalog details, and direct RMB/EXW/FOB
+          factory pricing requests with the requested supplier or comparable factories across Yiwu, Shenzhen, Guangzhou, and Ningbo.
+        </p>
+        <p>
+          Read our step-by-step <a href="/how-it-works" class="text-blue-700 underline">How Sino Trade Link Works</a> guide
+          for full workflow details.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-black text-slate-900">3. Commercial Model &amp; Fee Clarity</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Public Buyer Directory Access:</strong> Searching supplier listings, viewing booth/market location intelligence, and submitting quote inquiries on <code>sinotradelink.com</code> is free of charge.</li>
+          <li><strong>Optional Off-Platform Sourcing Coordination:</strong> If a buyer requests bespoke on-ground booth visits, sample consolidation, or third-party coordination, scope and fees are agreed separately in writing before any work begins.</li>
+          <li><strong>Merchant SaaS Workspace (<code>/app</code>):</strong> Registered export merchants subscribe to optional workspace plans or purchase Sino Coins strictly under our{' '}
+            <a href="/refund" class="text-blue-700 underline">Refund, Credits &amp; Subscription Policy</a>.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-black text-slate-900">4. Limitations of Directory Data &amp; Buyer Due Diligence</h2>
+        <p>
+          Per our <a href="/terms" class="text-blue-700 underline">Terms of Service</a> (Policy Version <span class="font-mono">{LEGAL_POLICY_VERSION}</span>),
+          all directory profiles, booth coordinates, manufacturer indicators, compliance notes, and freight benchmark examples
+          are provided strictly <strong>&ldquo;AS-IS&rdquo;</strong> and <strong>&ldquo;AS-AVAILABLE&rdquo;</strong> for informational reference.
+          We do not warrant merchant product quality, certifications, or delivery outcomes, and we do not publish blank-check
+          verification seals or automated factory audit guarantees.
+        </p>
+        <p>
+          Before paying any deposit or balance, buyers should verify business licenses and corporate bank details directly,
+          confirm written product specifications, obtain physical samples where appropriate, and arrange independent third-party
+          pre-shipment inspection.
+        </p>
+      </section>
+
+      <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-blue-700">
+        <a href="/how-it-works" class="hover:underline">How It Works &rarr;</a>
+        <a href="/contact" class="hover:underline">Contact &amp; Office &rarr;</a>
+        <a href="/directory" class="hover:underline">Browse Directory &rarr;</a>
+        <a href="/terms" class="hover:underline">Terms of Service &rarr;</a>
+        <a href="/privacy" class="hover:underline">Privacy Policy &rarr;</a>
+      </div>
+    </div>
+  </section>
+</Layout>

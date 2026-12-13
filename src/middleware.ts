@@ -89,7 +89,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // 1.5. Clean unlocalized root routes mistakenly requested with a locale prefix
   // e.g. /es/supplier/12345 -> /supplier/12345, /fr/category/toys -> /category/toys
-  const unlocalizedLocaleMatch = pathname.match(/^\/(?:es|pt|fr|de|ar|ru|it)\/(supplier|category|market-map|sourcing-guide|for-suppliers|privacy|terms|refund|takedown)(\/.*)?$/);
+  const unlocalizedLocaleMatch = pathname.match(/^\/(?:es|pt|fr|de|ar|ru|it)\/(supplier|category|market-map|sourcing-guide|for-suppliers|about|contact|how-it-works|privacy|terms|refund|takedown)(\/.*)?$/);
   if (unlocalizedLocaleMatch) {
     const canonicalPath = `/${unlocalizedLocaleMatch[1]}${unlocalizedLocaleMatch[2] || ''}`;
     url.pathname = canonicalPath;
