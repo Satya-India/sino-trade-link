@@ -4,6 +4,7 @@ import ContactUnlockModal from '../../components/ContactUnlockModal.astro';
 import SupplierCard from '../../components/SupplierCard.astro';
 import { getSupplierById, getRelatedSuppliers, type Supplier } from '../../lib/data';
 import { translateChineseCategory, getLocaleConfig, type LocaleCode } from '../../lib/i18n';
+import { getDistrictUrlById } from '../../lib/districts';
 
 interface Props {
   supplier?: Supplier;
@@ -182,7 +183,7 @@ const supplierJsonLd = {
           "@type": "ListItem",
           "position": 3,
           "name": districtName,
-          "item": `https://sinotradelink.com/directory?district=${supplier.district}`
+          "item": `https://sinotradelink.com${getDistrictUrlById(supplier.district)}`
         },
         {
           "@type": "ListItem",
@@ -254,7 +255,7 @@ const supplierJsonLd = {
         <span>/</span>
         <a href="/directory" class="hover:text-white">Directory</a>
         <span>/</span>
-        <a href={`/directory?district=${supplier.district}`} class="hover:text-white">{districtName}</a>
+        <a href={getDistrictUrlById(supplier.district)} class="hover:text-white">{districtName}</a>
         <span>/</span>
         <span class="text-slate-200 truncate">{supplierName} ({boothLabel})</span>
       </nav>
@@ -263,7 +264,7 @@ const supplierJsonLd = {
         <div>
           <div class="flex items-center flex-wrap gap-2 mb-2.5">
             <a 
-              href={`/directory?district=${supplier.district}`}
+              href={getDistrictUrlById(supplier.district)}
               class="bg-blue-600/30 hover:bg-blue-600/40 text-blue-300 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-500/40 transition-colors"
             >
               {districtName}
@@ -456,8 +457,7 @@ const supplierJsonLd = {
                 )}
                 {fallbackKeywords.map(kw => (
                   <a 
-                    href={`/directory?district=${supplier.district}`}
-                    rel="nofollow"
+                    href={getDistrictUrlById(supplier.district)}
                     class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-700 text-[11px] border border-slate-200/60 transition-colors"
                   >
                     {kw}
@@ -642,7 +642,7 @@ const supplierJsonLd = {
               </h2>
             </div>
             <a 
-              href={`/directory?district=${supplier.district}`}
+              href={getDistrictUrlById(supplier.district)}
               class="text-xs font-bold text-blue-600 hover:text-blue-500 flex items-center gap-1 shrink-0"
             >
               <span>Browse All District {supplier.district} Stalls</span>

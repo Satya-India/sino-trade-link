@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { WHOLESALE_MARKETS, NICHE_MARKETS, SPECIALIZED_STREETS } from '../lib/markets';
+import { getDistrictUrlById } from '../lib/districts';
 import { getFloorStats } from '../lib/data';
 
 const floorStats = await getFloorStats();
@@ -134,7 +135,7 @@ const tipsByDistrict: Record<string, string[]> = {
                     🚕 Taxi Card: {m.chineseName}
                   </button>
                   <a 
-                    href={`/directory?district=${distNum}`} 
+                    href={getDistrictUrlById(distNum)} 
                     class="px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur text-white text-xs font-bold rounded-xl border border-white/30 transition-all shadow-sm"
                   >
                     View All Stalls in {m.name} &rarr;

@@ -26,12 +26,13 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
       <div>
         <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Market Districts</p>
         <ul class="space-y-2 text-xs">
-          <li><a href={`${localePrefix}/directory?district=1`} class="hover:text-white transition-colors">District 1: Toys, Plush & Jewelry (9,000 stalls)</a></li>
-          <li><a href={`${localePrefix}/directory?district=2`} class="hover:text-white transition-colors">District 2: Hardware & Kitchenware (10,000 stalls)</a></li>
-          <li><a href={`${localePrefix}/directory?district=3`} class="hover:text-white transition-colors">District 3: Stationery & Sports (7,000 stalls)</a></li>
-          <li><a href={`${localePrefix}/directory?district=4`} class="hover:text-white transition-colors">District 4: Footwear, Socks & Daily (16,000 stalls)</a></li>
-          <li><a href={`${localePrefix}/directory?district=5`} class="hover:text-white transition-colors">District 5: Home Textiles & Auto (7,000 stalls)</a></li>
-          <li><a href={`${localePrefix}/directory?district=6`} class="hover:text-white transition-colors">Huangyuan: Wholesale Garments & Jeans</a></li>
+          <li><a href="/district/futian-district-1" class="hover:text-white transition-colors">District 1: Toys, Plush &amp; Jewelry (9,000 stalls)</a></li>
+          <li><a href="/district/futian-district-2" class="hover:text-white transition-colors">District 2: Hardware &amp; Kitchenware (10,000 stalls)</a></li>
+          <li><a href="/district/futian-district-3" class="hover:text-white transition-colors">District 3: Stationery &amp; Sports (7,000 stalls)</a></li>
+          <li><a href="/district/futian-district-4" class="hover:text-white transition-colors">District 4: Footwear, Socks &amp; Daily (16,000 stalls)</a></li>
+          <li><a href="/district/futian-district-5" class="hover:text-white transition-colors">District 5: Home Textiles &amp; Auto (7,000 stalls)</a></li>
+          <li><a href="/district/huangyuan-clothing-market" class="hover:text-white transition-colors">Huangyuan: Wholesale Garments &amp; Jeans</a></li>
+          <li><a href="/district/production-materials-market" class="hover:text-white transition-colors">District 7: Production Materials &amp; Machinery</a></li>
         </ul>
       </div>
 
@@ -39,7 +40,7 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
       <div>
         <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Sourcing Solutions</p>
         <ul class="space-y-2 text-xs">
-          <li><a href={`${localePrefix}/directory?factory=true`} class="hover:text-white transition-colors">Listed Direct China Factories</a></li>
+          <li><a href="/directory" class="hover:text-white transition-colors">Browse 27,706 Market Stalls &amp; Factories</a></li>
           <li><a href="/sourcing-guide" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">China Sourcing, OEM & Shipping Guide &rarr;</a></li>
           <li><a href="/market-map#specialized-streets" class="hover:text-white transition-colors">14 Yiwu Stock-Lot & Specialty Streets</a></li>
           <li class="pt-1"><a href="/for-suppliers" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">List Your Business / Factory &rarr;</a></li>

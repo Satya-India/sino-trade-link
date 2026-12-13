@@ -623,6 +623,58 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       'wholesale denim jeans clothing factory China',
       'kids clothing sportswear manufacturer Yiwu'
     ]
+  },
+  {
+    slug: 'watches-clocks-timepieces',
+    title: 'Yiwu Wholesale Quartz Watches, Wall Clocks & Smart Timepieces',
+    shortName: 'Watches, Clocks & Timepieces',
+    chineseCategory: '钟表、石英表 (District 2, 1F/2F)',
+    district: '2',
+    districtLabel: 'Futian District 2',
+    floor: '1F – 2F (Section G)',
+    gateGuide: 'Gates 28 – 34',
+    searchQuery: 'watch',
+    packId: 'hardware-kitchen',
+    typicalMoq: '50–200 pcs per style (Ready Stock) / 500 pcs (Custom Dial Logo OEM)',
+    avgMasterCartonCbm: '0.08 – 0.16 CBM',
+    description: 'Connect with listed wholesale watch and clock stalls in Yiwu International Trade City District 2, covering quartz wristwatches, digital sports watches, wall clocks, and replacement movements.',
+    qcChecklist: [
+      'Confirm quartz movement model, water-resistance rating (ATM/IP test), and case plating alloy durability',
+      'Check dial index alignment, battery installation, and RoHS/CE battery transport compliance (UN3481)',
+      'Verify gift-box tray protection and individual polybag cushioning for ocean or air parcel shipping'
+    ],
+    seoKeywords: [
+      'Yiwu quartz watches wholesale',
+      'wristwatches supplier China',
+      'wall clocks OEM factory Yiwu',
+      'Yiwu District 2 watch booths'
+    ]
+  },
+  {
+    slug: 'furniture-home-living',
+    title: 'Yiwu Wholesale Furniture, Storage Cabinets & Home Living Suppliers',
+    shortName: 'Furniture & Home Living',
+    chineseCategory: '家具、家居储物 (District 5 / Yiwu Furniture Market)',
+    district: '5',
+    districtLabel: 'Futian District 5',
+    floor: '1F – 3F & Furniture Hub',
+    gateGuide: 'Gates 88 – 96 / Xicheng Rd Hub',
+    searchQuery: 'furniture',
+    packId: 'home-textiles-auto',
+    typicalMoq: '5–20 sets (Mixed Container LCL/FCL) / 100 pcs (Flat-Pack OEM)',
+    avgMasterCartonCbm: '0.18 – 0.48 CBM (Flat-pack knock-down cartons)',
+    description: 'Browse listed suppliers offering modular storage cabinets, folding tables, office/patio seating, furniture hardware fittings, and home living accessories sourced through Yiwu District 5 and Xicheng Furniture Market.',
+    qcChecklist: [
+      'Confirm knock-down flat-pack board thickness, edge banding adhesion, and weight-load rating',
+      'Inspect steel tube wall gauge, powder-coat finish adhesion, and stainless hinge tolerances',
+      'Verify drop-tested EPE corner foam packaging and English assembly hardware labeling'
+    ],
+    seoKeywords: [
+      'Yiwu wholesale furniture suppliers',
+      'flat pack furniture China',
+      'patio outdoor furniture factory Yiwu',
+      'furniture hardware fittings China'
+    ]
   }
 ];
 
