@@ -5,9 +5,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
-/search-index.json
-  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800
-
 /robots.txt
   Cache-Control: public, max-age=86400
 

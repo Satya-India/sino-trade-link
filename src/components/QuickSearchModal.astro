@@ -57,8 +57,7 @@
   const resultsContainer = document.getElementById('spotlight-results');
 
   let debounceTimer: ReturnType<typeof setTimeout>;
-  let searchIndex: any[] | null = null;
-  let isLoadingIndex = false;
+  let activeSearchController: AbortController | null = null;
 
   function escapeHtml(str: string): string {
     return (str || '').replace(/[&<>"']/g, m => ({
@@ -66,32 +65,10 @@
     })[m] || m);
   }
 
-  async function loadSearchIndex() {
-    if (searchIndex) return searchIndex;
-    if ((window as any).__searchIndex) {
-      searchIndex = (window as any).__searchIndex;
-      return searchIndex;
-    }
-    if (isLoadingIndex) return null;
-    isLoadingIndex = true;
-    try {
-      const res = await fetch('/search-index.json');
-      const data = await res.json();
-      searchIndex = data;
-      (window as any).__searchIndex = data;
-      isLoadingIndex = false;
-      return searchIndex;
-    } catch (e) {
-      isLoadingIndex = false;
-      return null;
-    }
-  }
-
   function openSpotlight() {
     if (!searchModal) return;
     searchModal.showModal();
     searchInput?.focus();
-    loadSearchIndex(); // Preload index on modal open
   }
 
   function closeSpotlight() {
@@ -133,7 +110,7 @@
 
   async function performSearch(query: string) {
     if (!resultsContainer) return;
-    const cleanQ = query.trim().toLowerCase();
+    const cleanQ = query.trim();
     if (!cleanQ) {
       resultsContainer.innerHTML = `
         <div class="text-center py-8 text-slate-400 text-xs">
@@ -149,56 +126,70 @@
       return;
     }
 
-    const index = await loadSearchIndex();
-    if (!index) {
-      resultsContainer.innerHTML = `
-        <div class="text-center py-6 text-slate-400 text-xs flex items-center justify-center gap-2">
-          <span class="w-3 h-3 rounded-full border-2 border-blue-500 border-t-transparent animate-spin"></span>
-          <span>Loading stall index...</span>
-        </div>
-      `;
-      return;
-    }
+    if (activeSearchController) activeSearchController.abort();
+    activeSearchController = new AbortController();
 
-    const matches: any[] = [];
-    for (let idx = 0; idx < index.length; idx++) {
-      const item = index[idx];
-      const hay = (item.n + ' ' + (item.b || '') + ' ' + (item.pr || '') + ' ' + (item.c || '')).toLowerCase();
-      if (hay.includes(cleanQ)) {
-        matches.push(item);
-        if (matches.length >= 8) break;
-      }
-    }
+    resultsContainer.innerHTML = `
+      <div class="text-center py-6 text-slate-400 text-xs flex items-center justify-center gap-2">
+        <span class="w-3 h-3 rounded-full border-2 border-blue-500 border-t-transparent animate-spin"></span>
+        <span>Searching directory...</span>
+      </div>
+    `;
 
-    if (matches.length === 0) {
-      resultsContainer.innerHTML = `
-        <div class="text-center py-8 text-slate-400 text-xs">
-          <p>No stalls found for "${escapeHtml(query)}".</p>
-          <p class="text-slate-500 mt-1">Try another category, booth number, or district name.</p>
-        </div>
-      `;
-      return;
-    }
+    try {
+      const res = await fetch(`/api/suppliers.json?q=${encodeURIComponent(cleanQ)}&limit=8`, {
+        signal: activeSearchController.signal
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      const matches: any[] = Array.isArray(payload?.data) ? payload.data : [];
 
-    resultsContainer.innerHTML = matches.map((item: any) => `
-      <a 
-        href="/supplier/${item.i}"
-        class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors group block"
-      >
-        <div class="min-w-0 pr-3">
-          <div class="flex items-center gap-2 mb-0.5">
-            <span class="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">${escapeHtml(item.n)}</span>
-            ${item.f ? `<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200">Factory</span>` : ''}
+      if (matches.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-xs">
+            <p>No stalls found for "${escapeHtml(cleanQ)}".</p>
+            <p class="text-slate-500 mt-1">Try another category, booth number, or district name.</p>
           </div>
-          <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.pr || 'Supplier catalog')}</p>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = matches.map((item: any) => `
+        <a 
+          href="/supplier/${encodeURIComponent(String(item.id || ''))}"
+          class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors group block"
+        >
+          <div class="min-w-0 pr-3">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">${escapeHtml(item.name || '')}</span>
+              ${item.is_factory ? `<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200">Factory</span>` : ''}
+            </div>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.sample_products || 'Supplier catalog')}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
+              Dist ${escapeHtml(String(item.district || '1'))} • ${item.booth_no ? `Booth ${escapeHtml(String(item.booth_no))}` : 'Stall'}
+            </span>
+          </div>
+        </a>
+      `).join('') + `
+        <div class="pt-2 mt-2 border-t border-slate-100 text-center">
+          <a href="/directory?q=${encodeURIComponent(cleanQ)}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">
+            View all ${Number(payload?.total || matches.length).toLocaleString()} results for "${escapeHtml(cleanQ)}" &rarr;
+          </a>
         </div>
-        <div class="text-right shrink-0">
-          <span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
-            Dist ${item.d || '1'} • ${item.b ? `Booth ${escapeHtml(item.b)}` : 'Stall'}
-          </span>
+      `;
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+      resultsContainer.innerHTML = `
+        <div class="text-center py-6 text-slate-500 text-xs">
+          <p>Quick search preview unavailable right now.</p>
+          <a href="/directory?q=${encodeURIComponent(cleanQ)}" class="inline-block mt-2 font-semibold text-blue-600 hover:underline">
+            Search in Full Directory &rarr;
+          </a>
         </div>
-      </a>
-    `).join('');
+      `;
+    }
   }
 
   searchInput?.addEventListener('input', (e) => {
@@ -206,7 +197,7 @@
     const target = e.target as HTMLInputElement;
     debounceTimer = setTimeout(() => {
       performSearch(target.value);
-    }, 100);
+    }, 250);
   });
 
   // Suggestion pill clicks
@@ -218,11 +209,4 @@
       performSearch(q);
     }
   });
-
-  // Pre-fetch search index in background when idle
-  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    (window as any).requestIdleCallback(() => loadSearchIndex());
-  } else {
-    setTimeout(loadSearchIndex, 1000);
-  }
 </script>

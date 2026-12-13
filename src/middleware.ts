@@ -110,7 +110,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return Response.redirect(url.toString(), 301);
   }
 
-  // 1c. Explicitly block sensitive dotfile, backup, SQL, and source map probes with 404
+  // 1c. Explicitly block sensitive dotfile, backup, SQL, source map, and bulk supplier index probes
+  if (/search-index\.json/i.test(pathname) || /futian_suppliers/i.test(pathname)) {
+    const h = new Headers({
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    applySecurityHeaders(h, { isApi: true, allowedOrigin: null });
+    return new Response('Forbidden', { status: 403, headers: h });
+  }
+
   if (/(?:^|\/)\.(?:env|git|dev\.vars|htaccess)|(?:\.map|\.sql|\.bak|\.local)$/i.test(pathname)) {
     const h = new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
     applySecurityHeaders(h, { isApi: true, allowedOrigin: null });

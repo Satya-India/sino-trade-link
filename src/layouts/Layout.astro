@@ -76,7 +76,6 @@ const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, 'https://s
     {supportsLocaleAlternates && (
       <link rel="alternate" hreflang="x-default" href={`https://sinotradelink.com${cleanPath}`} />
     )}
-    <link rel="prefetch" href="/search-index.json" as="fetch" crossorigin="anonymous" />
 
     <!-- OpenGraph Metadata -->
     <meta property="og:title" content={title} />

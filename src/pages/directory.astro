@@ -579,74 +579,16 @@ const directoryJsonLd = {
   }
 
   async function applyFilters(q: string, district: string, isFactory: boolean, page: number = 1) {
-    const index = await loadSearchIndex();
-    if (!index) return;
-
-    currentPage = page;
-    const cleanQ = (q || '').trim().toLowerCase();
-
-    // Filter index
-    currentFilteredList = index.filter(s => {
-      if (district && String(s.d) !== String(district)) return false;
-      if (isFactory && s.f !== 1) return false;
-      if (cleanQ) {
-        const hay = `${s.n} ${s.b || ''} ${s.pr || ''} ${s.c || ''}`.toLowerCase();
-        if (!hay.includes(cleanQ)) return false;
-      }
-      return true;
-    });
-
-    const total = currentFilteredList.length;
-    const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
-    const startIndex = (currentPage - 1) * PAGE_SIZE;
-    const pagedItems = currentFilteredList.slice(startIndex, startIndex + PAGE_SIZE);
-
-    // Update Status
-    if (statusText) {
-      const distName = district ? (districtNameMap[district] || `District ${district}`) : '';
-      statusText.innerHTML = `
-        Showing <strong class="text-slate-900">${total > 0 ? startIndex + 1 : 0}–${Math.min(startIndex + PAGE_SIZE, total)}</strong> of <strong class="text-slate-900">${total.toLocaleString()}</strong> listed suppliers
-        ${distName ? `<span> in ${escapeHtml(distName)}</span>` : ''}
-        ${cleanQ ? `<span> matching "${escapeHtml(cleanQ)}"</span>` : ''}
-        ${isFactory ? `<span> (Factories Only)</span>` : ''}
-      `;
-    }
-
-    if (liveBadge) {
-      if (cleanQ || district || isFactory) {
-        liveBadge.classList.remove('hidden');
-        liveBadge.classList.add('flex');
-      } else {
-        liveBadge.classList.add('hidden');
-        liveBadge.classList.remove('flex');
-      }
-    }
-
-    // Render Grid
-    if (cardsGrid && emptyState) {
-      if (total === 0) {
-        cardsGrid.innerHTML = '';
-        cardsGrid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-      } else {
-        emptyState.classList.add('hidden');
-        cardsGrid.classList.remove('hidden');
-        cardsGrid.innerHTML = pagedItems.map(renderCard).join('');
-      }
-    }
-
-    // Render Pagination
-    renderPaginationControls(currentPage, totalPages);
-
-    // Update Browser URL (pushState)
+    // SEC-01 P0 containment: route directory searches directly through server-rendered D1 pagination
+    const cleanQ = (q || '').trim();
     const newParams = new URLSearchParams();
     if (cleanQ) newParams.set('q', cleanQ);
     if (district) newParams.set('district', district);
     if (isFactory) newParams.set('factory', 'true');
-    if (currentPage > 1) newParams.set('page', String(currentPage));
+    if (page > 1) newParams.set('page', String(page));
 
     const newUrl = `${window.location.pathname}${newParams.toString() ? '?' + newParams.toString() : ''}`;
-    window.history.replaceState({}, '', newUrl);
+    window.location.assign(newUrl);
   }
 
   function handleFilterInput() {
@@ -659,8 +601,7 @@ const directoryJsonLd = {
     }, 150);
   }
 
-  // Event Listeners
-  searchInput?.addEventListener('input', handleFilterInput);
+  // Event Listeners (submit & dropdown toggles navigate SSR cleanly without keystroke reloads)
   districtSelect?.addEventListener('change', handleFilterInput);
   factoryCheck?.addEventListener('change', handleFilterInput);
 
@@ -724,14 +665,6 @@ const directoryJsonLd = {
     if (q && searchInput) searchInput.value = q;
     if (district && districtSelect) districtSelect.value = district;
     if (factory && factoryCheck) factoryCheck.checked = true;
-
-    // Preload index in background
-    loadSearchIndex();
-
-    // If query params are present, execute filter immediately
-    if (q || district || factory || page > 1) {
-      applyFilters(q, district, factory, page);
-    }
   }
 
   if (document.readyState === 'loading') {
