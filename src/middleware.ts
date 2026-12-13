@@ -1,3 +1,4 @@
+import { enforcePublicRateLimit } from './lib/rate-limit';
 import { defineMiddleware } from 'astro:middleware';
 import { env as cfEnv } from 'cloudflare:workers';
 
@@ -84,6 +85,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // 1b. Enforce HTTPS in production (preserve localhost dev)
   if (!isLocalDev && url.protocol === 'http:') {
     url.protocol = 'https:';
+    return Response.redirect(url.toString(), 301);
+  }
+
+  // 1b2. Canonicalize trailing slashes (e.g. /es/ -> /es) except /app/* and /api/*
+  if (
+    pathname.length > 1 &&
+    pathname.endsWith('/') &&
+    pathname !== '/app/' &&
+    !pathname.startsWith('/app/') &&
+    !pathname.startsWith('/api/')
+  ) {
+    url.pathname = pathname.slice(0, -1);
     return Response.redirect(url.toString(), 301);
   }
 
@@ -260,7 +273,22 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const isSafeMethod = method === 'GET' || method === 'HEAD';
+  const filteredDirectory = /^\/(?:[a-z]{2}\/)?directory\/?$/.test(pathname) && Boolean(url.search);
+  if (isSafeMethod && filteredDirectory) {
+    const rate = await enforcePublicRateLimit(context.request, context.locals, {
+      scope: 'supplier_directory_filters', maxRequests: 30, windowSeconds: 60, requireD1: true
+    });
+    if (!rate.allowed) {
+      return new Response('Supplier directory temporarily unavailable.', {
+        status: rate.unavailable ? 503 : 429,
+        headers: { 'Retry-After': String(rate.retryAfter), 'Cache-Control': 'private, no-store' }
+      });
+    }
+  }
+
   const isPrivateOrMutation =
+    filteredDirectory ||
+    /^\/api\/suppliers\.json\/?$/.test(pathname) ||
     pathname.startsWith('/api/unlock-contact') ||
     pathname.startsWith('/api/inquiry') ||
     pathname.startsWith('/api/privacy/erase');
@@ -288,7 +316,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   // 7. Check Cloudflare Edge Cache API (caches.default) using deploy-versioned URL string key
-  const EDGE_CACHE_VERSION = '20261213-sec01-p0-v5';
+  const EDGE_CACHE_VERSION = '20261213-supplier-public-v6';
   const cache = typeof globalThis !== 'undefined' && 'caches' in globalThis ? (globalThis as any).caches?.default : null;
   const cacheKey = `${url.origin}${url.pathname}${url.search ? `${url.search}&` : '?'}__cf_ver=${EDGE_CACHE_VERSION}`;
 
@@ -326,8 +354,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       cacheControl = 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400';
     } else if (pathname.includes('/directory')) {
       cacheControl = 'public, max-age=600, s-maxage=86400, stale-while-revalidate=86400';
-    } else if (pathname.startsWith('/api/suppliers.json')) {
-      cacheControl = 'public, max-age=1800, s-maxage=86400, stale-while-revalidate=86400';
+
     }
 
     const existingCC = response.headers.get('Cache-Control') || '';

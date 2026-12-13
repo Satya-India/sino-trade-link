@@ -3,15 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import SupplierCard from '../components/SupplierCard.astro';
 import ContactUnlockModal from '../components/ContactUnlockModal.astro';
 import { getSuppliersPaginated } from '../lib/data';
+import { MAX_DIRECTORY_PAGE, MAX_SUPPLIER_QUERY_LENGTH, parseSupplierDirectoryFilters } from '../lib/public-supplier-search';
 import { CATEGORY_HUBS } from '../lib/categories';
 import { DISTRICT_HUBS } from '../lib/districts';
 
 const url = new URL(Astro.request.url);
-const districtFilter = url.searchParams.get('district') || '';
-const searchQuery = (url.searchParams.get('q') || '').trim().toLowerCase();
-const factoryFilter = url.searchParams.get('factory') === 'true';
-const pageParam = parseInt(url.searchParams.get('page') || '1', 10);
-const currentPage = isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
+const filters = parseSupplierDirectoryFilters(url.searchParams);
+if (!filters) return new Response('Invalid supplier directory filters.', { status: 400 });
+const { districtFilter, searchQuery, factoryFilter, currentPage } = filters;
 const pageSize = 24;
 
 const {
@@ -25,6 +24,17 @@ const {
   page: currentPage,
   pageSize
 });
+
+const lastPage = Math.min(totalPages, MAX_DIRECTORY_PAGE);
+const pageLink = (page: number) => {
+  const params = new URLSearchParams();
+  if (searchQuery) params.set('q', searchQuery);
+  if (districtFilter) params.set('district', districtFilter);
+  if (factoryFilter) params.set('factory', 'true');
+  if (page > 1) params.set('page', String(page));
+  return '/directory' + (params.size ? '?' + params.toString() : '');
+};
+const offset = (currentPage - 1) * pageSize;
 
 const districts = [
   { id: '', name: 'All Districts' },
@@ -124,6 +134,7 @@ const directoryJsonLd = {
               name="q" 
               id="dir-search-input"
               value={searchQuery}
+              maxlength={MAX_SUPPLIER_QUERY_LENGTH}
               placeholder="Search product, stall name, or booth number (e.g. Toys, 62159)..."
               class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-blue-500"
               autocomplete="off"
@@ -207,7 +218,7 @@ const directoryJsonLd = {
       <!-- Results Status Bar -->
       <div class="flex items-center justify-between pb-6 border-b border-slate-200 mb-6 text-xs text-slate-600">
         <div id="dir-status-text">
-          Showing <strong class="text-slate-900">{totalItems > 0 ? 1 : 0}–{Math.min(pageSize, totalItems)}</strong> of <strong class="text-slate-900">{totalItems.toLocaleString()}</strong> listed suppliers
+          Showing <strong class="text-slate-900">{currentSuppliers.length ? offset + 1 : 0}–{currentSuppliers.length ? offset + currentSuppliers.length : 0}</strong> of <strong class="text-slate-900">{totalItems.toLocaleString()}</strong> listed suppliers
         </div>
         <div class="flex items-center gap-4">
           <div id="dir-live-badge" class="hidden text-xs font-semibold text-blue-600 items-center gap-1.5">
@@ -235,7 +246,7 @@ const directoryJsonLd = {
       </div>
 
       <!-- Empty State -->
-      <div id="dir-empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-slate-200 p-8">
+      <div id="dir-empty-state" hidden={currentSuppliers.length > 0} class="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8">
         <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400 mb-4">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -245,27 +256,17 @@ const directoryJsonLd = {
         <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
           Try adjusting your search keyword or clearing the district filter to view all listed stalls.
         </p>
-        <button type="button" id="dir-clear-empty-btn" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-colors">
+        <a href="/directory" id="dir-clear-empty-btn" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-colors">
           Clear Filters
-        </button>
+        </a>
       </div>
 
       <!-- Pagination Navigation Container -->
-      <div id="dir-pagination" class="mt-12 flex items-center justify-center gap-2">
-        <span id="dir-pagination-info" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">
-          Page 1 of {totalPages}
-        </span>
-        {totalPages > 1 && (
-          <button 
-            type="button"
-            id="dir-next-btn-static"
-            class="dir-page-btn px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-colors shadow-sm"
-            data-page="2"
-          >
-            Next Page &rarr;
-          </button>
-        )}
-      </div>
+      <nav id="dir-pagination" aria-label="Supplier directory pages" class="mt-12 flex items-center justify-center gap-2">
+        {currentPage > 1 && <a href={pageLink(currentPage - 1)} class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Previous page</a>}
+        <span class="px-4 py-2 text-xs font-medium text-slate-600">Page {currentPage} of {lastPage}</span>
+        {currentPage < lastPage && <a href={pageLink(currentPage + 1)} class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Next page</a>}
+      </nav>
 
       <!-- 7 Indexable Yiwu Market District Hubs -->
       <div class="mt-16 pt-12 border-t border-slate-200">
@@ -326,350 +327,3 @@ const directoryJsonLd = {
   <!-- Global Contact Unlock Modal Dialog -->
   <ContactUnlockModal />
 </Layout>
-
-<script>
-  interface SearchItem {
-    i: number | string;
-    n: string;
-    d: string;
-    fl?: string;
-    g?: string;
-    st?: string;
-    b?: string;
-    cp?: string;
-    f?: number;
-    y?: number;
-    s?: string;
-    p?: string;
-    pr?: string;
-    c?: string;
-  }
-
-  const PAGE_SIZE = 24;
-
-  const districtNameMap: Record<string, string> = {
-    '1': 'District 1 (Toys & Jewelry)',
-    '2': 'District 2 (Hardware & Kitchen)',
-    '3': 'District 3 (Stationery & Sports)',
-    '4': 'District 4 (Footwear & Daily)',
-    '5': 'District 5 (Home Textiles & Auto)',
-    '6': 'Huangyuan Market (Apparel)',
-    '7': 'Production Materials (Machinery)',
-    '60': 'District 6 Expansion'
-  };
-
-  const form = document.getElementById('dir-filter-form') as HTMLFormElement | null;
-  const searchInput = document.getElementById('dir-search-input') as HTMLInputElement | null;
-  const districtSelect = document.getElementById('dir-district-select') as HTMLSelectElement | null;
-  const factoryCheck = document.getElementById('dir-factory-check') as HTMLInputElement | null;
-  const statusText = document.getElementById('dir-status-text');
-  const liveBadge = document.getElementById('dir-live-badge');
-  const cardsGrid = document.getElementById('dir-cards-grid');
-  const emptyState = document.getElementById('dir-empty-state');
-  const paginationContainer = document.getElementById('dir-pagination');
-  const resetLink = document.getElementById('dir-reset-link');
-  const clearEmptyBtn = document.getElementById('dir-clear-empty-btn');
-
-  let searchIndex: SearchItem[] | null = null;
-  let isLoadingIndex = false;
-  let debounceTimer: ReturnType<typeof setTimeout>;
-  let currentPage = 1;
-  let currentFilteredList: SearchItem[] = [];
-
-  function escapeHtml(str: string): string {
-    return (str || '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[m] || m);
-  }
-
-  async function loadSearchIndex(): Promise<SearchItem[] | null> {
-    if (searchIndex) return searchIndex;
-    if ((window as any).__searchIndex) {
-      searchIndex = (window as any).__searchIndex;
-      return searchIndex;
-    }
-    if (isLoadingIndex) return null;
-    isLoadingIndex = true;
-    try {
-      const res = await fetch('/search-index.json');
-      const data = await res.json();
-      searchIndex = data;
-      (window as any).__searchIndex = data;
-      isLoadingIndex = false;
-      return searchIndex;
-    } catch (e) {
-      isLoadingIndex = false;
-      return null;
-    }
-  }
-
-  function renderCard(s: SearchItem): string {
-    const distLabel = districtNameMap[s.d] || `District ${s.d || '1'}`;
-    const prods = (s.pr || '').split(' | ').filter(Boolean).slice(0, 2);
-
-    return `
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group hover:border-blue-400">
-        <div>
-          <!-- Top Meta Row -->
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
-                <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                ${escapeHtml(distLabel)}
-              </span>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              ${s.b ? `<span class="text-xs font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">Booth ${escapeHtml(s.b)}</span>` : ''}
-              <button 
-                type="button"
-                data-id="${s.i}"
-                data-name="${escapeHtml(s.n)}"
-                data-contact="${escapeHtml(s.cp || 'Stall Manager')}"
-                data-phone=""
-                data-district="${escapeHtml(distLabel)}"
-                data-booth="${escapeHtml(s.b || '')}"
-                class="shortlist-toggle-btn p-1 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-amber-500 hover:border-amber-300 transition-colors cursor-pointer"
-                title="Save to Sourcing List"
-                aria-label="Save to Sourcing List"
-              >
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                  <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Company Name -->
-          <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 mb-1">
-            <a href="/supplier/${s.i}">${escapeHtml(s.n)}</a>
-          </h3>
-
-          <!-- Physical Location Breakdown -->
-          <div class="text-xs text-slate-600 mb-3 flex items-center flex-wrap gap-x-2 gap-y-1">
-            ${s.fl ? `<span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">Floor ${escapeHtml(s.fl)}</span>` : ''}
-            ${s.g ? `<span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">Gate ${escapeHtml(s.g)}</span>` : ''}
-            ${s.st ? `<span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">Street ${escapeHtml(s.st)}</span>` : ''}
-          </div>
-
-          <!-- Badges Row -->
-          <div class="flex items-center flex-wrap gap-1.5 mb-4">
-            ${s.f ? `
-              <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
-                <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                Direct Factory
-              </span>
-            ` : ''}
-
-            ${(s.y || 0) >= 5 ? `
-              <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">
-                Veteran (${s.y}Y)
-              </span>
-            ` : ''}
-          </div>
-
-          <!-- Sample Products Section -->
-          ${prods.length > 0 ? `
-            <div class="mb-4 bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 text-xs">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                Catalog Samples:
-              </span>
-              <div class="space-y-1">
-                ${prods.map(p => `
-                  <p class="text-slate-700 truncate flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
-                    <span class="truncate">${escapeHtml(p)}</span>
-                  </p>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        </div>
-
-        <!-- Direct Factory Quote Footer -->
-        <div class="pt-3 border-t border-slate-100 mt-2">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="text-xs">
-              <span class="text-slate-400 block text-[10px] font-semibold uppercase">Contact Person:</span>
-              <span class="font-bold text-slate-800">${escapeHtml(s.cp || 'Stall Manager')}</span>
-            </div>
-            <div class="text-xs text-right">
-              <span class="text-slate-400 block text-[10px] font-semibold uppercase">Factory Quote:</span>
-              <span class="font-semibold text-blue-700 flex items-center gap-1 justify-end">
-                <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                Via SinoTradeLink
-              </span>
-            </div>
-          </div>
-
-          <!-- Action Buttons: Quote + Profile Link -->
-          <div class="flex items-center gap-2">
-            <button 
-              type="button"
-              data-unlock-id="${s.i}"
-              data-supplier-name="${escapeHtml(s.n)}"
-              data-contact-person="${escapeHtml(s.cp || 'Stall Manager')}"
-              data-district="${escapeHtml(distLabel)}"
-              data-booth="${escapeHtml(s.b || '')}"
-              class="unlock-contact-btn flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-              </svg>
-              <span class="truncate">Request Factory Quote</span>
-            </button>
-            <a 
-              href="/supplier/${s.i}"
-              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors shrink-0"
-            >
-              Stall Info &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderPaginationControls(page: number, totalPages: number) {
-    if (!paginationContainer) return;
-    if (totalPages <= 1) {
-      paginationContainer.innerHTML = '';
-      return;
-    }
-
-    let html = '';
-    if (page > 1) {
-      html += `
-        <button 
-          type="button" 
-          data-page="${page - 1}"
-          class="dir-page-btn px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition-colors cursor-pointer"
-        >
-          &larr; Previous Page
-        </button>
-      `;
-    }
-
-    html += `
-      <span class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">
-        Page ${page} of ${totalPages}
-      </span>
-    `;
-
-    if (page < totalPages) {
-      html += `
-        <button 
-          type="button" 
-          data-page="${page + 1}"
-          class="dir-page-btn px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-colors shadow-sm cursor-pointer"
-        >
-          Next Page &rarr;
-        </button>
-      `;
-    }
-
-    paginationContainer.innerHTML = html;
-  }
-
-  async function applyFilters(q: string, district: string, isFactory: boolean, page: number = 1) {
-    // SEC-01 P0 containment: route directory searches directly through server-rendered D1 pagination
-    const cleanQ = (q || '').trim();
-    const newParams = new URLSearchParams();
-    if (cleanQ) newParams.set('q', cleanQ);
-    if (district) newParams.set('district', district);
-    if (isFactory) newParams.set('factory', 'true');
-    if (page > 1) newParams.set('page', String(page));
-
-    const newUrl = `${window.location.pathname}${newParams.toString() ? '?' + newParams.toString() : ''}`;
-    window.location.assign(newUrl);
-  }
-
-  function handleFilterInput() {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      const q = searchInput?.value || '';
-      const district = districtSelect?.value || '';
-      const factory = factoryCheck?.checked || false;
-      applyFilters(q, district, factory, 1);
-    }, 150);
-  }
-
-  // Event Listeners (submit & dropdown toggles navigate SSR cleanly without keystroke reloads)
-  districtSelect?.addEventListener('change', handleFilterInput);
-  factoryCheck?.addEventListener('change', handleFilterInput);
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = searchInput?.value || '';
-    const district = districtSelect?.value || '';
-    const factory = factoryCheck?.checked || false;
-    applyFilters(q, district, factory, 1);
-  });
-
-  resetLink?.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (searchInput) searchInput.value = '';
-    if (districtSelect) districtSelect.value = '';
-    if (factoryCheck) factoryCheck.checked = false;
-    applyFilters('', '', false, 1);
-  });
-
-  clearEmptyBtn?.addEventListener('click', () => {
-    if (searchInput) searchInput.value = '';
-    if (districtSelect) districtSelect.value = '';
-    if (factoryCheck) factoryCheck.checked = false;
-    applyFilters('', '', false, 1);
-  });
-
-  // Trending Niche Pills
-  document.querySelectorAll('.dir-niche-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const q = pill.getAttribute('data-q') || '';
-      if (searchInput) {
-        searchInput.value = q;
-        const district = districtSelect?.value || '';
-        const factory = factoryCheck?.checked || false;
-        applyFilters(q, district, factory, 1);
-      }
-    });
-  });
-
-  // Pagination clicks (delegated)
-  document.addEventListener('click', (e) => {
-    const pageBtn = (e.target as HTMLElement).closest('.dir-page-btn') as HTMLElement | null;
-    if (pageBtn) {
-      const p = parseInt(pageBtn.getAttribute('data-page') || '1', 10);
-      const q = searchInput?.value || '';
-      const district = districtSelect?.value || '';
-      const factory = factoryCheck?.checked || false;
-      applyFilters(q, district, factory, p);
-      cardsGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-
-  // Initialize from URL on page load
-  async function init() {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get('q') || '';
-    const district = params.get('district') || '';
-    const factory = params.get('factory') === 'true';
-    const page = parseInt(params.get('page') || '1', 10);
-
-    if (q && searchInput) searchInput.value = q;
-    if (district && districtSelect) districtSelect.value = district;
-    if (factory && factoryCheck) factoryCheck.checked = true;
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-</script>

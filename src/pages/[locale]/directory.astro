@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SupplierCard from '../../components/SupplierCard.astro';
 import ContactUnlockModal from '../../components/ContactUnlockModal.astro';
 import { getSuppliersPaginated } from '../../lib/data';
+import { MAX_SUPPLIER_QUERY_LENGTH, parseSupplierDirectoryFilters } from '../../lib/public-supplier-search';
 import { CATEGORY_HUBS } from '../../lib/categories';
 import { isValidLocale, getLocaleConfig, t } from '../../lib/i18n';
 
@@ -15,11 +16,9 @@ const localeConfig = getLocaleConfig(locale);
 const ui = t(locale);
 
 const url = new URL(Astro.request.url);
-const districtFilter = url.searchParams.get('district') || '';
-const searchQuery = (url.searchParams.get('q') || '').trim().toLowerCase();
-const factoryFilter = url.searchParams.get('factory') === 'true';
-const pageParam = parseInt(url.searchParams.get('page') || '1', 10);
-const currentPage = isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
+const filters = parseSupplierDirectoryFilters(url.searchParams);
+if (!filters) return new Response('Invalid supplier directory filters.', { status: 400 });
+const { districtFilter, searchQuery, factoryFilter, currentPage } = filters;
 const pageSize = 24;
 
 const {
@@ -102,7 +101,7 @@ const directoryJsonLd = {
               type="text" 
               name="q" 
               id="dir-search-input"
-              value={searchQuery}
+              value={searchQuery} maxlength={MAX_SUPPLIER_QUERY_LENGTH}
               placeholder={ui.hero.searchPlaceholder}
               class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-blue-500"
               autocomplete="off"

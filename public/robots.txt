@@ -14,20 +14,20 @@ Disallow: /*?*factory=
 Disallow: /*?*
 Allow: /
 
-# Multilingual and Regional Search Spiders
+# Major Search & AI Retrieval Crawlers (Public Pages Only)
 User-agent: Googlebot
 Disallow: /app/
 Disallow: /ai/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?q=
-Disallow: /*?*q=
-Disallow: /*?page=
-Disallow: /*?*page=
-Disallow: /*?district=
-Disallow: /*?*district=
-Disallow: /*?factory=
-Disallow: /*?*factory=
+Disallow: /*?*
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
 Disallow: /*?*
 Allow: /
 
@@ -36,30 +36,97 @@ Disallow: /app/
 Disallow: /ai/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?q=
-Disallow: /*?*q=
-Disallow: /*?page=
-Disallow: /*?*page=
-Disallow: /*?district=
-Disallow: /*?*district=
-Disallow: /*?factory=
-Disallow: /*?*factory=
 Disallow: /*?*
 Allow: /
 
+User-agent: OAI-SearchBot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: Claude-User
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: Applebot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: DuckAssistBot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+User-agent: DuckDuckBot
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+
+# Dedicated AI Model Training Crawlers (Blocked per Owner Policy)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# Multilingual and Regional Search Spiders
 User-agent: Baiduspider
 Disallow: /app/
 Disallow: /ai/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?q=
-Disallow: /*?*q=
-Disallow: /*?page=
-Disallow: /*?*page=
-Disallow: /*?district=
-Disallow: /*?*district=
-Disallow: /*?factory=
-Disallow: /*?*factory=
 Disallow: /*?*
 Allow: /
 
@@ -68,14 +135,6 @@ Disallow: /app/
 Disallow: /ai/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?q=
-Disallow: /*?*q=
-Disallow: /*?page=
-Disallow: /*?*page=
-Disallow: /*?district=
-Disallow: /*?*district=
-Disallow: /*?factory=
-Disallow: /*?*factory=
 Disallow: /*?*
 Allow: /
 
@@ -84,14 +143,6 @@ Disallow: /app/
 Disallow: /ai/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?q=
-Disallow: /*?*q=
-Disallow: /*?page=
-Disallow: /*?*page=
-Disallow: /*?district=
-Disallow: /*?*district=
-Disallow: /*?factory=
-Disallow: /*?*factory=
 Disallow: /*?*
 Allow: /
 

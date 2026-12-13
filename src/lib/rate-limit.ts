@@ -18,9 +18,11 @@ export function getPublicClientIp(request: Request): string {
 export async function enforcePublicRateLimit(
   request: Request,
   locals: any,
-  opts: { scope: string; windowSeconds: number; maxRequests: number }
-): Promise<{ allowed: boolean; retryAfter: number }> {
-  const ip = getPublicClientIp(request);
+  opts: { scope: string; windowSeconds: number; maxRequests: number; requireD1?: boolean }
+): Promise<{ allowed: boolean; retryAfter: number; unavailable?: boolean }> {
+  const ip = opts.requireD1
+    ? request.headers.get('cf-connecting-ip')?.trim() || 'unidentified'
+    : getPublicClientIp(request);
   const nowSec = Math.floor(Date.now() / 1000);
   const windowBucket = Math.floor(nowSec / opts.windowSeconds);
   const retryAfter = Math.max(1, (windowBucket + 1) * opts.windowSeconds - nowSec);
@@ -65,6 +67,8 @@ export async function enforcePublicRateLimit(
       console.warn('[RateLimit D1 Warn]:', err);
     }
   }
+
+  if (opts.requireD1) return { allowed: false, retryAfter: opts.windowSeconds, unavailable: true };
 
   // Fallback to Cloudflare KV SESSION binding if D1 is unavailable
   let kv: any = null;
