@@ -88,6 +88,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return Response.redirect(url.toString(), 301);
   }
 
+  // 1b2. Canonicalize trailing slashes (e.g. /es/ -> /es) except /app/* and /api/*
+  if (
+    pathname.length > 1 &&
+    pathname.endsWith('/') &&
+    pathname !== '/app/' &&
+    !pathname.startsWith('/app/') &&
+    !pathname.startsWith('/api/')
+  ) {
+    url.pathname = pathname.slice(0, -1);
+    return Response.redirect(url.toString(), 301);
+  }
+
   // 1.5. Clean unlocalized root routes mistakenly requested with a locale prefix
   // e.g. /es/supplier/12345 -> /supplier/12345, /fr/category/toys -> /category/toys
   const unlocalizedLocaleMatch = pathname.match(/^\/(?:es|pt|fr|de|ar|ru|it)\/(supplier|category|market-map|sourcing-guide|for-suppliers|about|contact|how-it-works|privacy|terms|refund|takedown)(\/.*)?$/);

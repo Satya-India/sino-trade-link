@@ -97,29 +97,29 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
     </h3>
 
     {supplier.company_name && supplier.company_name !== supplier.clean_name && (
-      <p itemprop="legalName" class="text-xs text-slate-400 line-clamp-1 mb-1.5 font-medium">
+      <p itemprop="legalName" class="text-xs text-slate-600 line-clamp-1 mb-1.5 font-medium">
         {supplier.company_name}
       </p>
     )}
 
     {translatedCategory && (
-      <p class="text-[11px] font-semibold text-indigo-600 bg-indigo-50/70 border border-indigo-100 rounded-lg px-2 py-1 mb-2.5 truncate" title={translatedCategory}>
+      <p class="text-[11px] font-semibold text-indigo-700 bg-indigo-50/70 border border-indigo-100 rounded-lg px-2 py-1 mb-2.5 truncate" title={translatedCategory}>
         {translatedCategory}
       </p>
     )}
 
     <!-- Physical Location Breakdown -->
     <div itemprop="address" class="text-xs text-slate-600 mb-3 flex items-center flex-wrap gap-x-2 gap-y-1">
-      {supplier.floor && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">{dict.supplier.floorLabel} {supplier.floor}</span>}
-      {supplier.gate && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">{dict.supplier.gateLabel} {supplier.gate}</span>}
-      {supplier.street && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">Street {supplier.street}</span>}
+      {supplier.floor && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">{dict.supplier.floorLabel} {supplier.floor}</span>}
+      {supplier.gate && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">{dict.supplier.gateLabel} {supplier.gate}</span>}
+      {supplier.street && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">Street {supplier.street}</span>}
     </div>
 
     <!-- Badges Row -->
     <div class="flex items-center flex-wrap gap-1.5 mb-4">
       {supplier.is_direct_factory === 'Yes' && (
         <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
-          <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+          <svg class="w-3 h-3 text-emerald-700" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
           </svg>
           {dict.supplier.directFactoryBadge}
@@ -136,13 +136,13 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
     <!-- Sample Products Section -->
     {sampleProducts.length > 0 && (
       <div class="mb-4 bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 text-xs">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
           {dict.supplier.mainProducts}
         </span>
         <div class="space-y-1">
           {sampleProducts.slice(0, 2).map(prod => (
             <p itemprop="knowsAbout" class="text-slate-700 truncate flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
               <span class="truncate">{prod}</span>
             </p>
           ))}
@@ -155,11 +155,11 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
   <div class="pt-3 border-t border-slate-100 mt-2">
     <div class="flex items-center justify-between mb-2.5">
       <div class="text-xs">
-        <span class="text-slate-400 block text-[10px] font-semibold uppercase">Contact Person:</span>
+        <span class="text-slate-600 block text-[10px] font-semibold uppercase">Contact Person:</span>
         <span class="font-bold text-slate-800">{'Stall Manager'}</span>
       </div>
       <div class="text-xs text-right">
-        <span class="text-slate-400 block text-[10px] font-semibold uppercase">Factory Quote:</span>
+        <span class="text-slate-600 block text-[10px] font-semibold uppercase">Factory Quote:</span>
         <span class="font-semibold text-blue-700 flex items-center gap-1 justify-end">
           <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />

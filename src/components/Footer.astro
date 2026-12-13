@@ -3,7 +3,7 @@ const localeMatch = Astro.url.pathname.match(/^\/(es|pt|fr|de|ar|ru|it)(\/|$)/);
 const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
 ---
 
-<footer class="bg-slate-950 text-slate-400 border-t border-slate-800 text-sm">
+<footer class="bg-slate-950 text-slate-300 border-t border-slate-800 text-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <!-- Col 1: Brand Info -->
@@ -14,10 +14,10 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
             Sino Trade Link
           </span>
         </div>
-        <p class="text-xs text-slate-400 leading-relaxed">
+        <p class="text-xs text-slate-300 leading-relaxed">
           The premier independent B2B China sourcing network. Browse 27,706 listed suppliers and let our bilingual team negotiate direct factory quotes anywhere in China.
         </p>
-        <div class="pt-2 text-xs text-slate-400">
+        <div class="pt-2 text-xs text-slate-300">
           <span class="text-emerald-400 font-semibold">Yiwu Supplier Directory</span> • Yiwu Futian Market Districts 1–5 & Huangyuan
         </div>
       </div>
@@ -41,11 +41,11 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
         <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Sourcing Solutions</p>
         <ul class="space-y-2 text-xs">
           <li><a href="/directory" class="hover:text-white transition-colors">Browse 27,706 Market Stalls &amp; Factories</a></li>
-          <li><a href="/sourcing-guide" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">China Sourcing, OEM & Shipping Guide &rarr;</a></li>
+          <li><a href="/sourcing-guide" class="text-blue-300 hover:text-blue-200 font-semibold transition-colors">China Sourcing, OEM & Shipping Guide &rarr;</a></li>
           <li><a href="/market-map#specialized-streets" class="hover:text-white transition-colors">14 Yiwu Stock-Lot & Specialty Streets</a></li>
           <li><a href="/how-it-works" class="hover:text-white transition-colors">How Sino Trade Link Works</a></li>
           <li><a href="/about" class="hover:text-white transition-colors">About Us &amp; Platform Transparency</a></li>
-          <li class="pt-1"><a href="/for-suppliers" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">List Your Business / Factory &rarr;</a></li>
+          <li class="pt-1"><a href="/for-suppliers" class="text-amber-300 hover:text-amber-200 font-semibold transition-colors">List Your Business / Factory &rarr;</a></li>
         </ul>
       </div>
 
@@ -55,18 +55,18 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
         <div class="space-y-2 text-xs">
           <p>Customer &amp; Legal Support: <a href="mailto:support@sinotradelink.com" class="hover:text-white transition-colors">support@sinotradelink.com</a></p>
           <p>WhatsApp: <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="hover:text-white transition-colors">+86 134 8272 5985</a></p>
-          <p class="text-slate-500">Registered Office: 711, Dingfu Plaza, Futian Street, Yiwu, China</p>
-          <p class="pt-1"><a href="/contact" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">Contact &amp; Registered Office &rarr;</a></p>
+          <p class="text-slate-300">Registered Office: 711, Dingfu Plaza, Futian Street, Yiwu, China</p>
+          <p class="pt-1"><a href="/contact" class="text-blue-300 hover:text-blue-200 font-semibold transition-colors">Contact &amp; Registered Office &rarr;</a></p>
         </div>
       </div>
     </div>
 
-    <p class="mt-8 text-xs text-slate-400 leading-relaxed">
+    <p class="mt-8 text-xs text-slate-300 leading-relaxed">
       Sino Trade Link (<code>sinotradelink.com</code>) and Sino Trade AI (<code>/app</code>) are brand platforms operated by Longhongmaoyi Trading (龙鸿贸易). Directory listings are provided &ldquo;AS-IS&rdquo; without blanket verification; dedicated supplier verification services apply only to qualified commercial sourcing inquiries under agreed terms.
     </p>
 
     <!-- Bottom Copyright & Legal Links -->
-    <div class="mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <div class="mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
       <p>&copy; 2026 Longhongmaoyi Trading (龙鸿贸易) · Operator of Sino Trade Link &amp; Sino Trade AI. All rights reserved.</p>
       <nav aria-label="Legal and compliance" class="flex flex-wrap items-center gap-4">
         <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
@@ -77,7 +77,7 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
     </div>
 
     <!-- Discrete Small-Font SEO Corridor Index -->
-    <div class="mt-4 pt-3 border-t border-slate-900/60 text-[10px] text-slate-600 leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-1">
+    <div class="mt-4 pt-3 border-t border-slate-900/60 text-[10px] text-slate-400 leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-1">
       <a href={`${localePrefix}/countries`} class="hover:text-slate-400 transition-colors">Global Trade Corridors:</a>
       <a href={`${localePrefix}/country/usa`} class="hover:text-slate-400 transition-colors">USA</a><span>·</span>
       <a href={`${localePrefix}/country/canada`} class="hover:text-slate-400 transition-colors">Canada</a><span>·</span>

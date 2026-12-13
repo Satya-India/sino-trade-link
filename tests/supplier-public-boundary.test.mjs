@@ -80,3 +80,15 @@ test('retired supplier asset is absent from public artifacts and prefetch', () =
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(layout, /search-index\.json/);
 });
+
+test('robots.txt enforces approved AI search vs training policy and middleware strips locale trailing slash', () => {
+  const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  for (const allowedBot of ['Googlebot', 'Google-Extended', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Applebot', 'DuckAssistBot']) {
+    assert.match(robots, new RegExp(`User-agent:\\s*${allowedBot}\\b[\\s\\S]*?Allow:\\s*/`), allowedBot);
+  }
+  for (const blockedBot of ['GPTBot', 'ClaudeBot', 'Applebot-Extended']) {
+    assert.match(robots, new RegExp(`User-agent:\\s*${blockedBot}\\s*\\nDisallow:\\s*/`), blockedBot);
+  }
+  const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
+  assert.match(middleware, /pathname\.endsWith\('\/'\)/);
+});
