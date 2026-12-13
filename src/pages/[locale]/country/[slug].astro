@@ -17,6 +17,10 @@ if (!route) {
   return Astro.redirect(`/${locale}/countries`);
 }
 
+if (slug !== route.slug) {
+  return Astro.redirect(`/${locale}/country/${route.slug}`, 301);
+}
+
 const localeConfig = getLocaleConfig(locale);
 const ui = t(locale);
 const { country, category } = route;
