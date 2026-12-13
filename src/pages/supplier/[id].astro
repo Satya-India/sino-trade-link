@@ -319,7 +319,7 @@ const supplierJsonLd = {
             type="button"
             data-unlock-id={supplier.shop_id}
             data-supplier-name={supplierName}
-            data-contact-person={supplier.contact_person || 'Stall Manager'}
+            data-contact-person={'Stall Manager'}
             data-district={districtName}
             data-booth={supplier.booth_no}
             class="unlock-contact-btn px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
@@ -378,7 +378,7 @@ const supplierJsonLd = {
               )}
               <div class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                 <strong class="text-slate-700 block mb-0.5">Supplier Classification & Credit:</strong>
-                <span>{supplierTypeLabel} &bull; Market Score: {supplier.market_credit_score || 'Unavailable'}{translatedCategory ? ` • ${translatedCategory}` : ''}</span>
+                <span>{supplierTypeLabel} &bull; Wholesale supplier{translatedCategory ? ` • ${translatedCategory}` : ''}</span>
               </div>
             </div>
           </div>
@@ -507,7 +507,7 @@ const supplierJsonLd = {
               Managed Factory Sourcing Desk
             </span>
             <h3 class="text-lg font-bold text-slate-900 mb-3">
-              {supplier.contact_person || 'Stall Manager'}
+              {'Stall Manager'}
             </h3>
 
             <div class="space-y-3 mb-6">
@@ -526,7 +526,7 @@ const supplierJsonLd = {
               type="button"
               data-unlock-id={supplier.shop_id}
               data-supplier-name={supplierName}
-              data-contact-person={supplier.contact_person || 'Stall Manager'}
+              data-contact-person={'Stall Manager'}
               data-district={districtName}
               data-booth={supplier.booth_no}
               class="unlock-contact-btn w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -562,7 +562,7 @@ const supplierJsonLd = {
               type="button"
               data-unlock-id={supplier.shop_id}
               data-supplier-name={supplierName}
-              data-contact-person={supplier.contact_person || 'Stall Manager'}
+              data-contact-person={'Stall Manager'}
               data-district={districtName}
               data-booth={supplier.booth_no}
               class="unlock-contact-btn w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl text-center shadow-sm transition-colors cursor-pointer"

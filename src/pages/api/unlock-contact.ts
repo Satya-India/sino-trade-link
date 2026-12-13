@@ -79,7 +79,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (db) {
       try {
         supplier = await db.prepare(`
-          SELECT shop_id, name, clean_name, contact_person, booth_no, district, floor, gate,
+          SELECT shop_id, name, clean_name, booth_no, district, floor, gate,
                  unmasked_direct_phone
           FROM suppliers 
           WHERE shop_id = ? 
@@ -156,7 +156,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
             inquiry_id: outcome.inquiryId,
             shop_id: cleanShopId,
             supplier_name: supplierName,
-            contact_person: supplier.contact_person || 'Factory Manager',
+            contact_person: 'Factory Manager',
             booth_no: supplier.booth_no || '',
             district: supplier.district || '',
             status: 'QUOTE_REQUESTED'
@@ -194,7 +194,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       inquiry_id: inquiryId,
       shop_id: cleanShopId,
       supplier_name: supplierName,
-      contact_person: supplier.contact_person || 'Factory Manager',
+      contact_person: 'Factory Manager',
       booth_no: supplier.booth_no || '',
       district: supplier.district || '',
       status: 'QUOTE_REQUESTED'

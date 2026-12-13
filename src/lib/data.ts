@@ -79,40 +79,8 @@ function enrichSupplierCategory(supplier: Supplier): Supplier {
   };
 }
 
-function convertIndexItem(item: any): Supplier {
-  const rawCat = item.c || '';
-  const englishCat = rawCat ? translateChineseCategory(rawCat, 'en', false) : '';
-  const formattedCat = rawCat ? translateChineseCategory(rawCat, 'en', true) : '';
-  return {
-    shop_id: String(item.i),
-    name: item.n,
-    clean_name: item.n,
-    company_name: item.n,
-    district: String(item.d),
-    floor: String(item.fl),
-    gate: String(item.g),
-    street: String(item.st),
-    booth_no: String(item.b),
-    contact_person: item.cp || 'Stall Manager',
-    is_direct_factory: item.f === 1 ? 'Yes' : 'No',
-    years_in_futian: Number(item.y) || 0,
-    market_credit_score: String(item.s || '7.5'),
-    unmasked_direct_phone: item.p || '',
-    international_mobile: item.p ? (item.p.startsWith('+86') ? item.p : `+86-${item.p}`) : '',
-    sample_products: item.pr || '',
-    chinese_official_category: formattedCat,
-    english_category: englishCat,
-    full_location: `District ${item.d}, Floor ${item.fl}, Gate ${item.g}, Street ${item.st}, Booth ${item.b}`,
-    delivery_address: `Yiwu International Trade City District ${item.d}, Booth ${item.b}`,
-    trust_badges: item.f === 1 ? 'Direct Factory' : 'Directory Listing',
-    all_wechats: item.p || '',
-    email: ''
-  };
-}
-
 function resolveDataFilePath(): string | null {
   const candidates = [
-    path.resolve(process.cwd(), 'public/search-index.json'),
     path.resolve(process.cwd(), '../data/futian_suppliers/futian_suppliers.json'),
     path.resolve(process.cwd(), 'data/futian_suppliers/futian_suppliers.json')
   ];
@@ -139,11 +107,7 @@ export function getAllSuppliers(): Supplier[] {
     if (filePath && fs.existsSync(filePath)) {
       const content = fs.readFileSync(filePath, 'utf-8');
       const parsed = JSON.parse(content);
-      if (filePath.endsWith('search-index.json')) {
-        cachedSuppliers = (parsed as any[]).map(convertIndexItem);
-      } else {
-        cachedSuppliers = (parsed as Supplier[]).map(enrichSupplierCategory);
-      }
+      cachedSuppliers = (parsed as Supplier[]).map(enrichSupplierCategory);
       lastLoadTime = now;
       return cachedSuppliers;
     }
@@ -315,18 +279,18 @@ export async function getSuppliersPaginated(options: {
         conditions.push("is_direct_factory = 'Yes'");
       }
       if (options.query) {
-        const term = `%${options.query}%`;
+        const term = `%${options.query.replace(/[!%_]/g, '!$&')}%`;
         const zhCategoryTerms = getMatchingChineseCategoryTerms(options.query);
         const subConditions = [
-          "clean_name LIKE ?",
-          "company_name LIKE ?",
-          "booth_no LIKE ?",
-          "chinese_official_category LIKE ?",
-          "sample_products LIKE ?"
+          "clean_name LIKE ? ESCAPE '!'",
+          "company_name LIKE ? ESCAPE '!'",
+          "booth_no LIKE ? ESCAPE '!'",
+          "chinese_official_category LIKE ? ESCAPE '!'",
+          "sample_products LIKE ? ESCAPE '!'"
         ];
         params.push(term, term, term, term, term);
         for (const zhTerm of zhCategoryTerms) {
-          subConditions.push("chinese_official_category LIKE ?");
+          subConditions.push("chinese_official_category LIKE ? ESCAPE '!'");
           params.push(`%${zhTerm}%`);
         }
         conditions.push(`(${subConditions.join(" OR ")})`);
