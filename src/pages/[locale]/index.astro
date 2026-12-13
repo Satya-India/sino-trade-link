@@ -20,11 +20,27 @@ const homeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://sinotradelink.com/#organization",
+      "name": "Sino Trade Link",
+      "url": "https://sinotradelink.com/",
+      "logo": "https://sinotradelink.com/brand/social-card.png",
+      "email": "support@sinotradelink.com",
+      "telephone": "+86 134 8272 5985",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Yiwu",
+        "addressRegion": "Zhejiang",
+        "addressCountry": "CN"
+      }
+    },
+    {
       "@type": "WebSite",
       "@id": `${canonicalUrl}#website`,
       "url": canonicalUrl,
       "name": "Sino Trade Link",
       "inLanguage": localeConfig.hreflang,
+      "publisher": { "@id": "https://sinotradelink.com/#organization" },
       "description": ui.seo.homeDesc
     },
     {

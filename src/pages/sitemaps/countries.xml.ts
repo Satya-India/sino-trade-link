@@ -3,8 +3,6 @@ import { COUNTRIES } from '../../lib/countries';
 import { CATEGORY_HUBS } from '../../lib/categories';
 
 export const GET: APIRoute = async () => {
-  const today = new Date().toISOString().split('T')[0];
-
   const urls: { loc: string; priority: string; changefreq: string }[] = [
     {
       loc: 'https://sinotradelink.com/countries',
@@ -37,7 +35,6 @@ export const GET: APIRoute = async () => {
     .map(
       (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

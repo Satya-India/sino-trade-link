@@ -13,6 +13,10 @@ if (!route) {
   return Astro.redirect('/countries');
 }
 
+if (slug !== route.slug) {
+  return Astro.redirect(`/country/${route.slug}`, 301);
+}
+
 const { country, category } = route;
 const isCategoryMode = route.type === 'country-category' && category !== null;
 

@@ -3,8 +3,6 @@ import { COUNTRIES } from '../../lib/countries';
 import { NON_DEFAULT_LOCALES } from '../../lib/i18n';
 
 export const GET: APIRoute = async () => {
-  const today = new Date().toISOString().split('T')[0];
-
   const urls: { loc: string; priority: string; changefreq: string }[] = [];
 
   for (const loc of NON_DEFAULT_LOCALES) {
@@ -41,7 +39,6 @@ export const GET: APIRoute = async () => {
     .map(
       (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

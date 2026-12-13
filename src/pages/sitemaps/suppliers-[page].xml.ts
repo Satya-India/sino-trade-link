@@ -11,7 +11,6 @@ export const GET: APIRoute = async ({ params }) => {
 
   const pageSize = 5000;
   const offset = (pageNum - 1) * pageSize;
-  const today = new Date().toISOString().split('T')[0];
 
   let shopIds: string[] = [];
 
@@ -38,7 +37,6 @@ export const GET: APIRoute = async ({ params }) => {
 
   const urls = shopIds.map(id => `  <url>
     <loc>https://sinotradelink.com/supplier/${id}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`).join('\n');
