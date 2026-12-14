@@ -68,46 +68,46 @@ const countriesJsonLd = {
   locale={locale}
 >
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white py-14 sm:py-20 border-b border-slate-800 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/30 via-transparent to-transparent"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+  <section class="market-interior-hero py-14 sm:py-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-xs text-slate-400 mb-5">
-        <a href={`/${locale}`} class="hover:text-white transition-colors">Sino Trade Link</a>
-        <span>/</span>
-        <span class="text-slate-200 font-semibold">{ui.nav.countries}</span>
+      <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-xs text-[#d7e0ec] mb-5">
+        <a href={`/${locale}`} class="inline-flex items-center min-h-9 hover:text-white transition-colors">Sino Trade Link</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold">{ui.nav.countries}</span>
       </nav>
 
       <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs font-bold mb-6">
+      <div class="market-kicker mb-4">
         <span>{ui.countriesSection.badge}</span>
       </div>
 
       <!-- Headline -->
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight">
-        {ui.countriesSection.title}
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] max-w-4xl mx-auto leading-tight">
+        <span class="market-headline-gradient">{ui.countriesSection.title}</span>
       </h1>
 
       <!-- Subhead -->
-      <p class="mt-4 text-sm sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+      <p class="mt-4 text-sm sm:text-lg text-[#e1e8f1] max-w-3xl mx-auto leading-relaxed">
         {ui.countriesSection.subtitle}
       </p>
 
       <!-- Instant Search Input -->
       <div class="mt-8 max-w-2xl mx-auto">
-        <div class="relative flex items-center bg-slate-900/90 border border-slate-700 rounded-2xl p-2 shadow-2xl focus-within:border-blue-500 transition-colors">
-          <div class="pl-3 pr-2 text-slate-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="market-search px-2 py-1.5 shadow-2xl">
+          <div class="pl-3 pr-2 text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
           <input
             id="country-search"
             type="text"
+            aria-label={ui.hero.searchPlaceholder}
             placeholder={ui.hero.searchPlaceholder}
-            class="w-full py-2.5 px-2 text-sm text-white placeholder:text-slate-400 bg-transparent focus:outline-none"
+            class="w-full py-2.5 ps-2 pe-3 text-sm text-[#101b30] placeholder:text-slate-600 bg-transparent focus:outline-none"
           />
-          <span id="country-count-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold shrink-0">
+          <span id="country-count-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-[#f7e7c9] text-[#503717] text-xs font-extrabold shrink-0">
             {COUNTRIES.length}
           </span>
         </div>
@@ -118,7 +118,7 @@ const countriesJsonLd = {
         <button
           type="button"
           data-region-pill="all"
-          class="region-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-blue-600 text-white shadow-md shadow-blue-600/20"
+          class="region-pill min-h-10 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#ffd26b] text-[#101b30] shadow-md"
         >
           🌐 {ui.nav.countries} (100)
         </button>
@@ -126,7 +126,7 @@ const countriesJsonLd = {
           <button
             type="button"
             data-region-pill={reg.id}
-            class="region-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700"
+            class="region-pill min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-[#182841] hover:bg-[#223656] text-[#e1e8f1] hover:text-white border border-[#3c5074]"
           >
             <span>{reg.flag} {reg.name}</span>
           </button>
@@ -136,14 +136,14 @@ const countriesJsonLd = {
   </section>
 
   <!-- 100-Country Grid Section -->
-  <section class="py-12 bg-slate-50 border-b border-slate-200">
+  <section class="market-surface-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Empty Search State -->
-      <div id="no-country-results" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center my-6">
+      <div id="no-country-results" class="hidden market-card rounded-3xl p-12 text-center my-6">
         <button
           type="button"
           id="reset-country-filters"
-          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer"
+          class="market-cta-primary px-5 py-2.5 rounded-xl text-xs cursor-pointer"
         >
           🌐 {ui.nav.countries} (100)
         </button>
@@ -155,44 +155,44 @@ const countriesJsonLd = {
             data-country-card
             data-region={c.region}
             data-search={`${c.name} ${c.code} ${c.ports} ${c.customsCompliance} ${c.currency}`.toLowerCase()}
-            class="bg-white rounded-3xl border border-slate-200/90 hover:border-blue-400 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+            class="market-card market-accent-card rounded-3xl hover:border-[#101b30] p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
               <!-- Header: Flag + Name + Code/Currency Badge -->
               <div class="flex items-start justify-between gap-3 mb-4">
-                <a href={`/${locale}/country/${c.slug}`} class="flex items-center gap-3 group">
+                <a href={`/${locale}/country/${c.slug}`} class="flex items-center gap-3 group min-h-11">
                   <span class="text-3xl leading-none select-none">{c.flag}</span>
                   <div>
-                    <h2 class="text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors leading-tight">
+                    <h2 class="text-lg font-black text-[#101b30] group-hover:underline transition-colors leading-tight">
                       {c.name}
                     </h2>
-                    <span class="text-[11px] font-semibold text-slate-400 block mt-0.5">
+                    <span class="text-[11px] font-semibold text-slate-600 block mt-0.5">
                       Yiwu &rarr; {c.name}
                     </span>
                   </div>
                 </a>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-mono font-bold text-slate-700 shrink-0">
+                <span class="px-2.5 py-1 rounded-lg bg-[#f7e7c9] border border-[#dfd2bd] text-[10px] font-mono font-extrabold text-[#503717] shrink-0">
                   {c.code} &bull; {c.currency}
                 </span>
               </div>
 
               <!-- Logistics & Customs Specs -->
-              <div class="space-y-2.5 text-xs bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70 mb-4">
+              <div class="space-y-2.5 text-xs bg-[#fff9ed] rounded-2xl p-3.5 border border-[#dfd2bd] mb-4">
                 <div class="flex items-start justify-between gap-2">
-                  <span class="text-slate-400 font-bold uppercase text-[10px] shrink-0">{ui.countriesSection.portsLabel}</span>
-                  <span class="text-slate-800 font-semibold text-right">{c.ports}</span>
+                  <span class="text-slate-600 font-bold uppercase text-[10px] shrink-0">{ui.countriesSection.portsLabel}</span>
+                  <span class="text-slate-900 font-semibold text-right">{c.ports}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 border-t border-slate-200/60 pt-2">
-                  <span class="text-slate-400 font-bold uppercase text-[10px]">{ui.countriesSection.seaTransitLabel}</span>
-                  <span class="text-blue-700 font-bold">{c.seaTransitDays}</span>
+                <div class="flex items-center justify-between gap-2 border-t border-[#dfd2bd] pt-2">
+                  <span class="text-slate-600 font-bold uppercase text-[10px]">{ui.countriesSection.seaTransitLabel}</span>
+                  <span class="text-blue-800 font-bold">{c.seaTransitDays}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 border-t border-slate-200/60 pt-2">
-                  <span class="text-slate-400 font-bold uppercase text-[10px]">{ui.countriesSection.airTransitLabel}</span>
-                  <span class="text-emerald-700 font-bold">{c.airTransitDays}</span>
+                <div class="flex items-center justify-between gap-2 border-t border-[#dfd2bd] pt-2">
+                  <span class="text-slate-600 font-bold uppercase text-[10px]">{ui.countriesSection.airTransitLabel}</span>
+                  <span class="text-[#175349] font-bold">{c.airTransitDays}</span>
                 </div>
-                <div class="flex items-start justify-between gap-2 border-t border-slate-200/60 pt-2">
-                  <span class="text-slate-400 font-bold uppercase text-[10px] shrink-0">{ui.countriesSection.complianceLabel}</span>
-                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 text-[10px] font-bold text-right">
+                <div class="flex items-start justify-between gap-2 border-t border-[#dfd2bd] pt-2">
+                  <span class="text-slate-600 font-bold uppercase text-[10px] shrink-0">{ui.countriesSection.complianceLabel}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#f9dbc2] text-[#743719] text-[10px] font-bold text-right">
                     {c.customsCompliance}
                   </span>
                 </div>
@@ -203,19 +203,19 @@ const countriesJsonLd = {
                 <div class="flex flex-wrap gap-1.5">
                   <a
                     href={`/${locale}/country/${c.slug}-plush-toys-stuffed-animals`}
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-semibold transition-colors"
+                    class="inline-flex items-center min-h-9 px-2.5 py-1 rounded-lg bg-[#e8dff7] hover:bg-[#dcd0f3] text-[#4c316d] text-[11px] font-bold transition-colors"
                   >
                     🧸 Toys
                   </a>
                   <a
                     href={`/${locale}/country/${c.slug}-hardware-tools-locks`}
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-semibold transition-colors"
+                    class="inline-flex items-center min-h-9 px-2.5 py-1 rounded-lg bg-[#f9dbc2] hover:bg-[#f4cca9] text-[#743719] text-[11px] font-bold transition-colors"
                   >
                     🔧 Hardware
                   </a>
                   <a
                     href={`/${locale}/country/${c.slug}-fashion-jewelry-ornaments`}
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-semibold transition-colors"
+                    class="inline-flex items-center min-h-9 px-2.5 py-1 rounded-lg bg-[#d3e7e3] hover:bg-[#c1dcd7] text-[#175349] text-[11px] font-bold transition-colors"
                   >
                     💎 Jewelry
                   </a>
@@ -226,7 +226,7 @@ const countriesJsonLd = {
             <!-- Main CTA Button -->
             <a
               href={`/${locale}/country/${c.slug}`}
-              class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs text-center transition-colors block shadow-sm"
+              class="w-full min-h-11 flex items-center justify-center py-3 px-4 rounded-xl bg-[#101b30] hover:bg-[#182841] text-white font-bold text-xs text-center transition-colors shadow-sm"
             >
               {c.flag} {c.name} — {ui.countriesSection.openHubCta}
             </a>
@@ -237,15 +237,15 @@ const countriesJsonLd = {
   </section>
 
   <!-- Bottom Monetization Banner -->
-  <section class="py-16 bg-slate-950 text-white border-b border-slate-800">
+  <section class="market-process py-16 border-b border-[#2b3d5c]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/60 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl">
+      <div class="market-interior-panel rounded-3xl p-8 sm:p-12 shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-3">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#f7e7c9] text-[#503717] text-xs font-extrabold">
               Supplier Visits
             </span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight market-warm-gradient">
               Contact Our China Team
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
@@ -259,7 +259,7 @@ const countriesJsonLd = {
               href="https://wa.me/8613482725985?text=Hi%20SinoTradeLink%2C%20I%20am%20exploring%20your%20100-country%20Yiwu%20sourcing%20corridors%20and%20need%20assistance%20with%20suppliers%20and%20shipping."
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full py-3 px-5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-bold text-xs text-center transition-all"
+              class="whatsapp-action w-full py-3 px-5 rounded-xl font-bold text-xs text-center transition-all"
             >
               {ui.supplier.whatsappBtn}
             </a>
@@ -315,9 +315,9 @@ const countriesJsonLd = {
           var pill = regionPills[i];
           var reg = pill.getAttribute('data-region-pill');
           if (reg === activeRegion) {
-            pill.className = 'region-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-blue-600 text-white shadow-md shadow-blue-600/20';
+            pill.className = 'region-pill min-h-10 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#ffd26b] text-[#101b30] shadow-md';
           } else {
-            pill.className = 'region-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700';
+            pill.className = 'region-pill min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-[#182841] hover:bg-[#223656] text-[#e1e8f1] hover:text-white border border-[#3c5074]';
           }
         }
       }

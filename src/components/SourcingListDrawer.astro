@@ -35,10 +35,11 @@
       <button 
         type="button" 
         id="btn-clear-list"
-        class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+        class="min-h-9 min-w-9 inline-flex items-center justify-center p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
         title="Clear List"
+        aria-label="Clear sourcing list"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
         </svg>
       </button>
@@ -56,15 +57,16 @@
           <span>My Sourcing Shortlist</span>
           <span id="shortlist-modal-count" class="bg-blue-600 text-white text-[11px] px-2 py-0.5 rounded-full font-bold">0</span>
         </h3>
-        <p class="text-xs text-slate-400 mt-0.5">Physical market stalls selected for inquiry and visits.</p>
+        <p class="text-xs text-slate-300 mt-0.5">Physical market stalls selected for inquiry and visits.</p>
       </div>
 
       <button 
         type="button" 
         id="shortlist-dialog-close"
-        class="text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-800 transition-colors"
+        class="text-slate-300 hover:text-white min-h-9 min-w-9 inline-flex items-center justify-center p-1.5 rounded-full hover:bg-slate-800 transition-colors"
+        aria-label="Close shortlist dialog"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -157,12 +159,12 @@
       const id = btn.getAttribute('data-id');
       const isSaved = list.some(item => item.id === id);
       if (isSaved) {
-        btn.classList.add('text-amber-500', 'bg-amber-50');
-        btn.classList.remove('text-slate-400', 'bg-white');
+        btn.classList.add('text-amber-700', 'bg-amber-50');
+        btn.classList.remove('text-slate-600', 'bg-white');
         btn.setAttribute('title', 'Remove from Sourcing List');
       } else {
-        btn.classList.remove('text-amber-500', 'bg-amber-50');
-        btn.classList.add('text-slate-400', 'bg-white');
+        btn.classList.remove('text-amber-700', 'bg-amber-50');
+        btn.classList.add('text-slate-600', 'bg-white');
         btn.setAttribute('title', 'Save to Sourcing List');
       }
     });
@@ -191,9 +193,9 @@
 
     if (list.length === 0) {
       container.innerHTML = `
-        <div class="text-center py-8 text-slate-400">
+        <div class="text-center py-8 text-slate-600">
           <p class="text-sm font-medium">Your sourcing list is empty.</p>
-          <p class="text-xs text-slate-500 mt-1">Click the bookmark icon on any stall card in the directory to save suppliers here.</p>
+          <p class="text-xs text-slate-600 mt-1">Click the bookmark icon on any stall card in the directory to save suppliers here.</p>
         </div>
       `;
       return;
@@ -206,7 +208,7 @@
             <span class="text-xs font-bold text-slate-900">${escapeHtml(item.name)}</span>
             ${item.booth ? `<span class="text-[10px] font-mono font-bold bg-white text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">Booth ${escapeHtml(item.booth)}</span>` : ''}
           </div>
-          <div class="text-xs text-slate-500 flex items-center gap-3">
+          <div class="text-xs text-slate-600 flex items-center gap-3">
             <span>${escapeHtml(item.district)}</span>
             <span>•</span>
             <span class="font-medium text-emerald-700">Saved for Inquiry</span>
@@ -215,8 +217,9 @@
         <button 
           type="button" 
           data-remove-id="${escapeHtml(item.id)}"
-          class="remove-shortlist-btn text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-white transition-colors"
+          class="remove-shortlist-btn min-h-9 min-w-9 inline-flex items-center justify-center text-slate-600 hover:text-rose-700 p-1.5 rounded-lg hover:bg-white transition-colors"
           title="Remove"
+          aria-label="Remove from sourcing list"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

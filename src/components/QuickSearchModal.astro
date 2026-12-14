@@ -6,7 +6,7 @@
   <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
     <!-- Search Bar Input Header -->
     <div class="p-4 border-b border-slate-200 flex items-center gap-3 bg-slate-50">
-      <div class="text-slate-400 pl-1">
+      <div class="text-slate-600 pl-1" aria-hidden="true">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
@@ -15,31 +15,32 @@
       <input 
         type="text" 
         id="spotlight-input"
+        aria-label="Search products, suppliers, or booths"
         placeholder="Search products, suppliers, booths (e.g. 62159, Toys, Kitchen)..." 
-        class="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+        class="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-600 focus:outline-none"
         autocomplete="off"
       />
 
-      <span class="text-[10px] font-mono font-bold bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded border border-slate-300 shrink-0">
+      <span class="text-[10px] font-mono font-bold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 shrink-0">
         ESC
       </span>
     </div>
 
     <!-- Live Results Container -->
     <div id="spotlight-results" class="p-4 overflow-y-auto space-y-2 flex-1 divide-y divide-slate-100">
-      <div class="text-center py-8 text-slate-400 text-xs">
+      <div class="text-center py-8 text-slate-600 text-xs">
         <p>Type to search products and suppliers in the Yiwu market directory.</p>
-        <div class="flex items-center justify-center gap-1.5 mt-3">
-          <span class="text-[11px] text-slate-400 font-semibold">Try:</span>
-          <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Plush Toys</button>
-          <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Kitchenware</button>
-          <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Hardware</button>
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+          <span class="text-[11px] text-slate-600 font-semibold">Try:</span>
+          <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Plush Toys</button>
+          <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Kitchenware</button>
+          <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Hardware</button>
         </div>
       </div>
     </div>
 
     <!-- Footer Status -->
-    <div class="bg-slate-50 border-t border-slate-200 px-4 py-2.5 flex items-center justify-between text-[11px] text-slate-500">
+    <div class="bg-slate-50 border-t border-slate-200 px-4 py-2.5 flex items-center justify-between text-[11px] text-slate-600">
       <div class="flex items-center gap-3">
         <span><kbd class="font-mono bg-white px-1 rounded border border-slate-200">↵</kbd> to open</span>
         <span><kbd class="font-mono bg-white px-1 rounded border border-slate-200">ESC</kbd> to close</span>
@@ -118,13 +119,13 @@
     }
     if (!cleanQ) {
       resultsContainer.innerHTML = `
-        <div class="text-center py-8 text-slate-400 text-xs">
+        <div class="text-center py-8 text-slate-600 text-xs">
           <p>Type to search products and suppliers in the Yiwu market directory.</p>
-          <div class="flex items-center justify-center gap-1.5 mt-3">
-            <span class="text-[11px] text-slate-400 font-semibold">Try:</span>
-            <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Plush Toys</button>
-            <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Kitchenware</button>
-            <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Hardware</button>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+            <span class="text-[11px] text-slate-600 font-semibold">Try:</span>
+            <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Plush Toys</button>
+            <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Kitchenware</button>
+            <button type="button" class="spotlight-suggest min-h-9 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Hardware</button>
           </div>
         </div>
       `;
@@ -153,9 +154,9 @@
 
     if (matches.length === 0) {
       resultsContainer.innerHTML = `
-        <div class="text-center py-8 text-slate-400 text-xs">
+        <div class="text-center py-8 text-slate-600 text-xs">
           <p>No listings found for "${escapeHtml(query)}".</p>
-          <p class="text-slate-500 mt-1">Try another category, booth number, or district name.</p>
+          <p class="text-slate-600 mt-1">Try another category, booth number, or district name.</p>
         </div>
       `;
       return;

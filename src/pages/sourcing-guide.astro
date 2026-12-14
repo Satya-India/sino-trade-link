@@ -290,30 +290,30 @@ const sourcingGuideJsonLd = {
   activePage="guide"
 >
   <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white py-16 border-b border-slate-800">
+  <section class="market-interior-hero py-14 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold mb-5">
+      <div class="market-kicker mb-4">
         <span>2026 Field Intelligence • Yiwu &amp; China Sourcing Playbook</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight">
-        The Complete <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">China Sourcing, OEM & Freight</span> Playbook
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] max-w-4xl mx-auto leading-tight">
+        The Complete <span class="market-headline-gradient">China Sourcing, OEM &amp; Freight</span> Playbook
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
+      <p class="mt-4 text-sm sm:text-base text-[#e1e8f1] max-w-3xl mx-auto leading-relaxed">
         Explore China&rsquo;s Yiwu wholesale market directory, plan private-label specifications, estimate freight costs using volumetric weight and CBM, and learn how on-ground inspection assistance works.
       </p>
 
       <!-- Quick Section Jump Navigation -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-        <a href="#freight-calculator" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-all">
-          🧮 Interactive Freight & CBM Calculator
+        <a href="#freight-calculator" class="market-cta-primary px-4 py-2.5 rounded-xl text-xs shadow-md transition-all">
+          🧮 Interactive Freight &amp; CBM Calculator
         </a>
-        <a href="#shipping-methods" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all">
+        <a href="#shipping-methods" class="market-cta-secondary px-4 py-2.5 rounded-xl text-xs transition-all">
           🚢 7 China-to-US/Global Shipping Methods
         </a>
-        <a href="#oem-roadmap" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all">
-          🛠️ 9-Step OEM & Private Label Roadmap
+        <a href="#oem-roadmap" class="market-cta-secondary px-4 py-2.5 rounded-xl text-xs transition-all">
+          🛠️ 9-Step OEM &amp; Private Label Roadmap
         </a>
-        <a href="#import-faq" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all">
+        <a href="#import-faq" class="market-cta-secondary px-4 py-2.5 rounded-xl text-xs transition-all">
           ✅ 10-Point Verification Checklist
         </a>
       </div>
@@ -321,23 +321,23 @@ const sourcingGuideJsonLd = {
   </section>
 
   <!-- Interactive Volumetric Weight, CBM & Landed Freight Calculator -->
-  <section id="freight-calculator" class="py-14 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+  <section id="freight-calculator" class="market-surface-ivory py-14 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
-        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 px-6 sm:px-8 py-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="market-card rounded-3xl shadow-lg overflow-hidden">
+        <div class="market-interior-panel px-6 sm:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-0 border-b border-[#2b3d5c]">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#ffd26b] block mb-1">
               Interactive Logistics Estimator
             </span>
-            <h2 class="text-xl sm:text-2xl font-black text-white">
-              China Freight, Volumetric Weight & Per-Unit Landed Cost Calculator
+            <h2 class="text-xl sm:text-2xl font-black market-warm-gradient">
+              China Freight, Volumetric Weight &amp; Per-Unit Landed Cost Calculator
             </h2>
-            <p class="text-xs text-slate-300 mt-1">
+            <p class="text-xs text-[#e1e8f1] mt-1">
               Couriers charge whichever is greater: <strong class="text-white">Actual Gross Weight</strong> or <strong class="text-white">Dimensional Weight (L×W×H ÷ 5000 for Express, ÷ 6000 for Air)</strong>. Enter your carton specs below to estimate billable weight and compare shipping methods.
             </p>
           </div>
           <div class="shrink-0 text-right">
-            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#d3e7e3] text-[#175349] text-xs font-extrabold">
               Illustrative Freight Calculator
             </span>
           </div>
@@ -345,44 +345,44 @@ const sourcingGuideJsonLd = {
 
         <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Inputs Column -->
-          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <div class="lg:col-span-5 space-y-4 bg-[#fff9ed] p-6 rounded-2xl border border-[#dfd2bd]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               1. Enter Master Carton Specifications
             </h3>
 
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Length (cm)</label>
+                <label for="calc-l" class="block text-[11px] font-bold text-slate-700 mb-1">Length (cm)</label>
                 <input id="calc-l" type="number" value="50" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Width (cm)</label>
+                <label for="calc-w" class="block text-[11px] font-bold text-slate-700 mb-1">Width (cm)</label>
                 <input id="calc-w" type="number" value="40" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Height (cm)</label>
+                <label for="calc-h" class="block text-[11px] font-bold text-slate-700 mb-1">Height (cm)</label>
                 <input id="calc-h" type="number" value="40" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Weight per Carton (kg)</label>
+                <label for="calc-wt" class="block text-[11px] font-bold text-slate-700 mb-1">Weight per Carton (kg)</label>
                 <input id="calc-wt" type="number" value="12" min="0.1" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Total Cartons</label>
+                <label for="calc-ctns" class="block text-[11px] font-bold text-slate-700 mb-1">Total Cartons</label>
                 <input id="calc-ctns" type="number" value="15" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Total Units in Order</label>
+                <label for="calc-units" class="block text-[11px] font-bold text-slate-700 mb-1">Total Units in Order</label>
                 <input id="calc-units" type="number" value="600" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Destination Corridor</label>
+                <label for="calc-dest" class="block text-[11px] font-bold text-slate-700 mb-1">Destination Corridor</label>
                 <select id="calc-dest" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-blue-500">
                   <option value="west">US West Coast (LA / Long Beach)</option>
                   <option value="central">US Central / Midwest</option>
@@ -402,15 +402,15 @@ const sourcingGuideJsonLd = {
           <div class="lg:col-span-7 space-y-5">
             <!-- Key Metrics Strip -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-4 rounded-2xl bg-slate-900 text-white">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Volume</span>
-                <span id="res-cbm" class="text-xl sm:text-2xl font-black font-mono text-amber-400">1.20 CBM</span>
-                <span class="text-[10px] text-slate-400 block mt-0.5">L×W×H ÷ 1,000,000</span>
+              <div class="p-4 rounded-2xl bg-[#101b30] text-white">
+                <span class="text-[10px] uppercase font-bold text-[#d7e0ec] block">Total Volume</span>
+                <span id="res-cbm" class="text-xl sm:text-2xl font-black font-mono text-[#ffd26b]">1.20 CBM</span>
+                <span class="text-[10px] text-[#d7e0ec] block mt-0.5">L×W×H ÷ 1,000,000</span>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
-                <span class="text-[10px] uppercase font-bold text-slate-500 block">Actual Gross Wt</span>
-                <span id="res-actual-wt" class="text-xl sm:text-2xl font-black font-mono text-slate-900">180 kg</span>
-                <span class="text-[10px] text-slate-500 block mt-0.5">Physical scale weight</span>
+              <div class="p-4 rounded-2xl bg-[#fff9ed] border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-slate-600 block">Actual Gross Wt</span>
+                <span id="res-actual-wt" class="text-xl sm:text-2xl font-black font-mono text-[#101b30]">180 kg</span>
+                <span class="text-[10px] text-slate-600 block mt-0.5">Physical scale weight</span>
               </div>
               <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
                 <span class="text-[10px] uppercase font-bold text-blue-700 block">Express Billable Wt</span>
@@ -488,7 +488,7 @@ const sourcingGuideJsonLd = {
                 href="https://wa.me/8613482725985?text=Hi%20SinoTradeLink%2C%20I%20used%20your%20CBM%20%26%20Freight%20Calculator%20and%20would%20like%20a%20live%20consolidation%20%26%20shipping%20quote%20from%20Yiwu."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs text-center transition-colors"
+                class="whatsapp-action shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs text-center transition-colors"
               >
                 Get Live Freight Quote &rarr;
               </a>
@@ -500,10 +500,10 @@ const sourcingGuideJsonLd = {
   </section>
 
   <!-- 7 Shipping Methods Deep Dive + Incoterms (EXW vs FOB vs DDP) -->
-  <section id="shipping-methods" class="py-16 bg-white border-b border-slate-200 scroll-mt-20">
+  <section id="shipping-methods" class="market-surface-champagne py-16 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-800 block mb-1">
           Logistics & Landed Cost Architecture
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -544,7 +544,7 @@ const sourcingGuideJsonLd = {
 
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white font-mono font-bold text-xs">DDP (Delivered Duty Paid)</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-700 text-white font-mono font-bold text-xs">DDP (Delivered Duty Paid)</span>
             <span class="text-[11px] font-bold text-emerald-700">Easiest All-Inclusive Door</span>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed mb-3">
@@ -573,14 +573,14 @@ const sourcingGuideJsonLd = {
               <p class="text-xs font-bold text-blue-600 mb-4">Ideal for: {m.bestFor}</p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-xs">
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Billing Formula</span>
-                  <span class="font-mono font-bold text-slate-800 text-[11px]">{m.divisor}</span>
+                <div class="p-2.5 rounded-xl bg-[#fff9ed] border border-[#dfd2bd]">
+                  <span class="text-[10px] uppercase font-bold text-slate-600 block">Billing Formula</span>
+                  <span class="font-mono font-bold text-slate-900 text-[11px]">{m.divisor}</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Reference Rate</span>
-                  <span class="font-mono font-bold text-emerald-700 text-[11px]">{m.rateBenchmark}</span>
-                  <p class="mt-1 text-[11px] leading-relaxed text-slate-600">{freightEstimateNote}</p>
+                <div class="p-2.5 rounded-xl bg-[#fff9ed] border border-[#dfd2bd]">
+                  <span class="text-[10px] uppercase font-bold text-slate-600 block">Reference Rate</span>
+                  <span class="font-mono font-bold text-[#175349] text-[11px]">{m.rateBenchmark}</span>
+                  <p class="mt-1 text-[11px] leading-relaxed text-slate-700">{freightEstimateNote}</p>
                 </div>
               </div>
 
@@ -600,36 +600,36 @@ const sourcingGuideJsonLd = {
   </section>
 
   <!-- 9-Step OEM & Private Label Manufacturing Roadmap -->
-  <section id="oem-roadmap" class="py-16 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+  <section id="oem-roadmap" class="market-surface-ivory py-16 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
-          Private Label & Custom Product Development
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-800 block mb-1">
+          Private Label &amp; Custom Product Development
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h2 class="text-2xl sm:text-4xl font-black text-[#101b30] tracking-tight">
           The 9-Step Roadmap to Manufacturing Custom Products in China
         </h2>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        <p class="text-sm text-slate-700 mt-2 leading-relaxed">
           Most winning e-commerce and retail products don't start from scratch—they make smart material, functional, or packaging upgrades to proven items. Follow these 9 field-tested steps to go from concept to mass production without burning capital.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {oemSteps.map(item => (
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="market-card rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-slate-900 text-amber-400 font-mono font-black text-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-[#101b30] text-[#ffd26b] font-mono font-black text-sm">
                   {item.step}
                 </span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">OEM Playbook</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">OEM Playbook</span>
               </div>
-              <h3 class="text-base font-black text-slate-900 mb-1.5">{item.title}</h3>
-              <p class="text-xs font-semibold text-blue-600 mb-4">{item.summary}</p>
-              <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
+              <h3 class="text-base font-black text-[#101b30] mb-1.5">{item.title}</h3>
+              <p class="text-xs font-semibold text-blue-800 mb-4">{item.summary}</p>
+              <ul class="space-y-2 text-xs text-slate-700 border-t border-[#dfd2bd] pt-4">
                 {item.details.map(d => (
                   <li class="flex items-start gap-2">
-                    <span class="text-emerald-600 font-bold mt-0.5">•</span>
+                    <span class="text-[#175349] font-bold mt-0.5">•</span>
                     <span class="leading-relaxed">{d}</span>
                   </li>
                 ))}
@@ -642,16 +642,16 @@ const sourcingGuideJsonLd = {
   </section>
 
   <!-- 10-Point China Import & Verification FAQ (Native <details> Accordions per modern-web-guidance) -->
-  <section id="import-faq" class="py-16 bg-white scroll-mt-20">
+  <section id="import-faq" class="market-surface-champagne py-16 scroll-mt-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 block mb-1">
-          Risk Mitigation & Due Diligence
+        <span class="text-xs font-bold uppercase tracking-wider text-[#175349] block mb-1">
+          Risk Mitigation &amp; Due Diligence
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-          Essential China Import & Supplier Verification Questions
+        <h2 class="text-2xl sm:text-3xl font-black text-[#101b30] tracking-tight">
+          Essential China Import &amp; Supplier Verification Questions
         </h2>
-        <p class="text-sm text-slate-600 mt-2">
+        <p class="text-sm text-slate-700 mt-2">
           Click any question below (or use your browser's Find-in-Page search) to review our field checklists.
         </p>
       </div>
@@ -661,15 +661,15 @@ const sourcingGuideJsonLd = {
           <details
             name="import-faq-accordion"
             open={idx === 0}
-            class="group rounded-2xl border border-slate-200 bg-slate-50 open:bg-white open:border-blue-400 open:shadow-md transition-all"
+            class="group rounded-2xl border border-[#dfd2bd] bg-[#fffdf9] open:border-[#101b30] open:shadow-md transition-all"
           >
-            <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 font-bold text-sm text-slate-900">
+            <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 font-bold text-sm text-[#101b30]">
               <span>{item.q}</span>
-              <span class="w-6 h-6 rounded-full bg-slate-200 group-open:bg-blue-600 group-open:text-white flex items-center justify-center text-xs font-black transition-colors shrink-0">
+              <span class="w-6 h-6 rounded-full bg-[#f7e7c9] text-[#503717] group-open:bg-[#101b30] group-open:text-[#ffd26b] flex items-center justify-center text-xs font-black transition-colors shrink-0">
                 +
               </span>
             </summary>
-            <div class="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            <div class="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-[#dfd2bd]">
               {item.a}
             </div>
           </details>
@@ -677,26 +677,26 @@ const sourcingGuideJsonLd = {
       </div>
 
       <!-- Bottom Action Banner -->
-      <div class="mt-12 rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="mt-12 rounded-3xl market-interior-panel p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#ffd26b] block mb-1">
             Ready to Execute in Yiwu?
           </span>
-          <h3 class="text-xl sm:text-2xl font-black text-white">
+          <h3 class="text-xl sm:text-2xl font-black market-warm-gradient">
             Browse Yiwu Supplier Listings
           </h3>
-          <p class="text-xs text-slate-300 mt-1 max-w-xl">
+          <p class="text-xs text-[#e1e8f1] mt-1 max-w-xl">
             Search products and suppliers in the directory or message our Yiwu team on WhatsApp for sourcing coordination.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="/directory" class="px-4 py-2.5 rounded-xl bg-white text-slate-950 font-black text-xs hover:bg-slate-100 transition-colors">
+          <a href="/directory" class="market-cta-primary px-4 py-2.5 rounded-xl text-xs transition-colors">
             Search Products &amp; Suppliers
           </a>
-          <a href="/how-it-works" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors">
+          <a href="/how-it-works" class="market-cta-secondary px-4 py-2.5 rounded-xl text-xs transition-colors">
             How Verification Works
           </a>
-          <a href="/contact" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors">Contact Our Yiwu Desk</a>
+          <a href="/contact" class="market-cta-secondary px-4 py-2.5 rounded-xl text-xs transition-colors">Contact Our Yiwu Desk</a>
         </div>
       </div>
     </div>

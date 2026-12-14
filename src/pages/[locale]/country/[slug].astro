@@ -168,114 +168,114 @@ const pageJsonLd = {
   </Fragment>
 
   <!-- Regional & Multilingual Search Intent Strip -->
-  <div class="bg-slate-950 border-b border-slate-800 py-2.5 px-4 sm:px-6 lg:px-8 text-[11px] text-slate-300">
+  <div class="market-interior-strip py-2.5 px-4 sm:px-6 lg:px-8 text-[11px]">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <span class="font-medium text-emerald-400">{smartSeo.nativeSearchBanner}</span>
-      <span class="text-slate-400 shrink-0 font-mono">ISO: {country.code} · {country.currency} · {localeConfig.flag} {localeConfig.nativeName}</span>
+      <span class="font-semibold text-[#ffd26b]">{smartSeo.nativeSearchBanner}</span>
+      <span class="text-[#d7e0ec] shrink-0 font-mono">ISO: {country.code} · {country.currency} · {localeConfig.flag} {localeConfig.nativeName}</span>
     </div>
   </div>
 
   <!-- Hero Section -->
-  <section class="bg-slate-900 text-white py-12 border-b border-slate-800">
+  <section class="market-interior-hero py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumbs -->
-      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-slate-400 mb-5">
-        <a href={`/${locale}`} class="hover:text-white transition-colors">Sino Trade Link</a>
-        <span>/</span>
-        <a href={`/${locale}/countries`} class="hover:text-white transition-colors">{ui.nav.countries}</a>
-        <span>/</span>
+      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-[#d7e0ec] mb-5">
+        <a href={`/${locale}`} class="inline-flex items-center min-h-9 hover:text-white transition-colors">Sino Trade Link</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/${locale}/countries`} class="inline-flex items-center min-h-9 hover:text-white transition-colors">{ui.nav.countries}</a>
+        <span aria-hidden="true">/</span>
         {isCategoryMode && category ? (
           <>
-            <a href={`/${locale}/country/${country.slug}`} class="hover:text-white transition-colors">
+            <a href={`/${locale}/country/${country.slug}`} class="inline-flex items-center min-h-9 hover:text-white transition-colors">
               {country.flag} {country.name}
             </a>
-            <span>/</span>
-            <span class="text-slate-200 font-semibold">{category.shortName}</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#ffd26b] font-semibold">{category.shortName}</span>
           </>
         ) : (
-          <span class="text-slate-200 font-semibold">{country.flag} {country.name}</span>
+          <span class="text-[#ffd26b] font-semibold">{country.flag} {country.name}</span>
         )}
       </nav>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold">
+            <span class="px-3 py-1 rounded-lg bg-[#e8dff7] text-[#4c316d] text-xs font-extrabold">
               {country.flag} Yiwu &rarr; {country.name} ({country.code} &bull; {country.currency})
             </span>
             {isCategoryMode && category ? (
-              <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">
+              <span class="px-3 py-1 rounded-lg bg-[#f9dbc2] text-[#743719] text-xs font-extrabold">
                 {category.districtLabel} &bull; {category.floor}
               </span>
             ) : (
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+              <span class="px-3 py-1 rounded-lg bg-[#d3e7e3] text-[#175349] text-xs font-extrabold">
                 {ui.hero.badge}
               </span>
             )}
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+          <h1 class="text-2xl sm:text-4xl font-black text-[#fffdf5] tracking-tight leading-tight">
             {isCategoryMode && category
-              ? `Yiwu → ${country.name} (${country.flag}): ${category.shortName}`
-              : `${ui.hero.title} — Yiwu → ${country.name} (${country.flag})`}
+              ? <><span class="market-headline-gradient">Yiwu &rarr; {country.name}</span> ({country.flag}): {category.shortName}</>
+              : <><span class="market-headline-gradient">{ui.hero.title}</span> — Yiwu &rarr; {country.name} ({country.flag})</>}
           </h1>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+          <p class="mt-3 text-sm sm:text-base text-[#e1e8f1] leading-relaxed max-w-3xl">
             {ui.hero.subtitle}
           </p>
 
           <!-- 4-Column Corridor Intelligence Strip -->
           <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">1. {ui.countriesSection.portsLabel}</span>
+            <div class="market-interior-panel rounded-2xl p-3.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd26b] block">1. {ui.countriesSection.portsLabel}</span>
               <span class="text-xs font-bold text-white mt-1 block">{country.ports}</span>
-              <span class="text-[10px] text-slate-400 mt-0.5 block">FCL &amp; LCL</span>
+              <span class="text-[10px] text-[#d7e0ec] mt-0.5 block">FCL &amp; LCL</span>
             </div>
 
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">2. {ui.countriesSection.seaTransitLabel}</span>
-              <span class="text-xs font-bold text-blue-300 mt-1 block">{country.seaTransitDays}</span>
-              <span class="text-[10px] text-slate-400 mt-0.5 block">Ningbo-Zhoushan</span>
+            <div class="market-interior-panel rounded-2xl p-3.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd26b] block">2. {ui.countriesSection.seaTransitLabel}</span>
+              <span class="text-xs font-bold text-sky-200 mt-1 block">{country.seaTransitDays}</span>
+              <span class="text-[10px] text-[#d7e0ec] mt-0.5 block">Ningbo-Zhoushan</span>
             </div>
 
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">3. {ui.countriesSection.airTransitLabel}</span>
+            <div class="market-interior-panel rounded-2xl p-3.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd26b] block">3. {ui.countriesSection.airTransitLabel}</span>
               <span class="text-xs font-bold text-emerald-300 mt-1 block">{country.airTransitDays}</span>
             </div>
 
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">4. {ui.countriesSection.complianceLabel}</span>
-              <span class="text-xs font-bold text-amber-300 mt-1 block">{country.customsCompliance}</span>
+            <div class="market-interior-panel rounded-2xl p-3.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd26b] block">4. {ui.countriesSection.complianceLabel}</span>
+              <span class="text-xs font-bold text-white mt-1 block">{country.customsCompliance}</span>
             </div>
           </div>
         </div>
 
         <!-- Supplier visit contact -->
-        <div class="lg:col-span-4 bg-slate-950/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
+        <div class="lg:col-span-4 market-interior-panel rounded-3xl p-6 shadow-xl">
           <h2 class="text-base font-black text-white mb-2">{country.flag} {country.name} Supplier Enquiries</h2>
-          <p class="text-xs text-slate-400 mb-4 leading-relaxed">{ui.hero.trustGuarantee}</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-all text-center block">{ui.supplier.whatsappBtn}</a>
+          <p class="text-xs text-[#e1e8f1] mb-4 leading-relaxed">{ui.hero.trustGuarantee}</p>
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="whatsapp-action w-full py-3 rounded-xl font-black text-xs shadow-md transition-all text-center block">{ui.supplier.whatsappBtn}</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 24 Yiwu Product Category Corridors for Country Section -->
-  <section class="py-10 bg-white border-b border-slate-200">
+  <section class="market-surface-champagne py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800 block mb-1">
             {country.flag} {CATEGORY_HUBS.length} Category Corridors
           </span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="text-xl sm:text-2xl font-black text-[#101b30]">
             Yiwu &rarr; {country.name} ({CATEGORY_HUBS.length} Categories)
           </h2>
         </div>
         {isCategoryMode && (
           <a
             href={`/${locale}/country/${country.slug}`}
-            class="text-xs font-bold text-blue-600 hover:text-blue-700 shrink-0"
+            class="inline-flex items-center min-h-11 text-xs font-bold text-blue-800 hover:underline shrink-0"
           >
             &larr; {country.flag} {country.name}
           </a>
@@ -288,17 +288,17 @@ const pageJsonLd = {
           return (
             <a
               href={`/${locale}/country/${country.slug}-${cat.slug}`}
-              class={`p-3.5 rounded-2xl border text-xs transition-all flex flex-col justify-between ${
+              class={`p-3.5 rounded-2xl border text-xs transition-all flex flex-col justify-between min-h-11 ${
                 isActive
-                  ? 'bg-blue-600 text-white border-blue-600 font-bold shadow-sm'
-                  : 'bg-slate-50 hover:bg-blue-50/60 text-slate-800 border-slate-200 hover:border-blue-300'
+                  ? 'bg-[#101b30] text-[#ffd26b] border-[#101b30] font-bold shadow-sm'
+                  : 'market-card hover:bg-[#fff9ed] text-[#101b30] hover:border-[#101b30]'
               }`}
             >
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold line-clamp-1">{cat.shortName}</span>
                 <span class="text-xs shrink-0">{country.flag}</span>
               </div>
-              <span class={`text-[10px] mt-1 ${isActive ? 'text-blue-100' : 'text-slate-400'}`}>
+              <span class={`text-[11px] mt-1 ${isActive ? 'text-[#e1e8f1]' : 'text-slate-600'}`}>
                 {cat.districtLabel} &bull; {cat.floor}
               </span>
             </a>
@@ -309,11 +309,11 @@ const pageJsonLd = {
   </section>
 
   <!-- Listed Yiwu Factory Stalls -->
-  <section class="py-12 bg-slate-50 border-b border-slate-200">
+  <section class="market-surface-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="text-xl sm:text-2xl font-black text-[#101b30]">
             {ui.nav.browseStalls} — {country.name} ({country.flag})
           </h2>
         </div>
@@ -322,7 +322,7 @@ const pageJsonLd = {
           href={isCategoryMode && category
             ? `/category/${category.slug}`
             : `/directory`}
-          class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
+          class="inline-flex items-center min-h-11 px-4 py-2.5 rounded-xl bg-[#101b30] hover:bg-[#182841] text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
         >
           {ui.nav.browseStalls} ({result.total.toLocaleString()}) &rarr;
         </a>
@@ -339,21 +339,21 @@ const pageJsonLd = {
 
 
   <!-- FAQ Section -->
-  <section class="py-12 bg-slate-50 border-b border-slate-200">
+  <section class="market-surface-champagne py-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-800 block mb-1">
           {ui.faq.badge}
         </span>
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+        <h2 class="text-xl sm:text-2xl font-black text-[#101b30]">
           {ui.faq.title} — {country.name} ({country.flag})
         </h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {faqQuestions.map((q) => (
-          <div class="bg-white rounded-2xl border border-slate-200 p-5">
-            <h3 class="text-sm font-black text-slate-900 mb-2">{q.name}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">{q.acceptedAnswer.text}</p>
+          <div class="market-card rounded-2xl p-5">
+            <h3 class="text-sm font-black text-[#101b30] mb-2">{q.name}</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">{q.acceptedAnswer.text}</p>
           </div>
         ))}
       </div>
@@ -361,14 +361,14 @@ const pageJsonLd = {
   </section>
 
   <!-- Internal Link Mesh: Regional Peers & Global Flagships -->
-  <section class="py-12 bg-white">
+  <section class="market-surface-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div>
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-black text-slate-900">
+          <h2 class="text-lg font-black text-[#101b30]">
             {regionInfo ? `${regionInfo.flag} ${regionInfo.name}` : country.region}
           </h2>
-          <a href={`/${locale}/countries`} class="text-xs font-bold text-blue-600 hover:underline">
+          <a href={`/${locale}/countries`} class="inline-flex items-center min-h-11 text-xs font-bold text-blue-800 hover:underline">
             {ui.countriesSection.viewAllCta}
           </a>
         </div>
@@ -376,7 +376,7 @@ const pageJsonLd = {
           {regionalPeers.map((peer) => (
             <a
               href={isCategoryMode && category ? `/${locale}/country/${peer.slug}-${category.slug}` : `/${locale}/country/${peer.slug}`}
-              class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-800 hover:text-blue-700 transition-colors inline-flex items-center gap-1.5"
+              class="min-h-10 px-3 py-2 rounded-xl bg-[#fffdf9] hover:bg-[#f7e7c9] border border-[#dfd2bd] hover:border-[#101b30] text-xs font-semibold text-[#101b30] transition-colors inline-flex items-center gap-1.5"
             >
               <span>{peer.flag}</span>
               <span>{peer.name}</span>
@@ -386,12 +386,12 @@ const pageJsonLd = {
       </div>
 
       {globalFlagships.length > 0 && (
-        <div class="pt-6 border-t border-slate-200">
+        <div class="pt-6 border-t border-[#dfd2bd]">
           <div class="flex flex-wrap gap-2">
             {globalFlagships.map((hub) => (
               <a
                 href={`/${locale}/country/${hub.slug}`}
-                class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors inline-flex items-center gap-1.5"
+                class="min-h-10 px-3 py-2 rounded-lg bg-[#fffdf9] hover:bg-[#f7e7c9] border border-[#dfd2bd] text-xs font-medium text-slate-700 hover:text-[#101b30] transition-colors inline-flex items-center gap-1.5"
               >
                 <span>{hub.flag}</span>
                 <span>Yiwu &rarr; {hub.name}</span>

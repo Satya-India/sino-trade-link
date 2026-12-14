@@ -69,27 +69,28 @@ const contactJsonLd = {
   jsonLd={contactJsonLd}
   activePage="contact"
 >
-  <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+  <section class="market-interior-hero py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-300 mb-4">
-        <a href="/" class="hover:text-white">Home</a>
-        <span>/</span>
-        <span class="text-slate-200">Contact Us</span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#d7e0ec] mb-4">
+        <a href="/" class="inline-flex items-center min-h-9 hover:text-white">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold">Contact Us</span>
       </nav>
-      <p class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2">
+      <p class="market-kicker mb-2">
         Registered Office &amp; Support Desks
       </p>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        Contact Sino Trade Link
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] leading-tight">
+        Contact <span class="market-headline-gradient">Sino Trade Link</span>
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+      <p class="mt-4 text-sm sm:text-base text-[#e1e8f1] leading-relaxed max-w-2xl">
         Reach {legal.LEGAL_ENTITY_NAME} and our 5-person Yiwu team for supplier quotation inquiries, qualified-buyer
         verification requests, legal notices, or directory listing corrections.
       </p>
     </div>
   </section>
 
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+  <section class="market-surface-ivory py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2 text-xs">
         <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Customer Support &amp; Sourcing Desk</p>
@@ -241,6 +242,7 @@ const contactJsonLd = {
 
         <div id="contact-feedback" class="hidden p-4 rounded-xl text-xs leading-relaxed"></div>
       </form>
+    </div>
     </div>
   </section>
 </Layout>

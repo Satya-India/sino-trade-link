@@ -113,27 +113,28 @@ const howItWorksJsonLd = {
   jsonLd={howItWorksJsonLd}
   activePage="how-it-works"
 >
-  <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+  <section class="market-interior-hero py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
-        <a href="/" class="hover:text-white">Home</a>
-        <span>/</span>
-        <span class="text-slate-200">How It Works</span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#d7e0ec] mb-4">
+        <a href="/" class="inline-flex items-center min-h-9 hover:text-white">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold">How It Works</span>
       </nav>
-      <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">
+      <p class="market-kicker mb-2">
         Buyer Workflow, Qualified Verification &amp; Data Limitations
       </p>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        How Sino Trade Link Works
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] leading-tight">
+        How <span class="market-headline-gradient">Sino Trade Link</span> Works
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-        Operated by <strong>{legal.LEGAL_ENTITY_NAME}</strong> in Yiwu, China. Learn how buyers discover listed suppliers,
+      <p class="mt-4 text-sm sm:text-base text-[#e1e8f1] leading-relaxed max-w-3xl">
+        Operated by <strong class="text-white">{legal.LEGAL_ENTITY_NAME}</strong> in Yiwu, China. Learn how buyers discover listed suppliers,
         submit quote inquiries, request qualified-buyer supplier verification, and confirm commercial commitments safely.
       </p>
     </div>
   </section>
 
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+  <section class="market-surface-ivory py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
         <span class="inline-flex px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-black">Step 1</span>
@@ -159,7 +160,7 @@ const howItWorksJsonLd = {
         <h2 class="text-lg font-black text-slate-900">Requirement Qualification &amp; Introductions</h2>
         <p class="text-xs text-slate-600 leading-relaxed">
           Buyers primarily contact us on personal WhatsApp{' '}
-          (<a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-700 underline">+86 134 8272 5985</a>) or via{' '}
+          (<a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="whatsapp-action text-blue-700 underline">+86 134 8272 5985</a>) or via{' '}
           <a href="mailto:support@sinotradelink.com" class="text-blue-700 underline">support@sinotradelink.com</a>. Administrators qualify requirements and facilitate commercial introductions with suitable Chinese merchants.
         </p>
       </div>
@@ -210,7 +211,7 @@ const howItWorksJsonLd = {
           href="https://wa.me/8613482725985"
           target="_blank"
           rel="noopener"
-          class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition-colors"
+          class="whatsapp-action px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition-colors"
         >
           Inquire on WhatsApp (+86)
         </a>
@@ -242,6 +243,7 @@ const howItWorksJsonLd = {
       <a href="/contact" class="hover:underline">Contact &amp; Registered Office &rarr;</a>
       <a href="/sourcing-guide" class="hover:underline">China Sourcing &amp; Freight Playbook &rarr;</a>
       <a href="/directory" class="hover:underline">Search Products &amp; Suppliers &rarr;</a>
+    </div>
     </div>
   </section>
 </Layout>

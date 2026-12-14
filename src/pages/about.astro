@@ -83,28 +83,29 @@ const aboutJsonLd = {
   jsonLd={aboutJsonLd}
   activePage="about"
 >
-  <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+  <section class="market-interior-hero py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
-        <a href="/" class="hover:text-white">Home</a>
-        <span>/</span>
-        <span class="text-slate-200">About Sino Trade Link</span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#d7e0ec] mb-4">
+        <a href="/" class="inline-flex items-center min-h-9 hover:text-white">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold">About Sino Trade Link</span>
       </nav>
-      <p class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2">
+      <p class="market-kicker mb-2">
         Operator Profile &amp; Platform Transparency
       </p>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        About Sino Trade Link
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] leading-tight">
+        About <span class="market-headline-gradient">Sino Trade Link</span>
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-        Sino Trade Link (<code>sinotradelink.com</code>) is an international B2B trade facilitation and China wholesale market discovery platform operated by <strong>{legal.LEGAL_ENTITY_NAME}</strong> with ground staff based in Yiwu, China.
+      <p class="mt-4 text-sm sm:text-base text-[#e1e8f1] leading-relaxed max-w-3xl">
+        Sino Trade Link (<code>sinotradelink.com</code>) is an international B2B trade facilitation and China wholesale market discovery platform operated by <strong class="text-white">{legal.LEGAL_ENTITY_NAME}</strong> with ground staff based in Yiwu, China.
       </p>
     </div>
   </section>
 
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8 text-sm text-slate-700 leading-relaxed">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs">
+  <section class="market-surface-ivory py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="market-card rounded-2xl p-6 sm:p-10 shadow-sm space-y-8 text-sm text-slate-700 leading-relaxed">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#fff9ed] border border-[#dfd2bd] rounded-xl p-5 text-xs">
         <div class="space-y-1.5">
           <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Registered Business Entity</p>
           <p class="font-bold text-slate-900">{legal.LEGAL_ENTITY_NAME}</p>
@@ -203,6 +204,7 @@ const aboutJsonLd = {
         <a href="/terms" class="hover:underline">Terms of Service &rarr;</a>
         <a href="/privacy" class="hover:underline">Privacy Policy &rarr;</a>
       </div>
+    </div>
     </div>
   </section>
 </Layout>

@@ -239,29 +239,34 @@ const supplierJsonLd = {
   activePage="directory"
 >
   <!-- Breadcrumbs & Header -->
-  <section class="bg-slate-900 text-white py-8 border-b border-slate-800">
+  <section
+    class="market-interior-hero py-8 sm:py-10"
+    data-supplier-profile
+    data-supplier-name={supplierName}
+    data-supplier-booth={supplier.booth_no || ''}
+  >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-slate-400 mb-3">
-        <a href="/" class="hover:text-white">Home</a>
-        <span>/</span>
-        <a href="/directory" class="hover:text-white">Directory</a>
-        <span>/</span>
-        <a href={getDistrictUrlById(supplier.district)} class="hover:text-white">{districtName}</a>
-        <span>/</span>
-        <span class="text-slate-200 truncate">{supplierName} ({boothLabel})</span>
+      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-[#d7e0ec] mb-4">
+        <a href="/" class="inline-flex items-center min-h-9 hover:text-white">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/directory" class="inline-flex items-center min-h-9 hover:text-white">Directory</a>
+        <span aria-hidden="true">/</span>
+        <a href={getDistrictUrlById(supplier.district)} class="inline-flex items-center min-h-9 hover:text-white">{districtName}</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold truncate">{supplierName} ({boothLabel})</span>
       </nav>
 
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div class="flex items-center flex-wrap gap-2 mb-2.5">
+          <div class="flex items-center flex-wrap gap-2 mb-3">
             <a 
               href={getDistrictUrlById(supplier.district)}
-              class="bg-blue-600/30 hover:bg-blue-600/40 text-blue-300 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-500/40 transition-colors"
+              class="min-h-9 inline-flex items-center bg-[#e8dff7] hover:bg-[#dcd0f3] text-[#4c316d] text-xs font-extrabold px-3 py-1 rounded-lg transition-colors"
             >
               {districtName}
             </a>
             {supplier.booth_no && (
-              <span class="bg-slate-800 text-slate-200 text-xs font-mono font-bold px-2.5 py-1 rounded-md border border-slate-700">
+              <span class="min-h-9 inline-flex items-center bg-[#f7e7c9] text-[#503717] text-xs font-mono font-extrabold px-3 py-1 rounded-lg">
                 Booth {supplier.booth_no}
               </span>
             )}
@@ -269,21 +274,21 @@ const supplierJsonLd = {
               <a
                 href={`/directory?q=${encodeURIComponent(translatedCategoryLeaf || translatedCategory)}`}
                 rel="nofollow"
-                class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-semibold px-2.5 py-1 rounded-md border border-indigo-400/30 transition-colors"
+                class="min-h-9 inline-flex items-center bg-[#d3e7e3] hover:bg-[#c3ded9] text-[#175349] text-xs font-bold px-3 py-1 rounded-lg transition-colors"
               >
                 {translatedCategory}
               </a>
             )}
           </div>
-          <h1 class="text-2xl sm:text-3xl font-black text-white">
+          <h1 class="text-2xl sm:text-4xl font-black text-[#fffdf5] tracking-tight">
             {supplierName}
           </h1>
           {supplier.company_name && supplier.company_name !== supplierName && (
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              Official Registered Chinese Entity: <strong class="text-slate-200">{supplier.company_name}</strong>
+            <p class="text-xs sm:text-sm text-[#d7e0ec] mt-1.5">
+              Official Registered Chinese Entity: <strong class="text-white">{supplier.company_name}</strong>
             </p>
           )}
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[#d7e0ec] mt-1">
             Yiwu International Trade City &bull; Floor {supplier.floor || '1'} &bull; Gate {supplier.gate || 'Direct'} &bull; {boothLabel}
           </p>
         </div>
@@ -294,11 +299,8 @@ const supplierJsonLd = {
             href={whatsappSupplierUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            class="whatsapp-action px-5 py-3 rounded-xl font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-            </svg>
             <span>Inquire on WhatsApp</span>
           </a>
 
@@ -308,10 +310,10 @@ const supplierJsonLd = {
             data-supplier-name={supplierName}
             data-contact-person={'SinoTradeLink Desk'}
             data-district={districtName}
-            data-booth={supplier.booth_no}
-            class="unlock-contact-btn px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+            data-booth={supplier.booth_no || ''}
+            class="unlock-contact-btn market-cta-secondary px-5 py-3 rounded-xl text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#ffd26b]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
             <span>Submit Sourcing Inquiry (RFQ)</span>
@@ -322,63 +324,63 @@ const supplierJsonLd = {
   </section>
 
   <!-- Detail Content Section -->
-  <section class="py-12 bg-slate-50 min-h-screen">
+  <section class="market-surface-ivory py-12 min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Main Info (Left 2 cols) -->
         <div class="lg:col-span-2 space-y-6">
           <!-- Physical Stall Location Card -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-            <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="market-card rounded-3xl p-6 shadow-sm">
+            <h2 class="text-base font-bold text-[#101b30] mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              Physical Market Location & Navigation Coordinates
+              Physical Market Location &amp; Navigation Coordinates
             </h2>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-4">
-              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">District:</span>
-                <span class="font-bold text-slate-800">District {supplier.district}</span>
+              <div class="bg-[#fff9ed] p-3 rounded-2xl border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-slate-600 block">District:</span>
+                <span class="font-bold text-slate-900">District {supplier.district}</span>
               </div>
-              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Floor:</span>
-                <span class="font-bold text-slate-800">Floor {supplier.floor || '1'}</span>
+              <div class="bg-[#fff9ed] p-3 rounded-2xl border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-slate-600 block">Floor:</span>
+                <span class="font-bold text-slate-900">Floor {supplier.floor || '1'}</span>
               </div>
-              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Gate Entrance:</span>
-                <span class="font-bold text-slate-800">Gate {supplier.gate || 'Direct'}</span>
+              <div class="bg-[#fff9ed] p-3 rounded-2xl border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-slate-600 block">Gate Entrance:</span>
+                <span class="font-bold text-slate-900">Gate {supplier.gate || 'Direct'}</span>
               </div>
-              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Booth Number:</span>
-                <span class="font-mono font-bold text-blue-600 text-sm">#{supplier.booth_no || 'Pending'}</span>
+              <div class="bg-[#f7e7c9] p-3 rounded-2xl border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-[#503717] block">Booth Number:</span>
+                <span class="font-mono font-bold text-[#101b30] text-sm">#{supplier.booth_no || 'Pending'}</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {supplier.full_location && (
-                <div class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <strong class="text-slate-700 block mb-0.5">Full Stall Coordinates:</strong>
+                <div class="text-slate-700 bg-[#fff9ed] p-3 rounded-xl border border-[#dfd2bd]">
+                  <strong class="text-slate-900 block mb-0.5">Full Stall Coordinates:</strong>
                   <span>{supplier.full_location}</span>
                 </div>
               )}
-              <div class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <strong class="text-slate-700 block mb-0.5">Market Directory Classification:</strong>
+              <div class="text-slate-700 bg-[#fff9ed] p-3 rounded-xl border border-[#dfd2bd]">
+                <strong class="text-slate-900 block mb-0.5">Market Directory Classification:</strong>
                 <span>{supplierTypeLabel} &bull; Catalog classification (not independently verified){translatedCategory ? ` • ${translatedCategory}` : ''}</span>
               </div>
             </div>
           </div>
 
           <!-- Product Samples & Searchable Keyword Cloud -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-            <h2 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="market-card rounded-3xl p-6 shadow-sm">
+            <h2 class="text-base font-bold text-[#101b30] mb-2 flex items-center gap-2">
+              <svg class="w-5 h-5 text-[#175349]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              Wholesale Product Catalog & Sourcing Keywords
+              Wholesale Product Catalog &amp; Sourcing Keywords
             </h2>
-            <p class="text-xs text-slate-500 mb-4">
+            <p class="text-xs text-slate-600 mb-4">
               Listed product lines and wholesale categories supplied by <strong>{supplierName}</strong> at {boothLabel}:
             </p>
 
@@ -387,17 +389,17 @@ const supplierJsonLd = {
                 {sampleProducts.map((p, idx) => {
                   const searchKw = extractedKeywords[idx] || extractedKeywords[0] || p.replace(/\s*\([¥￥$]\s*[\d.,]+\)\s*$/g, '').slice(0, 32).trim();
                   return (
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs font-medium text-slate-800 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-[#fff9ed] border border-[#dfd2bd] text-xs font-medium text-slate-800 flex flex-wrap items-center justify-between gap-2">
                       <span class="font-semibold text-slate-900">{p}</span>
                       <div class="flex items-center gap-2 shrink-0">
                         <a 
                           href={`/directory?q=${encodeURIComponent(searchKw)}`}
                           rel="nofollow"
-                          class="text-[10px] font-bold text-blue-600 hover:underline"
+                          class="inline-flex items-center min-h-9 px-2 text-xs font-bold text-blue-700 hover:underline"
                         >
                           Compare Stalls &rarr;
                         </a>
-                        <span class="text-[10px] uppercase font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                        <span class="text-[10px] uppercase font-bold text-[#175349] bg-[#d3e7e3] px-2.5 py-1 rounded">
                           EXW / FOB Wholesale
                         </span>
                       </div>
@@ -406,22 +408,22 @@ const supplierJsonLd = {
                 })}
               </div>
             ) : (
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 mb-5">
+              <div class="p-4 rounded-xl bg-[#fff9ed] border border-[#dfd2bd] text-xs text-slate-700 mb-5">
                 <strong>{supplierName}</strong> is listed under <strong>{districtName}</strong> ({boothLabel}){translatedCategory ? ` in ${translatedCategory}` : ''}. Message Sino Trade Link on WhatsApp or submit a secondary inquiry below to ask about product catalogs and sourcing coordination.
               </div>
             )}
 
             <!-- Clickable SEO Keyword Tag Cloud -->
-            <div class="pt-4 border-t border-slate-100">
-              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
+            <div class="pt-4 border-t border-[#dfd2bd]">
+              <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block mb-2">
                 Related Yiwu Wholesale Search Tags:
               </span>
-              <div class="flex flex-wrap gap-1.5">
+              <div class="flex flex-wrap gap-2">
                 {extractedKeywords.map(kw => (
                   <a 
                     href={`/directory?q=${encodeURIComponent(kw)}`}
                     rel="nofollow"
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-medium border border-slate-200/80 transition-colors"
+                    class="inline-flex items-center min-h-9 px-3 py-1.5 rounded-lg bg-[#fff9ed] hover:bg-[#f7e7c9] text-slate-800 hover:text-[#101b30] text-xs font-medium border border-[#dfd2bd] transition-colors"
                   >
                     {kw} Wholesale
                   </a>
@@ -430,7 +432,7 @@ const supplierJsonLd = {
                   <a 
                     href={`/directory?q=${encodeURIComponent(translatedCategoryLeaf || translatedCategory)}`}
                     rel="nofollow"
-                    class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold border border-indigo-200/80 transition-colors"
+                    class="inline-flex items-center min-h-9 px-3 py-1.5 rounded-lg bg-[#e8dff7] hover:bg-[#dcd0f3] text-[#4c316d] text-xs font-semibold border border-[#d0c1ea] transition-colors"
                   >
                     {translatedCategory}
                   </a>
@@ -438,7 +440,7 @@ const supplierJsonLd = {
                 {fallbackKeywords.map(kw => (
                   <a 
                     href={getDistrictUrlById(supplier.district)}
-                    class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-700 text-[11px] border border-slate-200/60 transition-colors"
+                    class="inline-flex items-center min-h-9 px-3 py-1.5 rounded-lg bg-[#fff9ed] hover:bg-[#f7e7c9] text-slate-700 hover:text-[#101b30] text-xs border border-[#dfd2bd] transition-colors"
                   >
                     {kw}
                   </a>
@@ -448,11 +450,11 @@ const supplierJsonLd = {
           </div>
 
           <!-- Wholesale Sourcing & Factory Intelligence Summary (Rich SEO Content) -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-            <h2 class="text-base font-bold text-slate-900 mb-3">
+          <div class="market-card rounded-3xl p-6 shadow-sm">
+            <h2 class="text-base font-bold text-[#101b30] mb-3">
               Sourcing Coordination for {supplierName} ({boothLabel})
             </h2>
-            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+            <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
               <p>
                 <strong>1. B2B Trade Facilitation:</strong> Message our Yiwu team on WhatsApp with the listing details and your product requirements. Sino Trade Link administrators qualify buyer requests and facilitate suitable introductions with Chinese merchants across Yiwu and other manufacturing hubs.
               </p>
@@ -460,24 +462,24 @@ const supplierJsonLd = {
                 <strong>2. Pre-Order Due Diligence &amp; Yiwu Support:</strong> Before placing an order or wiring a deposit regarding {boothLabel}, buyers should confirm written product specifications, material tolerances, packaging details, and independent inspection where needed. Subject to availability and agreed arrangements, our Yiwu ground team can assist with market research, supplier visits, and inspections for <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>.
               </p>
               <p>
-                <strong>3. Freight, CBM &amp; Sample Consolidation:</strong> Ordering samples across {districtName}? Message us on <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-600 font-bold hover:underline">WhatsApp</a> to discuss local consolidation options, or calculate your sea/air landed estimate using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM &amp; Volumetric Freight Calculator</a>.
+                <strong>3. Freight, CBM &amp; Sample Consolidation:</strong> Ordering samples across {districtName}? Message us on <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-700 font-bold hover:underline">WhatsApp</a> to discuss local consolidation options, or calculate your sea/air landed estimate using our <a href="/sourcing-guide#freight-calculator" class="text-blue-700 font-bold hover:underline">Interactive CBM &amp; Volumetric Freight Calculator</a>.
               </p>
             </div>
           </div>
 
           <!-- Stall-Specific Frequently Asked Questions -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-            <h2 class="text-base font-bold text-slate-900 mb-4">
+          <div class="market-card rounded-3xl p-6 shadow-sm">
+            <h2 class="text-base font-bold text-[#101b30] mb-4">
               Frequently Asked Questions About {supplierName}
             </h2>
             <div class="space-y-2.5">
               {supplierFaqs.map((item, idx) => (
-                <details name="stall-faq-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4" open={idx === 0}>
+                <details name="stall-faq-accordion" class="group rounded-2xl border border-[#dfd2bd] bg-[#fff9ed] p-4" open={idx === 0}>
                   <summary class="font-bold text-xs text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
                     <span>{item.q}</span>
-                    <span class="text-blue-600 font-black group-open:rotate-45 transition-transform">+</span>
+                    <span class="text-blue-700 font-black group-open:rotate-45 transition-transform">+</span>
                   </summary>
-                  <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                  <p class="text-xs text-slate-700 mt-2.5 leading-relaxed">
                     {item.a}
                   </p>
                 </details>
@@ -489,21 +491,21 @@ const supplierJsonLd = {
         <!-- Sidebar / Primary WhatsApp CTA & Secondary RFQ Box (Right col) -->
         <div class="space-y-6">
           <!-- Primary Inquiry Card -->
-          <div class="bg-white rounded-3xl border border-emerald-200 p-6 shadow-md">
-            <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block mb-1">
+          <div class="market-card rounded-3xl p-6 shadow-md border-2 border-[#d3e7e3]">
+            <span class="text-[10px] uppercase font-bold text-[#175349] tracking-wider block mb-1">
               China Trade Facilitation Desk
             </span>
-            <h3 class="text-lg font-bold text-slate-900 mb-3">
+            <h3 class="text-lg font-bold text-[#101b30] mb-3">
               SinoTradeLink Sourcing Support
             </h3>
 
             <div class="space-y-3 mb-5">
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                <span class="text-[10px] uppercase font-bold text-slate-500 block">How Inquiries Work:</span>
-                <span class="text-xs font-bold text-slate-800 block mt-0.5">
+              <div class="p-3 rounded-2xl bg-[#fff9ed] border border-[#dfd2bd]">
+                <span class="text-[10px] uppercase font-bold text-slate-600 block">How Inquiries Work:</span>
+                <span class="text-xs font-bold text-slate-900 block mt-0.5">
                   Message our Yiwu team directly on WhatsApp
                 </span>
-                <span class="text-[11px] text-slate-600 block mt-1 leading-relaxed">
+                <span class="text-[11px] text-slate-700 block mt-1 leading-relaxed">
                   Share product specs, target quantities, or visit requests. Inquiries are reviewed by SinoTradeLink to facilitate suitable merchant connections.
                 </span>
               </div>
@@ -513,11 +515,8 @@ const supplierJsonLd = {
               href={whatsappSupplierUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-center"
+              class="whatsapp-action w-full py-3 font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-center"
             >
-              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-              </svg>
               <span>Inquire on WhatsApp</span>
             </a>
 
@@ -527,26 +526,26 @@ const supplierJsonLd = {
               data-supplier-name={supplierName}
               data-contact-person={'SinoTradeLink Desk'}
               data-district={districtName}
-              data-booth={supplier.booth_no}
-              class="unlock-contact-btn w-full mt-2.5 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              data-booth={supplier.booth_no || ''}
+              class="unlock-contact-btn w-full min-h-11 mt-2.5 py-2.5 bg-[#f7e7c9] hover:bg-[#edd7af] text-[#503717] border border-[#dfd2bd] font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Submit Sourcing Inquiry (RFQ)</span>
             </button>
 
-            <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+            <p class="mt-4 pt-3 border-t border-[#dfd2bd] text-[11px] text-slate-600 leading-relaxed">
               Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.
             </p>
           </div>
 
           <!-- Secondary Email / RFQ Option Card -->
-          <div class="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800">
-            <span class="text-[10px] uppercase font-bold text-amber-400 block mb-1">
+          <div class="market-interior-panel rounded-3xl p-6">
+            <span class="text-[10px] uppercase font-bold text-[#ffd26b] block mb-1">
               Optional RFQ Form
             </span>
             <h3 class="text-base font-bold text-white mb-2">
               Prefer Email / Written RFQ Intake?
             </h3>
-            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            <p class="text-xs text-[#e1e8f1] mb-4 leading-relaxed">
               Send product specifications regarding {boothLabel} directly to Sino Trade Link&rsquo;s desk if you prefer email follow-up alongside WhatsApp.
             </p>
             <button 
@@ -555,8 +554,8 @@ const supplierJsonLd = {
               data-supplier-name={supplierName}
               data-contact-person={'SinoTradeLink Desk'}
               data-district={districtName}
-              data-booth={supplier.booth_no}
-              class="unlock-contact-btn w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs rounded-xl text-center shadow-sm transition-colors cursor-pointer"
+              data-booth={supplier.booth_no || ''}
+              class="unlock-contact-btn market-cta-primary w-full py-2.5 rounded-xl text-xs text-center shadow-sm transition-colors cursor-pointer"
             >
               Open Sourcing Inquiry Form &rarr;
             </button>
@@ -566,19 +565,19 @@ const supplierJsonLd = {
 
       <!-- Related / Neighboring Stalls in the Same District (Internal SEO Link Mesh) -->
       {relatedSuppliers.length > 0 && (
-        <div class="mt-14 pt-10 border-t border-slate-200">
+        <div class="mt-14 pt-10 border-t border-[#dfd2bd]">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800 block mb-1">
                 Compare Neighboring Booths (10-Booth Cluster Rule)
               </span>
-              <h2 class="text-xl font-black text-slate-900">
+              <h2 class="text-xl font-black text-[#101b30]">
                 More Listed Wholesale Stalls in {districtName}
               </h2>
             </div>
             <a 
               href={getDistrictUrlById(supplier.district)}
-              class="text-xs font-bold text-blue-600 hover:text-blue-500 flex items-center gap-1 shrink-0"
+              class="inline-flex items-center min-h-11 text-xs font-bold text-blue-700 hover:text-blue-800 gap-1 shrink-0"
             >
               <span>Browse All District {supplier.district} Stalls</span>
               <span>&rarr;</span>

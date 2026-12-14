@@ -3,7 +3,7 @@ const localeMatch = Astro.url.pathname.match(/^\/(es|pt|fr|de|ar|ru|it)(\/|$)/);
 const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
 ---
 
-<footer class="bg-slate-950 text-slate-300 border-t border-slate-800 text-sm">
+<footer class="market-footer text-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <!-- Col 1: Brand Info -->
@@ -14,91 +14,91 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
             Sino Trade Link
           </span>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-[#d7e0ec] leading-relaxed">
           B2B China trade facilitation and wholesale market discovery platform. Search product and supplier listings across China and contact our Yiwu team on WhatsApp for sourcing assistance.
         </p>
-        <div class="pt-2 text-xs text-slate-300">
-          <span class="text-emerald-400 font-semibold">Yiwu Supplier Directory</span> • Yiwu Futian Market Districts 1–5 & Huangyuan
+        <div class="pt-2 text-xs text-[#e1e8f1]">
+          <span class="text-[#ffd26b] font-semibold">Yiwu Supplier Directory</span> • Yiwu Futian Market Districts 1–5 & Huangyuan
         </div>
       </div>
 
       <!-- Col 2: Market Districts -->
       <div>
-        <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Market Districts</p>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/district/futian-district-1" class="hover:text-white transition-colors">District 1: Toys, Plush &amp; Jewelry (9,000 stalls)</a></li>
-          <li><a href="/district/futian-district-2" class="hover:text-white transition-colors">District 2: Hardware &amp; Kitchenware (10,000 stalls)</a></li>
-          <li><a href="/district/futian-district-3" class="hover:text-white transition-colors">District 3: Stationery &amp; Sports (7,000 stalls)</a></li>
-          <li><a href="/district/futian-district-4" class="hover:text-white transition-colors">District 4: Footwear, Socks &amp; Daily (16,000 stalls)</a></li>
-          <li><a href="/district/futian-district-5" class="hover:text-white transition-colors">District 5: Home Textiles &amp; Auto (7,000 stalls)</a></li>
-          <li><a href="/district/huangyuan-clothing-market" class="hover:text-white transition-colors">Huangyuan: Wholesale Garments &amp; Jeans</a></li>
-          <li><a href="/district/production-materials-market" class="hover:text-white transition-colors">District 7: Production Materials &amp; Machinery</a></li>
+        <p class="text-[#ffd26b] font-semibold text-xs uppercase tracking-wider mb-2">Market Districts</p>
+        <ul class="space-y-0.5 text-xs">
+          <li><a href="/district/futian-district-1" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 1: Toys, Plush &amp; Jewelry (9,000 stalls)</a></li>
+          <li><a href="/district/futian-district-2" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 2: Hardware &amp; Kitchenware (10,000 stalls)</a></li>
+          <li><a href="/district/futian-district-3" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 3: Stationery &amp; Sports (7,000 stalls)</a></li>
+          <li><a href="/district/futian-district-4" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 4: Footwear, Socks &amp; Daily (16,000 stalls)</a></li>
+          <li><a href="/district/futian-district-5" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 5: Home Textiles &amp; Auto (7,000 stalls)</a></li>
+          <li><a href="/district/huangyuan-clothing-market" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">Huangyuan: Wholesale Garments &amp; Jeans</a></li>
+          <li><a href="/district/production-materials-market" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">District 7: Production Materials &amp; Machinery</a></li>
         </ul>
       </div>
 
       <!-- Col 3: Sourcing Solutions -->
       <div>
-        <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Sourcing Solutions</p>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/directory" class="hover:text-white transition-colors">Search Products &amp; Suppliers</a></li>
-          <li><a href="/sourcing-guide" class="text-blue-300 hover:text-blue-200 font-semibold transition-colors">China Sourcing, OEM & Shipping Guide &rarr;</a></li>
-          <li><a href="/market-map#specialized-streets" class="hover:text-white transition-colors">14 Yiwu Stock-Lot & Specialty Streets</a></li>
-          <li><a href="/how-it-works" class="hover:text-white transition-colors">How Sino Trade Link Works</a></li>
-          <li><a href="/about" class="hover:text-white transition-colors">About Us &amp; Platform Transparency</a></li>
-          <li class="pt-1"><a href="/for-suppliers" class="text-amber-300 hover:text-amber-200 font-semibold transition-colors">List Your Business / Factory &rarr;</a></li>
+        <p class="text-[#ffd26b] font-semibold text-xs uppercase tracking-wider mb-2">Sourcing Solutions</p>
+        <ul class="space-y-0.5 text-xs">
+          <li><a href="/directory" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">Search Products &amp; Suppliers</a></li>
+          <li><a href="/sourcing-guide" class="inline-flex items-center min-h-9 py-1 text-sky-200 hover:text-white font-semibold transition-colors">China Sourcing, OEM & Shipping Guide &rarr;</a></li>
+          <li><a href="/market-map#specialized-streets" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">14 Yiwu Stock-Lot & Specialty Streets</a></li>
+          <li><a href="/how-it-works" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">How Sino Trade Link Works</a></li>
+          <li><a href="/about" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white transition-colors">About Us &amp; Platform Transparency</a></li>
+          <li class="pt-1"><a href="/for-suppliers" class="inline-flex items-center min-h-9 py-1 text-[#ffd26b] hover:text-white font-semibold transition-colors">List Your Business / Factory &rarr;</a></li>
         </ul>
       </div>
 
       <!-- Col 4: Contact -->
       <div>
-        <p class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Contact</p>
-        <div class="space-y-2 text-xs">
-          <p>Customer &amp; Legal Support: <a href="mailto:support@sinotradelink.com" class="hover:text-white transition-colors">support@sinotradelink.com</a></p>
-          <p>WhatsApp: <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="hover:text-white transition-colors">+86 134 8272 5985</a></p>
-          <p class="text-slate-300">Registered Office: 711, Dingfu Plaza, Futian Street, Yiwu, China</p>
-          <p class="pt-1"><a href="/contact" class="text-blue-300 hover:text-blue-200 font-semibold transition-colors">Contact &amp; Registered Office &rarr;</a></p>
+        <p class="text-[#ffd26b] font-semibold text-xs uppercase tracking-wider mb-2">Contact</p>
+        <div class="space-y-1 text-xs">
+          <p>Customer &amp; Legal Support: <a href="mailto:support@sinotradelink.com" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white underline underline-offset-2 transition-colors">support@sinotradelink.com</a></p>
+          <p>WhatsApp: <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="inline-flex items-center min-h-9 py-1 text-[#e1e8f1] hover:text-white underline underline-offset-2 transition-colors">+86 134 8272 5985</a></p>
+          <p class="text-[#d7e0ec] py-1">Registered Office: 711, Dingfu Plaza, Futian Street, Yiwu, China</p>
+          <p class="pt-1"><a href="/contact" class="inline-flex items-center min-h-9 py-1 text-sky-200 hover:text-white font-semibold transition-colors">Contact &amp; Registered Office &rarr;</a></p>
         </div>
       </div>
     </div>
 
-    <p class="mt-8 text-xs text-slate-300 leading-relaxed">
+    <p class="mt-8 text-xs text-[#d7e0ec] leading-relaxed">
       Sino Trade Link (<code>sinotradelink.com</code>) and Sino Trade AI (<code>/app</code>) are brand platforms operated by Longhongmaoyi Trading (龙鸿贸易). Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink. Dedicated sourcing assistance, supplier visits and inspection coordination apply only to agreed commercial arrangements.
     </p>
 
     <!-- Bottom Copyright & Legal Links -->
-    <div class="mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+    <div class="mt-8 pt-6 border-t border-[#263858] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d7e0ec]">
       <p>&copy; 2026 Longhongmaoyi Trading (龙鸿贸易) · Operator of Sino Trade Link &amp; Sino Trade AI. All rights reserved.</p>
-      <nav aria-label="Legal and compliance" class="flex flex-wrap items-center gap-4">
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
-        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
-        <a href="/refund" class="hover:text-white transition-colors">Refund Policy</a>
-        <a href="/takedown" class="hover:text-white transition-colors">Takedown &amp; Opt-Out</a>
+      <nav aria-label="Legal and compliance" class="flex flex-wrap items-center gap-2">
+        <a href="/privacy" class="inline-flex items-center min-h-11 px-2.5 py-2 hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="inline-flex items-center min-h-11 px-2.5 py-2 hover:text-white transition-colors">Terms</a>
+        <a href="/refund" class="inline-flex items-center min-h-11 px-2.5 py-2 hover:text-white transition-colors">Refund Policy</a>
+        <a href="/takedown" class="inline-flex items-center min-h-11 px-2.5 py-2 hover:text-white transition-colors">Takedown &amp; Opt-Out</a>
       </nav>
     </div>
 
     <!-- Discrete Small-Font SEO Corridor Index -->
-    <div class="mt-4 pt-3 border-t border-slate-900/60 text-[10px] text-slate-400 leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-1">
-      <a href={`${localePrefix}/countries`} class="hover:text-slate-400 transition-colors">Global Trade Corridors:</a>
-      <a href={`${localePrefix}/country/usa`} class="hover:text-slate-400 transition-colors">USA</a><span>·</span>
-      <a href={`${localePrefix}/country/canada`} class="hover:text-slate-400 transition-colors">Canada</a><span>·</span>
-      <a href={`${localePrefix}/country/brazil`} class="hover:text-slate-400 transition-colors">Brazil</a><span>·</span>
-      <a href={`${localePrefix}/country/mexico`} class="hover:text-slate-400 transition-colors">Mexico</a><span>·</span>
-      <a href={`${localePrefix}/country/uk`} class="hover:text-slate-400 transition-colors">UK</a><span>·</span>
-      <a href={`${localePrefix}/country/germany`} class="hover:text-slate-400 transition-colors">Germany</a><span>·</span>
-      <a href={`${localePrefix}/country/france`} class="hover:text-slate-400 transition-colors">France</a><span>·</span>
-      <a href={`${localePrefix}/country/spain`} class="hover:text-slate-400 transition-colors">Spain</a><span>·</span>
-      <a href={`${localePrefix}/country/italy`} class="hover:text-slate-400 transition-colors">Italy</a><span>·</span>
-      <a href={`${localePrefix}/country/netherlands`} class="hover:text-slate-400 transition-colors">Netherlands</a><span>·</span>
-      <a href={`${localePrefix}/country/poland`} class="hover:text-slate-400 transition-colors">Poland</a><span>·</span>
-      <a href={`${localePrefix}/country/uae`} class="hover:text-slate-400 transition-colors">UAE</a><span>·</span>
-      <a href={`${localePrefix}/country/saudi-arabia`} class="hover:text-slate-400 transition-colors">Saudi Arabia</a><span>·</span>
-      <a href={`${localePrefix}/country/india`} class="hover:text-slate-400 transition-colors">India</a><span>·</span>
-      <a href={`${localePrefix}/country/australia`} class="hover:text-slate-400 transition-colors">Australia</a><span>·</span>
-      <a href={`${localePrefix}/country/south-africa`} class="hover:text-slate-400 transition-colors">South Africa</a><span>·</span>
-      <a href={`${localePrefix}/country/nigeria`} class="hover:text-slate-400 transition-colors">Nigeria</a><span>·</span>
-      <a href={`${localePrefix}/country/egypt`} class="hover:text-slate-400 transition-colors">Egypt</a><span>·</span>
-      <a href={`${localePrefix}/country/kenya`} class="hover:text-slate-400 transition-colors">Kenya</a><span>·</span>
-      <a href={`${localePrefix}/countries`} class="hover:text-slate-400 transition-colors">All 100 Countries</a>
+    <div class="market-footer-corridors mt-4 pt-3 border-t border-[#263858] text-xs text-[#d7e0ec] leading-relaxed flex flex-wrap items-center gap-1.5">
+      <a href={`${localePrefix}/countries`} class="font-semibold text-[#ffd26b] transition-colors">Global Trade Corridors:</a>
+      <a href={`${localePrefix}/country/usa`} class="transition-colors">USA</a>
+      <a href={`${localePrefix}/country/canada`} class="transition-colors">Canada</a>
+      <a href={`${localePrefix}/country/brazil`} class="transition-colors">Brazil</a>
+      <a href={`${localePrefix}/country/mexico`} class="transition-colors">Mexico</a>
+      <a href={`${localePrefix}/country/uk`} class="transition-colors">UK</a>
+      <a href={`${localePrefix}/country/germany`} class="transition-colors">Germany</a>
+      <a href={`${localePrefix}/country/france`} class="transition-colors">France</a>
+      <a href={`${localePrefix}/country/spain`} class="transition-colors">Spain</a>
+      <a href={`${localePrefix}/country/italy`} class="transition-colors">Italy</a>
+      <a href={`${localePrefix}/country/netherlands`} class="transition-colors">Netherlands</a>
+      <a href={`${localePrefix}/country/poland`} class="transition-colors">Poland</a>
+      <a href={`${localePrefix}/country/uae`} class="transition-colors">UAE</a>
+      <a href={`${localePrefix}/country/saudi-arabia`} class="transition-colors">Saudi Arabia</a>
+      <a href={`${localePrefix}/country/india`} class="transition-colors">India</a>
+      <a href={`${localePrefix}/country/australia`} class="transition-colors">Australia</a>
+      <a href={`${localePrefix}/country/south-africa`} class="transition-colors">South Africa</a>
+      <a href={`${localePrefix}/country/nigeria`} class="transition-colors">Nigeria</a>
+      <a href={`${localePrefix}/country/egypt`} class="transition-colors">Egypt</a>
+      <a href={`${localePrefix}/country/kenya`} class="transition-colors">Kenya</a>
+      <a href={`${localePrefix}/countries`} class="font-semibold text-sky-200 transition-colors">All 100 Countries</a>
     </div>
   </div>
 </footer>
