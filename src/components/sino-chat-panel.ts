@@ -161,6 +161,9 @@ export function mountSinoChatPanel(
       a.rel = 'noopener noreferrer';
     }
     if (trackChan) {
+      if (trackChan === 'whatsapp') {
+        a.setAttribute('data-wa-chatbot-handover', 'true');
+      }
       a.onclick = () => {
         fetch('/api/chat', {
           method: 'POST',

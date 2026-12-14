@@ -154,6 +154,8 @@
               href="https://wa.me/8613482725985?text=Hi%20SinoTradeLink%2C%20I%20would%20like%20sourcing%20assistance."
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-track="true"
+              data-wa-cta="rfq_modal_direct"
               class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-center"
             >
               <span>Or Inquire Directly on WhatsApp &rarr;</span>
@@ -186,6 +188,8 @@
             href="https://wa.me/8613482725985" 
             target="_blank" 
             rel="noopener noreferrer"
+            data-wa-track="true"
+            data-wa-cta="rfq_modal_post_submit"
             class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors text-center cursor-pointer"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -321,6 +325,7 @@
 
     if (revealedWhatsappLink) {
       revealedWhatsappLink.href = buildDeskWhatsappUrl(buyerName, notes);
+      if (currentShopId) revealedWhatsappLink.setAttribute('data-wa-supplier-id', currentShopId);
     }
 
     if (rfqShopId) rfqShopId.value = currentShopId;
@@ -344,7 +349,10 @@
     if (gateShopId) gateShopId.value = currentShopId;
     if (gateTargetBooth) gateTargetBooth.value = currentBooth;
     if (gateContactPerson) gateContactPerson.textContent = currentContactPerson;
-    if (gateDirectWhatsappLink) gateDirectWhatsappLink.href = buildDeskWhatsappUrl();
+    if (gateDirectWhatsappLink) {
+      gateDirectWhatsappLink.href = buildDeskWhatsappUrl();
+      if (currentShopId) gateDirectWhatsappLink.setAttribute('data-wa-supplier-id', currentShopId);
+    }
 
     if (gateFeedback) {
       gateFeedback.className = 'hidden';

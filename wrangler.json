@@ -18,7 +18,10 @@
   ],
   "vars": {
     "CHATBOT_ENABLED": "true",
-    "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com"
+    "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com",
+    "PUBLIC_WA_TRACKING_ENABLED": "false",
+    "PUBLIC_WA_REFERENCE_ENABLED": "false",
+    "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true"
   },
   "previews": {
     "kv_namespaces": [
@@ -32,7 +35,10 @@
     },
     "vars": {
       "CHATBOT_ENABLED": "true",
-      "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com"
+      "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com",
+      "PUBLIC_WA_TRACKING_ENABLED": "false",
+      "PUBLIC_WA_REFERENCE_ENABLED": "false",
+      "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true"
     }
   }
 }

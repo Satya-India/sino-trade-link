@@ -190,7 +190,17 @@ const {
     sendBtn.addEventListener('click', () => {
       const text = customMsg ? customMsg.value.trim() : 'Hello SinoTradeLink';
       const cleanNumber = String(phoneNumber).replace(/[^\d]/g, '');
-      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+      let url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+      try {
+        const trackResult = window.__stlTrackWhatsAppAction?.({
+          ctaSource: 'floating_widget',
+          url,
+          element: sendBtn,
+        });
+        if (trackResult?.updatedUrl) {
+          url = trackResult.updatedUrl;
+        }
+      } catch {}
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   }

@@ -291,7 +291,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     /^\/api\/suppliers\.json\/?$/.test(pathname) ||
     pathname.startsWith('/api/unlock-contact') ||
     pathname.startsWith('/api/inquiry') ||
-    pathname.startsWith('/api/privacy/erase');
+    pathname.startsWith('/api/privacy/erase') ||
+    pathname.startsWith('/api/track/');
 
   if (!isSafeMethod || isPrivateOrMutation) {
     const res = await next();
@@ -316,7 +317,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   // 7. Check Cloudflare Edge Cache API (caches.default) using deploy-versioned URL string key
-  const EDGE_CACHE_VERSION = '20261214-phase2-legal-copy-v9';
+  const EDGE_CACHE_VERSION = '20261214-phase3-wa-tracking-inactive-v1';
   const cache = typeof globalThis !== 'undefined' && 'caches' in globalThis ? (globalThis as any).caches?.default : null;
   const cacheKey = `${url.origin}${url.pathname}${url.search ? `${url.search}&` : '?'}__cf_ver=${EDGE_CACHE_VERSION}`;
 

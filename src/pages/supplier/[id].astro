@@ -237,6 +237,7 @@ const supplierJsonLd = {
   canonicalUrl={canonicalUrl}
   jsonLd={supplierJsonLd}
   activePage="directory"
+  waContext={{ supplierId: String(supplier.shop_id) }}
 >
   <!-- Breadcrumbs & Header -->
   <section class="bg-slate-900 text-white py-8 border-b border-slate-800">
@@ -294,6 +295,9 @@ const supplierJsonLd = {
             href={whatsappSupplierUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-wa-track="true"
+            data-wa-cta="supplier_detail_hero"
+            data-wa-supplier-id={supplier.shop_id}
             class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -460,7 +464,7 @@ const supplierJsonLd = {
                 <strong>2. Pre-Order Due Diligence &amp; Yiwu Support:</strong> Before placing an order or wiring a deposit regarding {boothLabel}, buyers should confirm written product specifications, material tolerances, packaging details, and independent inspection where needed. Subject to availability and agreed arrangements, our Yiwu ground team can assist with market research, supplier visits, and inspections for <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>.
               </p>
               <p>
-                <strong>3. Freight, CBM &amp; Sample Consolidation:</strong> Ordering samples across {districtName}? Message us on <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-600 font-bold hover:underline">WhatsApp</a> to discuss local consolidation options, or calculate your sea/air landed estimate using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM &amp; Volumetric Freight Calculator</a>.
+                <strong>3. Freight, CBM &amp; Sample Consolidation:</strong> Ordering samples across {districtName}? Message us on <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" data-wa-track="true" data-wa-cta="supplier_detail_freight" data-wa-supplier-id={supplier.shop_id} class="text-blue-600 font-bold hover:underline">WhatsApp</a> to discuss local consolidation options, or calculate your sea/air landed estimate using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM &amp; Volumetric Freight Calculator</a>.
               </p>
             </div>
           </div>
@@ -513,6 +517,9 @@ const supplierJsonLd = {
               href={whatsappSupplierUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-track="true"
+              data-wa-cta="supplier_detail_sidebar"
+              data-wa-supplier-id={supplier.shop_id}
               class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-center"
             >
               <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
