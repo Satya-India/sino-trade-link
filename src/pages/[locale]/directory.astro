@@ -6,6 +6,7 @@ import { getSuppliersPaginated } from '../../lib/data';
 import { MAX_SUPPLIER_QUERY_LENGTH, parseSupplierDirectoryFilters } from '../../lib/public-supplier-search';
 import { CATEGORY_HUBS } from '../../lib/categories';
 import { isValidLocale, getLocaleConfig, t } from '../../lib/i18n';
+import { classifyRecognizedSearchKeyword } from '../../lib/whatsapp-tracking';
 
 const { locale } = Astro.params;
 if (!isValidLocale(locale) || locale === 'en') {
@@ -19,6 +20,7 @@ const url = new URL(Astro.request.url);
 const filters = parseSupplierDirectoryFilters(url.searchParams);
 if (!filters) return new Response('Invalid supplier directory filters.', { status: 400 });
 const { districtFilter, searchQuery, factoryFilter, currentPage } = filters;
+const safeWaKeyword = classifyRecognizedSearchKeyword(searchQuery);
 const pageSize = 24;
 
 const {
@@ -80,6 +82,7 @@ const directoryJsonLd = {
   jsonLd={directoryJsonLd}
   activePage="directory"
   locale={locale}
+  waContext={safeWaKeyword ? { searchKeyword: safeWaKeyword } : undefined}
 >
   <!-- Directory Header & Controls -->
   <section class="bg-slate-900 text-white py-10 border-b border-slate-800">
@@ -170,7 +173,7 @@ const directoryJsonLd = {
       <!-- Concise Directory Disclaimer + WhatsApp CTA -->
       <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
         <p class="text-xs text-slate-300 leading-relaxed">{ui.supplier.disclaimer}</p>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">{ui.supplier.whatsappBtn}</a>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" data-wa-track="true" data-wa-cta="directory_banner" data-wa-locale={locale} data-wa-keyword={safeWaKeyword} class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">{ui.supplier.whatsappBtn}</a>
       </div>
 
       <!-- Suppliers Grid Container -->

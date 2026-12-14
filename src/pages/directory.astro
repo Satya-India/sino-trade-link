@@ -6,11 +6,13 @@ import { getSuppliersPaginated } from '../lib/data';
 import { MAX_DIRECTORY_PAGE, MAX_SUPPLIER_QUERY_LENGTH, parseSupplierDirectoryFilters } from '../lib/public-supplier-search';
 import { CATEGORY_HUBS } from '../lib/categories';
 import { DISTRICT_HUBS } from '../lib/districts';
+import { classifyRecognizedSearchKeyword } from '../lib/whatsapp-tracking';
 
 const url = new URL(Astro.request.url);
 const filters = parseSupplierDirectoryFilters(url.searchParams);
 if (!filters) return new Response('Invalid supplier directory filters.', { status: 400 });
 const { districtFilter, searchQuery, factoryFilter, currentPage } = filters;
+const safeWaKeyword = classifyRecognizedSearchKeyword(searchQuery);
 const pageSize = 24;
 
 const {
@@ -111,6 +113,7 @@ const directoryJsonLd = {
   canonicalUrl={directoryCanonicalUrl}
   jsonLd={directoryJsonLd}
   activePage="directory"
+  waContext={safeWaKeyword ? { searchKeyword: safeWaKeyword } : undefined}
 >
   <!-- Directory Header & Controls -->
   <section class="bg-slate-900 text-white py-10 border-b border-slate-800">
@@ -238,7 +241,7 @@ const directoryJsonLd = {
           <p class="text-xs text-slate-200 font-medium">Need B2B sourcing coordination or Yiwu market assistance?</p>
           <p class="text-[11px] text-slate-400">Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.</p>
         </div>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">Inquire on WhatsApp</a>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" data-wa-track="true" data-wa-cta="directory_banner" data-wa-locale="en" data-wa-keyword={safeWaKeyword} class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">Inquire on WhatsApp</a>
       </div>
 
       <!-- Suppliers Grid Container -->

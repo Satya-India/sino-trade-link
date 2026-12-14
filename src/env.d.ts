@@ -21,3 +21,12 @@ declare namespace App {
     runtime?: Runtime;
   }
 }
+
+interface Window {
+  __stlSetWhatsAppTrackingConsent?: (granted: boolean | null) => void;
+  __stlTrackWhatsAppAction?: (opts: {
+    ctaSource: string;
+    url: string;
+    element?: Element | null;
+  }) => { tracked: boolean; referenceId: string | null; updatedUrl: string };
+}

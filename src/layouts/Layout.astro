@@ -6,6 +6,8 @@ import QuickSearchModal from '../components/QuickSearchModal.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import SinoChatLauncher from '../components/SinoChatLauncher.astro';
 import { getLocaleConfig, SUPPORTED_LOCALES } from '../lib/i18n';
+import { resolveWhatsAppTrackingFlags, classifyRecognizedSearchKeyword } from '../lib/whatsapp-tracking';
+import { env as cfEnv } from 'cloudflare:workers';
 import '../styles/global.css';
 
 interface Props {
@@ -17,6 +19,12 @@ interface Props {
   activePage?: string;
   locale?: string;
   jsonLd?: Record<string, any> | Record<string, any>[];
+  waContext?: {
+    supplierId?: string;
+    productCategory?: string;
+    countryCorridor?: string;
+    searchKeyword?: string;
+  };
 }
 
 const {
@@ -27,10 +35,23 @@ const {
   ogType = "website",
   activePage = 'home',
   locale,
-  jsonLd
+  jsonLd,
+  waContext
 } = Astro.props;
 
 const currentLocale = getLocaleConfig(locale);
+const waFlags = resolveWhatsAppTrackingFlags((cfEnv || {}) as Record<string, unknown>);
+const sanitizedKw = classifyRecognizedSearchKeyword(waContext?.searchKeyword);
+const waClientConfig = {
+  enabled: waFlags.trackingEnabled,
+  referenceEnabled: waFlags.referenceEnabled,
+  consentRequired: waFlags.requireConsent,
+  locale: currentLocale.code,
+  ...(waContext?.supplierId ? { supplierId: waContext.supplierId } : {}),
+  ...(waContext?.productCategory ? { productCategory: waContext.productCategory } : {}),
+  ...(waContext?.countryCorridor ? { countryCorridor: waContext.countryCorridor } : {}),
+  ...(sanitizedKw ? { searchKeyword: sanitizedKw } : {}),
+};
 const rawCleanPath = Astro.url.pathname.replace(/^\/(es|pt|fr|de|ar|ru|it)(\/|$)/, '/') || '/';
 const cleanPath = rawCleanPath.length > 1 && rawCleanPath.endsWith('/') ? rawCleanPath.slice(0, -1) : rawCleanPath;
 
@@ -108,7 +129,10 @@ const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, 'https://s
       }
     </style>
   </head>
-  <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
+  <body
+    class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white"
+    data-wa-config={JSON.stringify(waClientConfig)}
+  >
     <Navbar activePage={activePage} locale={currentLocale.code} />
     <main class="flex-grow">
       <slot />
@@ -118,5 +142,14 @@ const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, 'https://s
     <QuickSearchModal />
     {activePage !== 'home' && <WhatsAppWidget />}
     <SinoChatLauncher locale={currentLocale.code} />
+    <script>
+      import { initWhatsAppClickTracking } from '../lib/wa-client';
+      try {
+        const rawCfg = document.body?.getAttribute('data-wa-config');
+        if (rawCfg) {
+          initWhatsAppClickTracking(JSON.parse(rawCfg));
+        }
+      } catch {}
+    </script>
   </body>
 </html>

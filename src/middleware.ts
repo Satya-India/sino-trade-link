@@ -1,4 +1,5 @@
 import { enforcePublicRateLimit } from './lib/rate-limit';
+import { resolveWhatsAppTrackingFlags } from './lib/whatsapp-tracking';
 import { defineMiddleware } from 'astro:middleware';
 import { env as cfEnv } from 'cloudflare:workers';
 
@@ -291,7 +292,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     /^\/api\/suppliers\.json\/?$/.test(pathname) ||
     pathname.startsWith('/api/unlock-contact') ||
     pathname.startsWith('/api/inquiry') ||
-    pathname.startsWith('/api/privacy/erase');
+    pathname.startsWith('/api/privacy/erase') ||
+    pathname.startsWith('/api/track/');
 
   if (!isSafeMethod || isPrivateOrMutation) {
     const res = await next();
@@ -315,10 +317,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
   }
 
-  // 7. Check Cloudflare Edge Cache API (caches.default) using deploy-versioned URL string key
-  const EDGE_CACHE_VERSION = '20261214-phase2-legal-copy-v9';
+  // 7. Check Cloudflare Edge Cache API (caches.default) using deploy + feature-flag versioned key
+  const EDGE_CACHE_VERSION = '20261214-phase3-wa-tracking-v2';
+  const waFlags = resolveWhatsAppTrackingFlags((cfEnv || {}) as Record<string, unknown>);
+  const waCacheSuffix = `wa${waFlags.trackingEnabled ? 1 : 0}${waFlags.referenceEnabled ? 1 : 0}${waFlags.requireConsent ? 1 : 0}`;
   const cache = typeof globalThis !== 'undefined' && 'caches' in globalThis ? (globalThis as any).caches?.default : null;
-  const cacheKey = `${url.origin}${url.pathname}${url.search ? `${url.search}&` : '?'}__cf_ver=${EDGE_CACHE_VERSION}`;
+  const cacheKey = `${url.origin}${url.pathname}${url.search ? `${url.search}&` : '?'}__cf_ver=${EDGE_CACHE_VERSION}-${waCacheSuffix}`;
 
   if (cache) {
     try {
