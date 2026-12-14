@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SUPPORTED_LOCALES } from '../lib/i18n';
+import { LEGAL_POLICY_VERSION, resolveLegalConfig } from '../lib/legal';
+import {
+  getTranslatedLegalDoc,
+  LEGAL_UI_LABELS,
+  resolveLegalLang,
+  type LegalSlug,
+} from '../lib/legal-i18n';
+
+interface Props {
+  slug: LegalSlug;
+}
+
+const { slug } = Astro.props;
+const lang = resolveLegalLang(Astro.url);
+const legal = await resolveLegalConfig(Astro.locals);
+const doc = getTranslatedLegalDoc(slug, lang, legal);
+const ui = LEGAL_UI_LABELS[lang];
+
+const canonicalUrl = `https://sinotradelink.com/${slug}`;
+const langHref = (code: string) => (code === 'en' ? `/${slug}` : `/${slug}?lang=${code}`);
+const docHref = (targetSlug: LegalSlug) => (lang === 'en' ? `/${targetSlug}` : `/${targetSlug}?lang=${lang}`);
+const otherSlugs = (['privacy', 'terms', 'refund', 'takedown'] as LegalSlug[]).filter((s) => s !== slug);
+---
+
+<Layout title={`${doc.title} | Sino Trade Link`} description={doc.seoDescription} canonicalUrl={canonicalUrl} locale={lang}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6 text-sm text-slate-700 leading-relaxed">
+      <div class="border-b border-slate-200 pb-5 space-y-3">
+        <nav aria-label="Legal language selector" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="font-semibold text-slate-500 mr-1">{ui.selectorLabel}</span>
+          {SUPPORTED_LOCALES.map((loc) => (
+            <a
+              href={langHref(loc.code)}
+              hreflang={loc.hreflang}
+              class={`px-2.5 py-1 rounded-lg border transition-colors ${
+                loc.code === lang
+                  ? 'bg-slate-900 text-white border-slate-900 font-bold'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              {loc.flag} {loc.nativeName}
+            </a>
+          ))}
+        </nav>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">{doc.badge}</p>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{doc.title}</h1>
+          <p class="text-xs text-slate-500 mt-2">
+            {ui.policyVersion}: <span class="font-mono">{LEGAL_POLICY_VERSION}</span> • {ui.operator}: {legal.LEGAL_ENTITY_NAME}
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-950">
+          <strong>{ui.reviewBannerTitle}:</strong> {doc.reviewNotice}
+        </div>
+      </div>
+
+      {doc.sections.map((section) => (
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-slate-900">{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {section.bullets && (
+            <ul class="list-disc pl-5 space-y-1.5">
+              {section.bullets.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+
+      <slot name="afterSections" />
+
+      <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-blue-700">
+        {otherSlugs.map((targetSlug) => (
+          <a href={docHref(targetSlug)} class="hover:underline">
+            {ui.links[targetSlug]} &rarr;
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

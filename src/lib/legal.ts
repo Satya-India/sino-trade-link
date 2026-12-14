@@ -1,4 +1,4 @@
-export const LEGAL_POLICY_VERSION = '2026-12-07';
+export const LEGAL_POLICY_VERSION = '2026-12-14';
 
 export const POLICY_VERSIONS = {
   privacy: LEGAL_POLICY_VERSION,

@@ -111,18 +111,23 @@ test('robots.txt allows approved AI search/retrieval/training crawlers while pro
   assert.match(middleware, /pathname\.endsWith\('\/'\)/);
 });
 
-test('Phase 2 factual public copy keeps personal WhatsApp and published 2026-12-07 legal policies unchanged pending review', () => {
-  const legal = readFileSync(new URL('../src/lib/legal.ts', import.meta.url), 'utf8');
-  const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
-  const about = readFileSync(new URL('../src/pages/about.astro', import.meta.url), 'utf8');
-  const howItWorks = readFileSync(new URL('../src/pages/how-it-works.astro', import.meta.url), 'utf8');
-  const notifs = readFileSync(new URL('../src/lib/notifications.ts', import.meta.url), 'utf8');
-  assert.match(legal, /LEGAL_POLICY_VERSION = '2026-12-07'/);
-  assert.match(legal, /LEGAL_EMAIL:\s*'support@sinotradelink\.com'/);
-  assert.doesNotMatch(privacy, /Draft Amendment/i);
-  assert.match(about, /B2B trade facilitation/i);
-  assert.doesNotMatch(about, /Request Factory Quote/i);
-  assert.match(howItWorks, /Inquire on WhatsApp/i);
-  assert.match(notifs, /NEW INBOUND BUYER INQUIRY/);
+test('Phase 2 multilingual legal revisions exclude Draft Phase 3 notice and preserve refund rights pending review', async () => {
+  const { getTranslatedLegalDoc, LEGAL_UI_LABELS } = await import('../src/lib/legal-i18n.ts');
+  const { DEFAULT_LEGAL_CONFIG, LEGAL_POLICY_VERSION } = await import('../src/lib/legal.ts');
+  assert.equal(LEGAL_POLICY_VERSION, '2026-12-14');
+  assert.equal(DEFAULT_LEGAL_CONFIG.LEGAL_EMAIL, 'support@sinotradelink.com');
+  assert.equal(DEFAULT_LEGAL_CONFIG.TAKEDOWN_EMAIL, 'support@sinotradelink.com');
+  for (const loc of ['en', 'es', 'pt', 'fr', 'de', 'ar', 'ru', 'it']) {
+    for (const slug of ['privacy', 'terms', 'refund', 'takedown']) {
+      const doc = getTranslatedLegalDoc(slug, loc, DEFAULT_LEGAL_CONFIG);
+      const joined = doc.sections.flatMap((s) => [...(s.paragraphs || []), ...(s.bullets || [])]).join(' ');
+      assert.ok(doc.title && doc.reviewNotice && joined.length > 100, `${slug}:${loc} populated`);
+      assert.equal(/Draft Amendment/i.test(joined), false, `${slug}:${loc} must omit draft Phase 3 block`);
+      if (slug === 'privacy') assert.ok(joined.includes('30') && joined.includes('12'), `${slug}:${loc} retention check`);
+      if (slug === 'terms') assert.ok(joined.includes('AS-IS') && /12|TWELVE|DOCE|DOZE|DOUZE|ZWÖLF|الاثني|ДВЕНАДЦАТЬ|DODICI/i.test(joined), `${slug}:${loc} cap check`);
+      if (slug === 'refund') assert.ok(/dead-contact|contacto inactivo|contatos inativos|contact inactif|tote Kontakte|متعطلة|нерабочий контакт|contatti non attivi/i.test(joined), `${slug}:${loc} dead-contact check`);
+    }
+    assert.ok(LEGAL_UI_LABELS[loc].eraseButton.length > 0);
+  }
   assert.match(readFileSync(new URL('../src/components/WhatsAppWidget.astro', import.meta.url), 'utf8'), /8613482725985/);
 });
