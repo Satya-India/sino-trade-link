@@ -194,8 +194,8 @@ a[href^="https://wa.me/"]:not(.whatsapp-action)::before { margin-inline-end: .35
 .market-featured { background: #fbf1df; }
 .market-process { background: var(--market-navy-soft); color: #fff9ed; }
 .market-process > div > div:first-child p, .market-process [class*="uppercase"] { color: #f4ddbc; }
-.market-process > div > div:first-child a { color: var(--market-gold); }
-.market-process > div > div:first-child a:hover { color: #fffdf5; }
+.market-process > div > div:first-child a:not(.whatsapp-action):not(.market-cta-primary):not(.market-cta-secondary) { color: var(--market-gold); }
+.market-process > div > div:first-child a:not(.whatsapp-action):not(.market-cta-primary):not(.market-cta-secondary):hover { color: #fffdf5; }
 .market-process [class~="bg-white"] { color: var(--market-navy); background: #fff9ed; }
 .market-directory-hero { background: var(--market-navy); }
 .market-footer { background: var(--market-navy); color: #e1e8f1; border-block-start: 1px solid #2b3d5c; }
