@@ -122,9 +122,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     const inquiryId = crypto.randomUUID();
     const messageNotes = [
-      cleanNotes || `Direct factory price & MOQ quote request for ${supplierName} (Booth ${supplier.booth_no || 'N/A'}).`,
+      cleanNotes || `Sourcing inquiry for ${supplierName} (Booth ${supplier.booth_no || 'N/A'}).`,
       supplier.booth_no ? `[Target Booth: ${supplier.booth_no}]` : null,
-      `[Service: Factory Quote Request]`,
+      `[Service: Sourcing Inquiry]`,
       cleanPhone ? `[Contact Phone/WA: ${cleanPhone}]` : null
     ].filter(Boolean).join('\n');
 
@@ -156,7 +156,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
             inquiry_id: outcome.inquiryId,
             shop_id: cleanShopId,
             supplier_name: supplierName,
-            contact_person: 'Factory Manager',
+            contact_person: 'SinoTradeLink Desk',
             booth_no: supplier.booth_no || '',
             district: supplier.district || '',
             status: 'QUOTE_REQUESTED'
@@ -184,8 +184,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       buyerPhone: cleanPhone || undefined,
       buyerCountry: cleanCountry,
       targetBooth: supplier.booth_no || undefined,
-      serviceType: 'Factory Quote Request (Direct Desk)',
-      message: `${cleanNotes ? `Buyer notes: ${cleanNotes}\n` : ''}Requested quote for ${supplierName} (Booth ${supplier.booth_no || 'N/A'}, District ${supplier.district || '1'}). Internal supplier ref: ${internalPhone}`,
+      serviceType: 'Sourcing Inquiry (Website Desk)',
+      message: `${cleanNotes ? `Buyer notes: ${cleanNotes}\n` : ''}Sourcing inquiry regarding ${supplierName} (Booth ${supplier.booth_no || 'N/A'}, District ${supplier.district || '1'}). Internal supplier ref: ${internalPhone}`,
       shopId: cleanShopId
     }, locals).catch(err => console.error('[Quote Notification Dispatch Error]:', err));
 
@@ -194,7 +194,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       inquiry_id: inquiryId,
       shop_id: cleanShopId,
       supplier_name: supplierName,
-      contact_person: 'Factory Manager',
+      contact_person: 'SinoTradeLink Desk',
       booth_no: supplier.booth_no || '',
       district: supplier.district || '',
       status: 'QUOTE_REQUESTED'

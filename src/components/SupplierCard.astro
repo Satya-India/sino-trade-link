@@ -33,6 +33,10 @@ const districtNameMap: Record<string, string> = {
 const districtName = districtNameMap[supplier.district] || `District ${supplier.district || '1'}`;
 const supplierDisplayName = supplier.clean_name || supplier.name;
 const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCategory;
+const whatsappPrefill = encodeURIComponent(
+  `Hi SinoTradeLink, I am inquiring about "${supplierDisplayName}" (${districtName}${supplier.booth_no ? `, Booth ${supplier.booth_no}` : ''}). Could your team help with sourcing details?`
+);
+const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}`;
 ---
 
 <article 
@@ -69,7 +73,7 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
           type="button"
           data-id={supplier.shop_id}
           data-name={supplierDisplayName}
-          data-contact={'Stall Manager'}
+          data-contact={'SinoTradeLink Desk'}
           data-phone=""
           data-district={districtName}
           data-booth={supplier.booth_no}
@@ -115,24 +119,6 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
       {supplier.street && <span class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">Street {supplier.street}</span>}
     </div>
 
-    <!-- Badges Row -->
-    <div class="flex items-center flex-wrap gap-1.5 mb-4">
-      {supplier.is_direct_factory === 'Yes' && (
-        <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
-          <svg class="w-3 h-3 text-emerald-700" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-          </svg>
-          {dict.supplier.directFactoryBadge}
-        </span>
-      )}
-
-      {supplier.years_in_futian >= 5 && (
-        <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">
-          Veteran ({supplier.years_in_futian}Y)
-        </span>
-      )}
-    </div>
-
     <!-- Sample Products Section -->
     {sampleProducts.length > 0 && (
       <div class="mb-4 bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 text-xs">
@@ -151,46 +137,26 @@ const topProductSnippet = sampleProducts.slice(0, 2).join(', ') || translatedCat
     )}
   </div>
 
-  <!-- Direct Factory Quote Footer -->
+  <!-- Card Action Footer -->
   <div class="pt-3 border-t border-slate-100 mt-2">
-    <div class="flex items-center justify-between mb-2.5">
-      <div class="text-xs">
-        <span class="text-slate-600 block text-[10px] font-semibold uppercase">Contact Person:</span>
-        <span class="font-bold text-slate-800">{'Stall Manager'}</span>
-      </div>
-      <div class="text-xs text-right">
-        <span class="text-slate-600 block text-[10px] font-semibold uppercase">Factory Quote:</span>
-        <span class="font-semibold text-blue-700 flex items-center gap-1 justify-end">
-          <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-          </svg>
-          Via SinoTradeLink
-        </span>
-      </div>
-    </div>
-
-    <!-- Action Buttons: Quote + Profile Link -->
     <div class="flex items-center gap-2">
-      <button 
-        type="button"
-        data-unlock-id={supplier.shop_id}
-        data-supplier-name={supplierDisplayName}
-        data-contact-person={'Stall Manager'}
-        data-district={districtName}
-        data-booth={supplier.booth_no}
-        class="unlock-contact-btn flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+      <a
+        href={whatsappSupplierUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5"
       >
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.771.82 2.791.82 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm3.364 8.167c-.14.394-.816.732-1.129.779-.313.047-.692.179-2.285-.48-1.593-.66-2.582-2.247-2.661-2.352-.079-.105-.643-.855-.643-1.63 0-.776.406-1.157.55-1.314.143-.157.313-.196.417-.196.104 0 .209.002.3.007.096.005.225-.037.352.268.13.313.444 1.082.483 1.161.039.078.065.17.013.274-.052.104-.078.17-.156.261-.078.092-.165.205-.235.275-.079.078-.161.163-.069.32.091.157.406.67.871 1.084.599.533 1.103.698 1.26.776.157.078.248.065.34-.039.091-.104.391-.456.495-.613.104-.157.209-.13.352-.078.143.052.912.43 1.069.508.157.078.261.117.3.183.039.065.039.378-.101.772z" />
         </svg>
-        <span class="truncate">{dict.supplier.unlockBtn || 'Request Factory Quote'}</span>
-      </button>
+        <span class="truncate">{dict.supplier.unlockBtn || 'Inquire on WhatsApp'}</span>
+      </a>
       <a 
         href={`/supplier/${supplier.shop_id}`}
         class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors shrink-0"
-        title={`View full stall details & booth map for ${supplierDisplayName}`}
+        title={`View listing details for ${supplierDisplayName}`}
       >
-        Stall Info &rarr;
+        {dict.supplier.viewListing || 'View Listing'} &rarr;
       </a>
     </div>
   </div>

@@ -288,7 +288,7 @@ const contactJsonLd = {
         var data = await res.json();
         if (data.success) {
           feedback.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs';
-          feedback.textContent = 'Inquiry submitted (Ref: ' + (data.inquiryId ? String(data.inquiryId).slice(0, 8) : 'RECEIVED') + '). Our Yiwu desk will follow up via your email or WhatsApp.';
+          feedback.textContent = 'Inquiry received by SinoTradeLink (Ref: ' + (data.inquiryId ? String(data.inquiryId).slice(0, 8) : 'RECEIVED') + '). Our team will review your request and follow up via email or WhatsApp.';
           feedback.classList.remove('hidden');
           form.reset();
         } else {

@@ -71,7 +71,7 @@ const fallbackKeywords = districtKeywordsMap[supplier.district] || districtKeywo
 
 const supplierName = supplier.clean_name || supplier.name;
 const isDirectFactory = supplier.is_direct_factory === 'Yes';
-const supplierTypeLabel = isDirectFactory ? 'Direct Manufacturer' : 'Listed Wholesale Stall';
+const supplierTypeLabel = isDirectFactory ? 'Manufacturer-Tagged Listing' : 'Wholesale Market Listing';
 const boothLabel = supplier.booth_no ? `Booth ${supplier.booth_no}` : `District ${supplier.district}`;
 
 // Concise product snippet for <title> (kept under 55 chars so Booth & Brand never truncate in SERPs)
@@ -88,7 +88,7 @@ const topProductsSnippet = extractedKeywords.length > 0
   ? extractedKeywords.slice(0, 6).join(', ')
   : (sampleProducts.slice(0, 2).join(', ') || translatedCategory || districtName);
 
-const seoDescription = `${supplierName}${supplier.company_name && supplier.company_name !== supplierName ? ` (${supplier.company_name})` : ''} is a ${isDirectFactory ? 'direct manufacturing factory' : 'listed wholesale supplier'} at Yiwu International Trade City ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}, ${boothLabel}. Wholesale products: ${topProductsSnippet}. Request direct RMB factory pricing or a supplier visit via Sino Trade Link.`;
+const seoDescription = `${supplierName}${supplier.company_name && supplier.company_name !== supplierName ? ` (${supplier.company_name})` : ''} is listed in Yiwu International Trade City ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}, ${boothLabel}. Product keywords: ${topProductsSnippet}. Directory listing for market reference; inquire on WhatsApp via Sino Trade Link.`;
 
 // Build rich keyword list for <meta name="keywords"> and on-page tag cloud
 const productKeywordVariations = extractedKeywords.slice(0, 8).flatMap(p => [
@@ -105,37 +105,35 @@ const seoKeywords = [
   ...productKeywordVariations,
   translatedCategory,
   ...fallbackKeywords,
-  isDirectFactory ? 'Yiwu direct factory OEM manufacturer' : 'Yiwu Futian wholesale market supplier',
-  'China direct factory sourcing quote'
+  'Yiwu wholesale market supplier',
+  'China wholesale sourcing assistance'
 ].filter(Boolean).join(', ');
 
 const canonicalUrl = `https://sinotradelink.com/supplier/${supplier.shop_id}`;
 
 const whatsappPrefillMsg = encodeURIComponent(
-  `Hi SinoTradeLink, I am reviewing supplier "${supplierName}" (Booth ${supplier.booth_no || 'N/A'}, ${districtName}). Can your sourcing desk request a quotation and product specs for this listing?`
+  `Hi SinoTradeLink, I am inquiring about listed supplier "${supplierName}" (Booth ${supplier.booth_no || 'N/A'}, ${districtName}). Could your team help with sourcing details?`
 );
 const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefillMsg}`;
 
 const supplierFaqs = [
   {
     q: `Where is ${supplierName} located inside Yiwu Wholesale Market?`,
-    a: `${supplierName} operates a listed wholesale stall in ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}${supplier.street ? `, Street ${supplier.street}` : ''}, Booth ${supplier.booth_no || 'N/A'} (${supplier.full_location || 'Yiwu International Trade City, Zhejiang, China'}).`
+    a: `${supplierName} is listed at ${districtName}, Floor ${supplier.floor || '1'}, Gate ${supplier.gate || 'Direct'}${supplier.street ? `, Street ${supplier.street}` : ''}, Booth ${supplier.booth_no || 'N/A'} (${supplier.full_location || 'Yiwu International Trade City, Zhejiang, China'}).`
   },
   {
-    q: `Is ${supplierName} (${boothLabel}) listed as a direct factory or trading stall?`,
-    a: isDirectFactory
-      ? `${supplierName} (${supplier.company_name || supplierName}) is listed in the directory as a direct manufacturer showroom in Yiwu Futian Market${supplier.years_in_futian ? ` with ${supplier.years_in_futian} years in Futian` : ''}. Directory classifications are provided "AS-IS"; qualified commercial buyers can contact Sino Trade Link to inquire about supplier verification under agreed service terms.`
-      : `${supplierName} is a listed wholesale market distributor at ${boothLabel} in ${districtName}. Contact Sino Trade Link to request supplier outreach, product catalogs, and EXW/FOB wholesale quotations.`
+    q: `How is ${supplierName} (${boothLabel}) included in the Sino Trade Link directory?`,
+    a: `${supplierName}${supplier.company_name && supplier.company_name !== supplierName ? ` (${supplier.company_name})` : ''} is listed in the Yiwu market discovery directory under ${districtName} (${boothLabel}). Directory listings are provided for market discovery and reference; inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.`
   },
   {
-    q: `What wholesale products does ${supplierName} supply?`,
+    q: `What wholesale products does ${supplierName} list?`,
     a: sampleProducts.length > 0
       ? `${supplierName} lists wholesale ${sampleProducts.join(', ')}${translatedCategory ? ` under market category ${translatedCategory}` : ''}.`
       : `${supplierName} lists wholesale merchandise in ${districtName}${translatedCategory ? ` (${translatedCategory})` : ''}.`
   },
   {
-    q: `How do I request a factory quote or inquire about verification for ${supplierName}?`,
-    a: `Submit a quote request on this page or message Sino Trade Link's bilingual desk on WhatsApp (+86 134 8272 5985). Our team reaches out to request RMB pricing and specifications, and offers supplier visits, business licence checks, sample verification, or quality inspections strictly for qualified commercial buyers under agreed service terms.`
+    q: `How do I inquire about ${supplierName} or request Yiwu ground assistance?`,
+    a: `Click Inquire on WhatsApp on this page to message Sino Trade Link directly, or submit the optional secondary inquiry form. Our team reviews requirements, coordinates merchant introductions, and discusses optional Yiwu market research, supplier visits, or inspections subject to availability and agreed arrangements.`
   }
 ];
 
@@ -267,17 +265,6 @@ const supplierJsonLd = {
                 Booth {supplier.booth_no}
               </span>
             )}
-            {isDirectFactory && (
-              <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/40 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Direct Manufacturer
-              </span>
-            )}
-            {supplier.years_in_futian > 0 && (
-              <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2.5 py-1 rounded-md border border-purple-500/40">
-                {supplier.years_in_futian}+ Yrs in Futian
-              </span>
-            )}
             {translatedCategory && (
               <a
                 href={`/directory?q=${encodeURIComponent(translatedCategoryLeaf || translatedCategory)}`}
@@ -297,11 +284,11 @@ const supplierJsonLd = {
             </p>
           )}
           <p class="text-xs text-slate-400 mt-1">
-            Yiwu International Trade City &bull; Floor {supplier.floor || '1'} &bull; Gate {supplier.gate || 'Direct'} &bull; {boothLabel} &bull; <span class="text-emerald-300 font-semibold">Factory Quote via SinoTradeLink</span>
+            Yiwu International Trade City &bull; Floor {supplier.floor || '1'} &bull; Gate {supplier.gate || 'Direct'} &bull; {boothLabel}
           </p>
         </div>
 
-        <!-- Quick Unlock & Ground Liaison Triggers -->
+        <!-- Primary WhatsApp CTA + Secondary RFQ Inquiry -->
         <div class="flex flex-wrap items-center gap-3 shrink-0">
           <a 
             href={whatsappSupplierUrl}
@@ -312,22 +299,22 @@ const supplierJsonLd = {
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
-            <span>WhatsApp Ground Desk</span>
+            <span>Inquire on WhatsApp</span>
           </a>
 
           <button 
             type="button"
             data-unlock-id={supplier.shop_id}
             data-supplier-name={supplierName}
-            data-contact-person={'Stall Manager'}
+            data-contact-person={'SinoTradeLink Desk'}
             data-district={districtName}
             data-booth={supplier.booth_no}
-            class="unlock-contact-btn px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            class="unlock-contact-btn px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
-            <span>Request Factory Quote</span>
+            <span>Submit Sourcing Inquiry (RFQ)</span>
           </button>
         </div>
       </div>
@@ -377,8 +364,8 @@ const supplierJsonLd = {
                 </div>
               )}
               <div class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <strong class="text-slate-700 block mb-0.5">Supplier Classification & Credit:</strong>
-                <span>{supplierTypeLabel} &bull; Wholesale supplier{translatedCategory ? ` • ${translatedCategory}` : ''}</span>
+                <strong class="text-slate-700 block mb-0.5">Market Directory Classification:</strong>
+                <span>{supplierTypeLabel} &bull; Market directory reference{translatedCategory ? ` • ${translatedCategory}` : ''}</span>
               </div>
             </div>
           </div>
@@ -420,7 +407,7 @@ const supplierJsonLd = {
               </div>
             ) : (
               <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 mb-5">
-                <strong>{supplierName}</strong> operates an active wholesale showroom in <strong>{districtName}</strong> ({boothLabel}){translatedCategory ? ` specializing in ${translatedCategory}` : ''}. Request a direct factory quote or a supplier visit to receive their latest PDF catalog and carton packing list.
+                <strong>{supplierName}</strong> is listed under <strong>{districtName}</strong> ({boothLabel}){translatedCategory ? ` in ${translatedCategory}` : ''}. Message Sino Trade Link on WhatsApp or submit a secondary inquiry below to ask about product catalogs and sourcing coordination.
               </div>
             )}
 
@@ -463,17 +450,17 @@ const supplierJsonLd = {
           <!-- Wholesale Sourcing & Factory Intelligence Summary (Rich SEO Content) -->
           <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
             <h2 class="text-base font-bold text-slate-900 mb-3">
-              How to Source Directly from {supplierName} ({boothLabel})
+              Sourcing Coordination for {supplierName} ({boothLabel})
             </h2>
             <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
               <p>
-                <strong>1. Managed Factory Negotiation (Zero Markup):</strong> Unlike traditional Yiwu trading companies that add a <span class="text-slate-900 font-semibold">5%–10% hidden commission</span> on top of factory prices, our bilingual China sourcing team contacts <strong>{supplier.contact_person || 'the Stall Manager'}</strong> at <strong>{supplierName}</strong> directly on your behalf — or matches your target product across partner factories anywhere in China (Yiwu, Shenzhen, Guangzhou, Ningbo) — to request genuine RMB <code>EXW</code> or <code>FOB</code> rates and product specifications.
+                <strong>1. B2B Trade Facilitation:</strong> Message our Yiwu team on WhatsApp with the listing details and your product requirements. Sino Trade Link administrators qualify buyer requests and facilitate suitable introductions with Chinese merchants across Yiwu and other manufacturing hubs.
               </p>
               <p>
-                <strong>2. Pre-Order Due Diligence &amp; Documentation:</strong> Before wiring a deposit to {boothLabel}, buyers should request written product specifications, material tolerances, packaging details, and independent third-party pre-shipment inspection where needed. Sino Trade Link assists with bilingual supplier communication and quotation coordination for <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>.
+                <strong>2. Pre-Order Due Diligence &amp; Yiwu Support:</strong> Before placing an order or wiring a deposit regarding {boothLabel}, buyers should confirm written product specifications, material tolerances, packaging details, and independent inspection where needed. Subject to availability and agreed arrangements, our Yiwu ground team can assist with market research, supplier visits, and inspections for <strong>Floor {supplier.floor || '1'}, Gate {supplier.gate || 'Direct'}, {boothLabel}</strong>.
               </p>
               <p>
-                <strong>3. Freight, CBM & Sample Consolidation:</strong> Ordering samples from multiple stalls in {districtName}? Use our <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-600 font-bold hover:underline">sample consolidation</a> to combine samples from up to 20 booths into one master DHL/FedEx carton, or calculate your exact sea/air landed cost per unit using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM & Volumetric Freight Calculator</a>.
+                <strong>3. Freight, CBM &amp; Sample Consolidation:</strong> Ordering samples across {districtName}? Message us on <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="text-blue-600 font-bold hover:underline">WhatsApp</a> to discuss local consolidation options, or calculate your sea/air landed estimate using our <a href="/sourcing-guide#freight-calculator" class="text-blue-600 font-bold hover:underline">Interactive CBM &amp; Volumetric Freight Calculator</a>.
               </p>
             </div>
           </div>
@@ -499,105 +486,80 @@ const supplierJsonLd = {
           </div>
         </div>
 
-        <!-- Sidebar / Contact Unlock & Inspection Box (Right col) -->
+        <!-- Sidebar / Primary WhatsApp CTA & Secondary RFQ Box (Right col) -->
         <div class="space-y-6">
-          <!-- Contact Card -->
-          <div class="bg-white rounded-3xl border border-blue-200 p-6 shadow-md">
-            <span class="text-[10px] uppercase font-bold text-blue-600 tracking-wider block mb-1">
-              Managed Factory Sourcing Desk
+          <!-- Primary Inquiry Card -->
+          <div class="bg-white rounded-3xl border border-emerald-200 p-6 shadow-md">
+            <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block mb-1">
+              China Trade Facilitation Desk
             </span>
             <h3 class="text-lg font-bold text-slate-900 mb-3">
-              {'Stall Manager'}
+              SinoTradeLink Sourcing Support
             </h3>
 
-            <div class="space-y-3 mb-6">
+            <div class="space-y-3 mb-5">
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Direct Outreach &amp; Verification:</span>
-                <span class="text-xs font-bold text-blue-700 block mt-0.5">
-                  Contact via Sino Trade Link Desk
+                <span class="text-[10px] uppercase font-bold text-slate-500 block">How Inquiries Work:</span>
+                <span class="text-xs font-bold text-slate-800 block mt-0.5">
+                  Message our Yiwu team directly on WhatsApp
                 </span>
-                <span class="text-[11px] text-slate-500 block mt-1">
-                  Supplier numbers stay private — our bilingual staff quotes &amp; negotiates RMB factory cost for you.
+                <span class="text-[11px] text-slate-600 block mt-1 leading-relaxed">
+                  Share product specs, target quantities, or visit requests. Inquiries are reviewed by SinoTradeLink to facilitate suitable merchant connections.
                 </span>
               </div>
             </div>
-
-            <button 
-              type="button"
-              data-unlock-id={supplier.shop_id}
-              data-supplier-name={supplierName}
-              data-contact-person={'Stall Manager'}
-              data-district={districtName}
-              data-booth={supplier.booth_no}
-              class="unlock-contact-btn w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Request Factory Quote</span>
-            </button>
 
             <a
               href={whatsappSupplierUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full mt-2.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-center"
+              class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-center"
             >
-              <svg class="w-4 h-4 text-emerald-600 fill-current" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
               </svg>
-              <span>Instant WhatsApp Inquiry</span>
+              <span>Inquire on WhatsApp</span>
             </a>
+
+            <button 
+              type="button"
+              data-unlock-id={supplier.shop_id}
+              data-supplier-name={supplierName}
+              data-contact-person={'SinoTradeLink Desk'}
+              data-district={districtName}
+              data-booth={supplier.booth_no}
+              class="unlock-contact-btn w-full mt-2.5 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Submit Sourcing Inquiry (RFQ)</span>
+            </button>
+
+            <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+              Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.
+            </p>
           </div>
 
-          <!-- Direct Wholesale RFQ Card -->
-          <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl border border-emerald-200 p-6 shadow-sm">
-            <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block mb-1">
-              Direct Wholesale RFQ
+          <!-- Secondary Email / RFQ Option Card -->
+          <div class="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800">
+            <span class="text-[10px] uppercase font-bold text-amber-400 block mb-1">
+              Optional RFQ Form
             </span>
-            <h3 class="text-base font-bold text-slate-900 mb-2">
-              Request MOQ & FOB Price Quote
+            <h3 class="text-base font-bold text-white mb-2">
+              Prefer Email / Written RFQ Intake?
             </h3>
-            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              Submit volume inquiries directly to {boothLabel}. Our on-site Yiwu liaison team coordinates the quotation directly with the factory.
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+              Send product specifications regarding {boothLabel} directly to Sino Trade Link&rsquo;s desk if you prefer email follow-up alongside WhatsApp.
             </p>
             <button 
               type="button"
               data-unlock-id={supplier.shop_id}
               data-supplier-name={supplierName}
-              data-contact-person={'Stall Manager'}
+              data-contact-person={'SinoTradeLink Desk'}
               data-district={districtName}
               data-booth={supplier.booth_no}
-              class="unlock-contact-btn w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl text-center shadow-sm transition-colors cursor-pointer"
+              class="unlock-contact-btn w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs rounded-xl text-center shadow-sm transition-colors cursor-pointer"
             >
-              Submit RFQ to Stall &rarr;
+              Open Sourcing Inquiry Form &rarr;
             </button>
-          </div>
-
-          <!-- Direct Sourcing Desk CTA -->
-          <div class="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800">
-            <span class="text-[10px] uppercase font-bold text-emerald-400 block mb-1">
-              Bilingual Sourcing Desk
-            </span>
-            <h3 class="text-base font-bold text-white mb-2">
-              Coordinate Outreach for {boothLabel}
-            </h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              Message our bilingual sourcing team to request product catalogs, sample quotes, and EXW/FOB pricing from {boothLabel}.
-            </p>
-            <div class="space-y-2">
-              <a 
-                href="https://wa.me/8613482725985" target="_blank" rel="noopener"
-                class="block w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-xl text-center shadow transition-colors"
-              >
-                Contact us on WhatsApp
-              </a>
-              <a 
-                href={whatsappSupplierUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl text-center border border-slate-700 transition-colors flex items-center justify-center gap-1.5"
-              >
-                <span>WhatsApp Ground Liaison</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>

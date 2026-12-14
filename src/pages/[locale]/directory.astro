@@ -142,7 +142,7 @@ const directoryJsonLd = {
               checked={factoryFilter}
               class="rounded border-slate-700 bg-slate-800 text-blue-600 focus:ring-0"
             />
-            <span class="font-medium">{ui.supplier.directFactoryBadge}</span>
+            <span class="font-medium">{ui.supplier.factoryFilterLabel}</span>
           </label>
 
           <a href={`/${locale}/directory`} id="dir-reset-link" class="text-blue-400 hover:text-blue-300 font-semibold underline ml-auto">
@@ -163,14 +163,14 @@ const directoryJsonLd = {
         </div>
         <div class="hidden sm:flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>100% {ui.hero.statPhones}</span>
+          <span>{ui.hero.statPhones}</span>
         </div>
       </div>
 
-      <!-- Supplier visit contact -->
-      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-        <p class="text-xs text-slate-300">Visiting a supplier in China? Contact us for a stall visit.</p>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap">Contact us on WhatsApp</a>
+      <!-- Concise Directory Disclaimer + WhatsApp CTA -->
+      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <p class="text-xs text-slate-300 leading-relaxed">{ui.supplier.disclaimer}</p>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">{ui.supplier.whatsappBtn}</a>
       </div>
 
       <!-- Suppliers Grid Container -->

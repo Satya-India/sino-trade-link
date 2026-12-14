@@ -67,10 +67,10 @@ const homeJsonLd = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Do you source only from Yiwu market, and why do I contact Sino Trade Link instead of supplier numbers?",
+          "name": "How does Sino Trade Link work across Yiwu and other Chinese hubs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We procure anywhere across China — Shenzhen (electronics), Guangzhou/Foshan (apparel, beauty, furniture), Ningbo/Yongkang (hardware & homeware), Shantou (toys), and Yiwu markets. Supplier numbers stay private with our bilingual desk so we protect your buyer identity, request direct RMB factory quotes, and reduce intermediary markups."
+            "text": "Sino Trade Link provides a public market discovery directory covering Yiwu International Trade City and major Chinese sourcing hubs (Shenzhen, Guangzhou, Ningbo, and Shantou). Directory inclusion is for reference only and does not imply a commercial partnership or independent verification. Buyers message our WhatsApp desk directly so administrators can qualify requirements, facilitate suitable merchant introductions, and arrange optional Yiwu market research, supplier visits, or inspections subject to availability and agreed terms."
           }
         },
         {
@@ -88,8 +88,8 @@ const homeJsonLd = {
 ---
 
 <Layout
-  title="Sino Trade Link | China-Wide Direct Factory Sourcing"
-  description="Source directly from factories anywhere in China (Yiwu, Shenzhen, Guangzhou, Ningbo & beyond). Browse 27,706 listed suppliers free and request managed factory quotes."
+  title="Sino Trade Link | China Sourcing & Market Intelligence"
+  description="Explore China wholesale markets across Yiwu, Shenzhen, Guangzhou, and Ningbo. Search products and suppliers for market reference, and inquire on WhatsApp for sourcing support."
   activePage="home"
   jsonLd={homeJsonLd}
 >
@@ -101,16 +101,16 @@ const homeJsonLd = {
       <!-- Badge -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-bold mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>🇨🇳 China-Wide Factory Sourcing · Yiwu, Shenzhen, Guangzhou &amp; Nationwide · Zero Middleman Markups</span>
+        <span>🇨🇳 China Sourcing &amp; Market Intelligence · Yiwu, Shenzhen, Guangzhou &amp; Nationwide</span>
       </div>
 
       <!-- Main Headline -->
       <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight sm:leading-none">
-        Source Directly from <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">Factories Anywhere</span> in China.
+        Explore <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">China's Wholesale</span> Markets &amp; Suppliers.
       </h1>
 
       <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
-        We procure across <strong class="text-white font-semibold">Yiwu, Shenzhen, Guangzhou, Ningbo &amp; factory belts nationwide</strong>. Browse <strong class="text-white font-semibold">{stats.totalSuppliers.toLocaleString()} listed suppliers</strong> free and request direct factory quotes through our team.
+        Search product and supplier directory listings across <strong class="text-white font-semibold">Yiwu, Shenzhen, Guangzhou &amp; Ningbo</strong> for market reference, then message our <strong class="text-white font-semibold">Yiwu team on WhatsApp</strong> for trade facilitation and optional on-ground support.
       </p>
 
       <!-- Search Bar -->
@@ -124,8 +124,8 @@ const homeJsonLd = {
           <input 
             type="text" 
             name="q" 
-            aria-label="Search suppliers by product, category, or stall name"
-            placeholder="Search by product, category, or stall name (e.g. Toys, Kitchenware, Booth 62159)..." 
+            aria-label="Search suppliers by product, category, or listing name"
+            placeholder="Search by product, category, or listing name (e.g. Toys, Kitchenware, Booth 62159)..." 
             class="w-full py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none bg-transparent"
           />
           <button 
@@ -147,19 +147,19 @@ const homeJsonLd = {
           <span>•</span>
           <a href="/directory?q=textile" rel="nofollow" class="hover:text-white underline decoration-slate-500">Bedding</a>
         </div>
-        <p class="mt-5 text-sm text-slate-200">Visiting a supplier in China? Contact us for a stall visit.</p>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-3 px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all">Contact us on WhatsApp</a>
+        <p class="mt-5 text-sm text-slate-200">Need B2B sourcing assistance or a Yiwu visit? Message our team directly.</p>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-3 px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all">Inquire on WhatsApp</a>
       </div>
 
       <!-- On-Ground Trust Bar -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">
         <span class="flex items-center gap-1.5"><span class="text-emerald-400">📍</span> Yiwu, Shenzhen, Guangzhou &amp; Nationwide</span>
         <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-blue-400">💬</span> Direct Sourcing Desk via WhatsApp</span>
+        <span class="flex items-center gap-1.5"><span class="text-blue-400">💬</span> Direct WhatsApp Sourcing Desk</span>
         <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400">✅</span> China Factory &amp; Stall Directory</span>
+        <span class="flex items-center gap-1.5"><span class="text-amber-400">✅</span> China Market Discovery Directory</span>
         <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">🛡️</span> Managed Outreach — We Contact Suppliers For You</span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">🛡️</span> Listings for Reference — Ground Support Subject to Agreement</span>
       </div>
     </div>
   </section>
@@ -238,20 +238,20 @@ const homeJsonLd = {
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 block mb-1">
-            Featured Supplier Profiles
+            Featured Directory Listings
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Top Direct Factories & Veteran Suppliers
+            Yiwu Market Directory Highlights
           </h2>
           <p class="text-sm text-slate-600 mt-1 max-w-xl">
-            Browse listed stall locations, product catalogs, and booth numbers — then request a direct factory quote or sample consolidation from our team.
+            Browse listed stall locations, product keywords, and booth numbers for reference, or message our Yiwu team on WhatsApp to discuss your sourcing requirements.
           </p>
         </div>
         <a 
           href="/directory" 
           class="mt-4 md:mt-0 px-4 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold text-xs rounded-xl border border-blue-200 transition-colors"
         >
-          Browse All {stats.totalSuppliers.toLocaleString()} Stalls
+          Search Products &amp; Suppliers &rarr;
         </a>
       </div>
 
@@ -268,15 +268,15 @@ const homeJsonLd = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Transparency First</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">The Questions Serious Buyers Ask Before Trusting Us With Their Money</h2>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">How Sino Trade Link Facilitates B2B Sourcing</h2>
         <p class="mt-3 text-xs text-slate-600">
           Operated by <strong>{legal.LEGAL_ENTITY_NAME}</strong> in Yiwu, China. Read <a href="/about" class="text-blue-600 font-semibold underline">About Us</a>, <a href="/how-it-works" class="text-blue-600 font-semibold underline">How It Works &amp; Verification</a>, or <a href="/contact" class="text-blue-600 font-semibold underline">Contact Our Desk</a>.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="text-sm font-black text-slate-900 mb-3">"Do you source only from Yiwu market, and why do I contact Sino Trade Link instead of supplier numbers?"</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">We procure anywhere across China — Shenzhen (electronics), Guangzhou/Foshan (apparel, beauty, furniture), Ningbo/Yongkang (hardware &amp; homeware), Shantou (toys), and Yiwu markets. Supplier numbers stay private with our bilingual desk so we protect your buyer identity, request direct RMB factory quotes, and reduce intermediary markups.</p>
+          <h3 class="text-sm font-black text-slate-900 mb-3">"How does Sino Trade Link work across Yiwu and other Chinese hubs?"</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Sino Trade Link provides a public market discovery directory covering Yiwu International Trade City and major Chinese sourcing hubs (Shenzhen, Guangzhou, Ningbo, and Shantou). Directory inclusion is for reference only and does not imply a commercial partnership or independent verification. Buyers message our WhatsApp desk directly so administrators can qualify requirements, facilitate suitable merchant introductions, and arrange optional Yiwu market research, supplier visits, or inspections subject to availability and agreed terms.</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm md:col-span-2">
           <h3 class="text-sm font-black text-slate-900 mb-3">"What if my country has import restrictions on certain Chinese goods?"</h3>

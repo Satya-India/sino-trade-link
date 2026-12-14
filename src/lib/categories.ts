@@ -262,7 +262,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     packId: 'hardware-kitchen',
     typicalMoq: '2–5 Cartons (Custom voltage/plugs: 300–500 pcs)',
     avgMasterCartonCbm: '0.10 – 0.18 CBM',
-    description: 'Direct factory showrooms in Yiwu District 2, Floor 3 supplying portable blenders, electric kettles, hair clippers, garment steamers, air fryers, and universal power strips.',
+    description: 'Kitchen & small appliance showrooms in Yiwu District 2, Floor 3 listing portable blenders, electric kettles, hair clippers, garment steamers, air fryers, and universal power strips.',
     qcChecklist: [
       'Verify pure copper motor windings vs. copper-clad aluminum (CCA) and correct voltage (110V US vs. 220V EU/UK)',
       'Inspect plug type (UL Type A/B, EU Type C/F, UK BS1363 fused) and wire gauge thickness',

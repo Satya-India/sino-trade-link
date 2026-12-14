@@ -61,8 +61,8 @@ const seoDescription = smartSeo.seoDescription;
 const seoKeywords = smartSeo.seoKeywords;
 
 const whatsappText = isCategoryMode && category
-  ? `Hi SinoTradeLink, I am an importer in ${country.name} (${country.code}) sourcing "${category.shortName}" from Yiwu (${category.districtLabel}, ${category.floor}). Can your team help with stall contacts, a stall visit, or shipping to ${country.ports}?`
-  : `Hi SinoTradeLink, I am an importer in ${country.name} (${country.code}) looking to source directly from Yiwu Market stalls and ship to ${country.ports}. Can your Yiwu desk assist?`;
+  ? `Hi SinoTradeLink, I am an importer in ${country.name} (${country.code}) sourcing "${category.shortName}" from Yiwu (${category.districtLabel}, ${category.floor}). Can your team assist with supplier introductions, a visit, or shipping to ${country.ports}?`
+  : `Hi SinoTradeLink, I am an importer in ${country.name} (${country.code}) exploring Yiwu wholesale sourcing and shipping to ${country.ports}. Can your Yiwu desk assist?`;
 
 const whatsappUrl = `https://wa.me/8613482725985?text=${encodeURIComponent(whatsappText)}`;
 
@@ -127,15 +127,15 @@ const baseFaqQuestions = isCategoryMode && category
         "name": `What customs and product compliance is required for importing ${category.shortName} into ${country.name}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Shipments entering ${country.name} (${country.currency}) require ${country.customsCompliance}. During a supplier visit, Sino Trade Link's Yiwu engineers verify factory certificates and inspect: ${category.qcChecklist.join('; ')}.`
+          "text": `Shipments entering ${country.name} (${country.currency}) require ${country.customsCompliance}. Under agreed inspection terms, buyers and local representatives review compliance documentation and inspect: ${category.qcChecklist.join('; ')}.`
         }
       },
       {
         "@type": "Question",
-        "name": `How can ${country.name} buyers avoid 15–30% China trading agent commissions?`,
+        "name": `How can Sino Trade Link help ${country.name} buyers sourcing ${category.shortName}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `${country.corridorAdvantage} Browse supplier listings and contact us to discuss a supplier visit in China.`
+          "text": `${country.corridorAdvantage} Explore directory listings for reference and message us on WhatsApp to coordinate supplier outreach or Yiwu ground assistance subject to availability and agreed arrangements.`
         }
       }
     ]
@@ -153,7 +153,7 @@ const baseFaqQuestions = isCategoryMode && category
         "name": `What customs compliance and certifications are needed to import from Yiwu to ${country.name}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Imports into ${country.name} require ${country.customsCompliance}. Our bilingual Yiwu field engineers verify supplier export documentation, HS codes, and physical product labeling during a supplier visit.`
+          "text": `Imports into ${country.name} require ${country.customsCompliance}. Buyers should request supplier compliance documents and HS codes ahead of shipping, and may inquire about Yiwu inspection support under agreed service terms.`
         }
       },
       {
@@ -281,7 +281,7 @@ const pageJsonLd = {
               </>
             ) : (
               <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-                27,706 Listed Suppliers &bull; China-Wide Direct Factory Quotes
+                Supplier Directory &bull; China Sourcing Assistance
               </span>
             )}
           </div>
@@ -293,7 +293,7 @@ const pageJsonLd = {
             </h1>
           ) : (
             <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-              Import Direct from Yiwu Wholesale Market to {country.name} ({country.flag})
+              Yiwu Wholesale Sourcing Corridor for {country.name} ({country.flag})
             </h1>
           )}
 
@@ -357,8 +357,8 @@ const pageJsonLd = {
         <!-- Supplier visit contact -->
         <div class="lg:col-span-4 bg-slate-950/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
           <h2 class="text-base font-black text-white mb-2">{country.flag} {country.name} Supplier Enquiries</h2>
-          <p class="text-xs text-slate-400 mb-4 leading-relaxed">Visiting a supplier in China? Contact us for a stall visit.</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-all text-center block">Contact us on WhatsApp</a>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">Need product sourcing coordination or Yiwu market assistance? Message our team directly.</p>
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-all text-center block">Inquire on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -370,10 +370,10 @@ const pageJsonLd = {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
-            {country.flag} 24 Dedicated Category Trade Lanes
+            {country.flag} {CATEGORY_HUBS.length} Category Trade Lanes
           </span>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-            24 Yiwu Product Category Corridors for {country.name}
+            {CATEGORY_HUBS.length} Yiwu Product Category Corridors for {country.name}
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Select a specialized Yiwu Futian Market category below to view listed booths, typical MOQs, and {country.customsCompliance} QC checklists for {country.name}.
@@ -422,13 +422,13 @@ const pageJsonLd = {
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900">
             {isCategoryMode && category
-              ? `Listed Yiwu ${category.shortName} Factory Stalls for ${country.name} Buyers`
-              : `Listed Yiwu Factory Stalls for ${country.name} Buyers (${country.flag})`}
+              ? `Listed Yiwu ${category.shortName} Market Suppliers for ${country.name} Buyers`
+              : `Listed Yiwu Market Suppliers for ${country.name} Buyers (${country.flag})`}
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             {isCategoryMode && category
-              ? `Showing listed stalls in ${category.districtLabel} (${category.floor}). Ask suppliers about LCL or FCL shipping to ${country.ports}.`
-              : `Showing listings marked as direct manufacturers across Yiwu Futian Market Districts 1–5. Confirm export options with each supplier.`}
+              ? `Showing directory listings in ${category.districtLabel} (${category.floor}) for reference. Inquire on WhatsApp about sourcing or shipping to ${country.ports}.`
+              : `Directory listings in Yiwu Futian Market Districts 1–5 are provided for market reference. Confirm export options with each supplier.`}
           </p>
         </div>
 
@@ -438,7 +438,7 @@ const pageJsonLd = {
             : `/directory`}
           class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
         >
-          Search All {result.total.toLocaleString()} Stalls in Live Directory &rarr;
+          Search Products &amp; Suppliers ({result.total.toLocaleString()}) &rarr;
         </a>
       </div>
 

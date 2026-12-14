@@ -253,8 +253,8 @@ const pageJsonLd = {
         <!-- Supplier visit contact -->
         <div class="lg:col-span-4 bg-slate-950/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
           <h2 class="text-base font-black text-white mb-2">{country.flag} {country.name} Supplier Enquiries</h2>
-          <p class="text-xs text-slate-400 mb-4 leading-relaxed">Visiting a supplier in China? Contact us for a stall visit.</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-all text-center block">Contact us on WhatsApp</a>
+          <p class="text-xs text-slate-400 mb-4 leading-relaxed">{ui.hero.trustGuarantee}</p>
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition-all text-center block">{ui.supplier.whatsappBtn}</a>
         </div>
       </div>
     </div>
@@ -266,10 +266,10 @@ const pageJsonLd = {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
-            {country.flag} 24 Category Corridors
+            {country.flag} {CATEGORY_HUBS.length} Category Corridors
           </span>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-            Yiwu &rarr; {country.name} (24 Categories)
+            Yiwu &rarr; {country.name} ({CATEGORY_HUBS.length} Categories)
           </h2>
         </div>
         {isCategoryMode && (

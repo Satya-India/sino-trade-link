@@ -42,24 +42,24 @@ if (result.suppliers.length < 6) {
 const canonicalUrl = `https://sinotradelink.com/category/${category.slug}`;
 
 const seoTitle = `${category.title} (${category.districtLabel}, ${category.floor}) | Sino Trade Link`;
-const seoDescription = `${category.description} Browse ${result.total.toLocaleString()} listed suppliers at ${category.districtLabel} (${category.floor}, ${category.gateGuide}), request direct RMB factory quotes through our China team, or contact us for a stall visit.`;
+const seoDescription = `${category.description} Search ${result.total.toLocaleString()} directory listings at ${category.districtLabel} (${category.floor}, ${category.gateGuide}), or message our Yiwu team on WhatsApp for sourcing coordination and visit assistance.`;
 const seoKeywords = [
   ...category.seoKeywords,
   category.chineseCategory,
   `Yiwu ${category.shortName} wholesale`,
   `China ${category.shortName} factory`,
   `${category.districtLabel} ${category.floor} booths`,
-  'China direct factory sourcing quote'
+  'China wholesale sourcing assistance'
 ].join(', ');
 
 const whatsappCategoryUrl = `https://wa.me/8613482725985?text=${encodeURIComponent(
-  `Hi SinoTradeLink, I am sourcing "${category.shortName}" in Yiwu (${category.districtLabel}, ${category.floor}). Can your on-ground team help inspect stalls or consolidate samples?`
+  `Hi SinoTradeLink, I am sourcing "${category.shortName}" in Yiwu (${category.districtLabel}, ${category.floor}). Can your team assist with supplier introductions or market support?`
 )}`;
 
 const categoryFaqs = [
   {
     q: `Which district and floor in Yiwu Market has ${category.shortName} suppliers?`,
-    a: `Wholesale ${category.shortName} stalls and direct factory showrooms are concentrated in ${category.districtLabel}, ${category.floor} (best accessed via ${category.gateGuide}). Official Chinese market classification: ${category.chineseCategory}.`
+    a: `Wholesale ${category.shortName} listings are concentrated in ${category.districtLabel}, ${category.floor} (best accessed via ${category.gateGuide}). Official Chinese market classification: ${category.chineseCategory}.`
   },
   {
     q: `What is the typical MOQ and master carton CBM for ${category.shortName} in Yiwu?`,
@@ -198,10 +198,10 @@ const categoryJsonLd = {
             </span>
           </div>
           <h2 class="text-base font-black text-white mb-1">
-            Direct {category.shortName} Factory Enquiries
+            {category.shortName} Sourcing Assistance
           </h2>
           <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-            Browse all listed booths in {category.districtLabel} free and contact us to discuss your supplier visit.
+            Explore directory listings in {category.districtLabel} for reference and message our Yiwu team on WhatsApp to coordinate inquiries.
           </p>
 
           <div class="space-y-2.5">
@@ -212,7 +212,7 @@ const categoryJsonLd = {
               rel="noopener noreferrer"
               class="w-full py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-bold text-xs transition-all flex items-center justify-center gap-1.5"
             >
-              <span>Ask Yiwu Ground Desk on WhatsApp</span>
+              <span>Inquire on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -263,10 +263,10 @@ const categoryJsonLd = {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-            Listed {category.shortName} Stalls & Direct Factories
+            Listed {category.shortName} Market Suppliers
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Showing top listed booths in {category.districtLabel} ({category.floor}). Click any stall to request a managed factory quote or sample consolidation.
+            Showing top listings in {category.districtLabel} ({category.floor}). Inquire on WhatsApp or view a listing for more details.
           </p>
         </div>
 
@@ -274,7 +274,7 @@ const categoryJsonLd = {
           href={getDistrictUrlById(category.district)}
           class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-colors self-start sm:self-auto"
         >
-          Browse All {category.districtLabel} Stalls &rarr;
+          Search {category.districtLabel} Listings &rarr;
         </a>
       </div>
 

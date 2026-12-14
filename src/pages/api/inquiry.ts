@@ -163,7 +163,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           success: true,
           deduplicated: true,
           inquiryId: outcome.inquiryId,
-          message: 'Inquiry already received. Our sourcing team and stall manager will follow up shortly.'
+          message: 'Inquiry already received by the SinoTradeLink desk. Our team will review your requirements and follow up shortly.'
         }), {
           status: 200,
           headers: JSON_HEADERS
@@ -225,7 +225,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       success: true,
       deduplicated: false,
       inquiryId: id,
-      message: 'Inquiry received. Our sourcing team and stall manager will follow up shortly.'
+      message: 'Inquiry received by the SinoTradeLink desk. Our team will review your requirements and follow up shortly.'
     }), {
       status: 200,
       headers: JSON_HEADERS

@@ -209,9 +209,7 @@
           <div class="text-xs text-slate-500 flex items-center gap-3">
             <span>${escapeHtml(item.district)}</span>
             <span>•</span>
-            <span>Contact: <strong class="text-slate-700">${escapeHtml(item.contactPerson || 'Factory Manager')}</strong></span>
-            <span>•</span>
-            <span class="font-medium text-emerald-700">Quote via SinoTradeLink Desk</span>
+            <span class="font-medium text-emerald-700">Saved for Inquiry</span>
           </div>
         </div>
         <button 
@@ -243,16 +241,15 @@
     const list = getShortlist();
     if (list.length === 0) return;
 
-    const headers = ['Supplier Name', 'District', 'Booth Number', 'Contact Person', 'Supplier Profile URL', 'Request Quote via WhatsApp'];
+    const headers = ['Supplier Name', 'District', 'Booth Number', 'Supplier Profile URL', 'Inquire on WhatsApp'];
     const rows = list.map(item => {
       const safeId = encodeURIComponent(String(item.id || ''));
       const profileUrl = `https://sinotradelink.com/supplier/${safeId}`;
-      const waLink = `https://wa.me/8613482725985?text=${encodeURIComponent(`Hi SinoTradeLink, I want a factory quote for ${item.name} (Booth ${item.booth || 'N/A'})`)}`;
+      const waLink = `https://wa.me/8613482725985?text=${encodeURIComponent(`Hi SinoTradeLink, I am inquiring about ${item.name} (Booth ${item.booth || 'N/A'})`)}`;
       return [
         sanitizeCsvCell(item.name),
         sanitizeCsvCell(item.district),
         sanitizeCsvCell(item.booth),
-        sanitizeCsvCell(item.contactPerson),
         sanitizeCsvCell(profileUrl),
         sanitizeCsvCell(waLink)
       ].join(',');
