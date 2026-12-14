@@ -81,14 +81,32 @@ test('retired supplier asset is absent from public artifacts and prefetch', () =
   assert.doesNotMatch(layout, /search-index\.json/);
 });
 
-test('robots.txt enforces approved AI search vs training policy and middleware strips locale trailing slash', () => {
+test('robots.txt allows approved AI search/retrieval/training crawlers while protecting private paths and middleware strips locale trailing slash', () => {
   const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
-  for (const allowedBot of ['Googlebot', 'Google-Extended', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Applebot', 'DuckAssistBot']) {
+  for (const allowedBot of [
+    'Googlebot',
+    'Google-Extended',
+    'Bingbot',
+    'GPTBot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'Applebot',
+    'Applebot-Extended',
+    'DuckAssistBot',
+    'Meta-ExternalAgent',
+    'MistralAI-User'
+  ]) {
     assert.match(robots, new RegExp(`User-agent:\\s*${allowedBot}\\b[\\s\\S]*?Allow:\\s*/`), allowedBot);
+    assert.doesNotMatch(robots, new RegExp(`User-agent:\\s*${allowedBot}\\s*\\nDisallow:\\s*/(?:\\s|$)`), `${allowedBot} must not have root Disallow`);
   }
-  for (const blockedBot of ['GPTBot', 'ClaudeBot', 'Applebot-Extended']) {
-    assert.match(robots, new RegExp(`User-agent:\\s*${blockedBot}\\s*\\nDisallow:\\s*/`), blockedBot);
-  }
+  assert.match(robots, /Disallow:\s*\/app\//);
+  assert.match(robots, /Disallow:\s*\/api\//);
+  assert.match(robots, /Disallow:\s*\/\*\?\*/);
   const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
   assert.match(middleware, /pathname\.endsWith\('\/'\)/);
 });

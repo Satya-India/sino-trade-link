@@ -111,15 +111,86 @@ Disallow: /api/
 Disallow: /*?*
 Allow: /
 
-# Dedicated AI Model Training Crawlers (Blocked per Owner Policy)
+# AI Model Training & Emerging AI Crawlers (Allowed on Approved Public Content per Owner Policy)
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
 
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
 
 User-agent: Applebot-Extended
-Disallow: /
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: meta-externalfetcher
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: meta-webindexer
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+
+User-agent: GrokBot
+Allow: /
+Disallow: /app/
+Disallow: /ai/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
 
 # Multilingual and Regional Search Spiders
 User-agent: Baiduspider
