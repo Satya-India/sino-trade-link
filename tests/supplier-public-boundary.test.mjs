@@ -111,16 +111,18 @@ test('robots.txt allows approved AI search/retrieval/training crawlers while pro
   assert.match(middleware, /pathname\.endsWith\('\/'\)/);
 });
 
-test('Phase 2 legal policies keep personal WhatsApp, Draft Phase 3 notice, and non-partnership disclosures', () => {
+test('Phase 2 factual public copy keeps personal WhatsApp and published 2026-12-07 legal policies unchanged pending review', () => {
+  const legal = readFileSync(new URL('../src/lib/legal.ts', import.meta.url), 'utf8');
   const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
-  const terms = readFileSync(new URL('../src/pages/terms.astro', import.meta.url), 'utf8');
-  const refund = readFileSync(new URL('../src/pages/refund.astro', import.meta.url), 'utf8');
-  const takedown = readFileSync(new URL('../src/pages/takedown.astro', import.meta.url), 'utf8');
-  assert.match(privacy, /Draft Privacy Amendment.*Phase 3 Website-Wide WhatsApp Click Tracking/i);
-  assert.match(privacy, /NOT broadcast publicly/i);
-  assert.match(terms, /does NOT imply a commercial partnership/i);
-  assert.match(terms, /Manufacturer-Tagged/i);
-  assert.doesNotMatch(refund, /dead-contact coin refunds/i);
-  assert.match(takedown, /Listing Corrections, Removals/i);
+  const about = readFileSync(new URL('../src/pages/about.astro', import.meta.url), 'utf8');
+  const howItWorks = readFileSync(new URL('../src/pages/how-it-works.astro', import.meta.url), 'utf8');
+  const notifs = readFileSync(new URL('../src/lib/notifications.ts', import.meta.url), 'utf8');
+  assert.match(legal, /LEGAL_POLICY_VERSION = '2026-12-07'/);
+  assert.match(legal, /LEGAL_EMAIL:\s*'support@sinotradelink\.com'/);
+  assert.doesNotMatch(privacy, /Draft Amendment/i);
+  assert.match(about, /B2B trade facilitation/i);
+  assert.doesNotMatch(about, /Request Factory Quote/i);
+  assert.match(howItWorks, /Inquire on WhatsApp/i);
+  assert.match(notifs, /NEW INBOUND BUYER INQUIRY/);
   assert.match(readFileSync(new URL('../src/components/WhatsAppWidget.astro', import.meta.url), 'utf8'), /8613482725985/);
 });
