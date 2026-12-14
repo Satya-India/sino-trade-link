@@ -972,7 +972,7 @@ export const UI_DICT: Record<LocaleCode, UIDictionary> = {
       homeTitle: "Sino Trade Link | China Sourcing & Market Intelligence",
       homeDesc: 'Explore China wholesale markets in Yiwu, Shenzhen, Guangzhou, and Ningbo. Search products and suppliers for market reference and message our team on WhatsApp for sourcing assistance.',
       homeKeywords: "China sourcing, Yiwu supplier directory, supplier visits, Shenzhen Guangzhou Ningbo",
-      directoryTitle: 'China Wholesale Supplier Directory | Search Products & Suppliers',
+      directoryTitle: 'China Wholesale Market & Supplier Directory | Search Products & Suppliers',
       directoryDesc: 'Search products and suppliers across Yiwu wholesale market districts and Chinese sourcing hubs. Message our Yiwu team on WhatsApp for trade facilitation.',
       countriesTitle: '100 Country Import Corridors from Yiwu, China | Sea Freight & Customs Compliance',
       countriesDesc: 'Country-by-country wholesale sourcing hubs from Yiwu & Ningbo Port to 100 countries with transit times, duties, and required import certifications.'

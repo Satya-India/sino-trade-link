@@ -1738,7 +1738,7 @@ export function getSmartCountrySeoMeta(
       `envío marítimo contenedor consolidado LCL FCL Ningbo a ${country.ports}`,
       `cómo importar de Yiwu China a ${country.name} paso a paso`
     ];
-    nativeSearchBanner = `Búsqueda Comercial LATAM (ES): Proveedores Mayoristas de Yiwu China para ${country.name} · Importación Directa sin Intermediarios · Consolidación a ${country.ports}`;
+    nativeSearchBanner = `Búsqueda Comercial LATAM (ES): Proveedores Mayoristas de Yiwu China para ${country.name} · Directorio de Proveedores · Consolidación a ${country.ports}`;
     importerChannels = `${country.buyerFocus}, vendedores de Mercado Libre / Falabella / Amazon, importadores mayoristas y cadenas de tiendas departamentales en ${country.name}`;
     freightAndCustomsEdge = `${country.corridorAdvantage} Nuestro equipo en Yiwu consolida pedidos de múltiples puestos de Futian en un solo embarque hacia ${country.ports}, verificando etiquetado en español, normas locales (${country.customsCompliance}) y certificados de origen para reducir aranceles.`;
   } else if (country.region === 'europe') {
@@ -1804,7 +1804,7 @@ export function getSmartCountrySeoMeta(
 
   const seoTitle = category
     ? `Yiwu ${category.shortName} Wholesale Suppliers for ${country.name} (${country.flag}) — Sourcing & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`
-    : `Yiwu China Wholesale Sourcing for ${country.name} (${country.flag}) — Supplier Directory & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`;
+    : `Import from Yiwu China to ${country.name} (${country.flag}) — Wholesale Supplier Directory & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`;
 
   const seoDescription = category
     ? `Explore ${category.shortName} wholesale suppliers in Yiwu ${catLocation} & Chinese sourcing hubs for ${country.name} (${country.ports}, ${country.seaTransitDays} sea transit). Check ${country.customsCompliance} requirements or message us on WhatsApp for sourcing assistance.`
