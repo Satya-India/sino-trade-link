@@ -1,7 +1,7 @@
 ---
 ---
 
-<!-- Global Direct Factory Quote & RFQ Lead Capture Modal Dialog -->
+<!-- Global Secondary Sourcing Inquiry (RFQ) Modal Dialog -->
 <dialog id="contact-unlock-modal" class="fixed inset-0 m-auto z-50 p-0 rounded-3xl bg-transparent backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm max-w-lg w-full shadow-2xl open:animate-in open:fade-in open:zoom-in-95">
   <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
     <!-- Top Header Banner -->
@@ -19,7 +19,7 @@
 
       <div class="flex items-center gap-2 text-xs font-bold text-blue-200 uppercase tracking-wider mb-1">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span>Request Factory Price &amp; Direct Sourcing Quote</span>
+        <span>Submit Sourcing Inquiry (RFQ)</span>
       </div>
       <h3 id="modal-supplier-name" class="text-lg font-black text-white leading-tight">
         Supplier Name
@@ -38,16 +38,16 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] uppercase font-bold text-slate-400 block">Supplier Liaison / Contact:</span>
-              <span id="gate-contact-person" class="text-sm font-bold text-slate-800">Factory Manager</span>
+              <span class="text-[10px] uppercase font-bold text-slate-400 block">Inquiry Handling:</span>
+              <span id="gate-contact-person" class="text-sm font-bold text-slate-800">SinoTradeLink Desk</span>
             </div>
             <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              SinoTradeLink Desk
+              Trade Facilitation Desk
             </span>
           </div>
           <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
-            Factory inquiries are reviewed and quoted by our China-based sourcing team (Yiwu, Shenzhen, Guangzhou, Ningbo &amp; nationwide) so you get true domestic RMB factory pricing without middleman markups.
+            Inquiries submitted here are received directly by SinoTradeLink&rsquo;s team for requirement qualification and merchant matching. Directory inclusion does not imply a commercial partnership or independent verification.
           </p>
         </div>
 
@@ -58,11 +58,11 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
             <h4 class="text-xs font-bold text-slate-900">
-              Send Quote Request to Sino Trade Link
+              Send Sourcing Inquiry to Sino Trade Link
             </h4>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed mb-3">
-            Enter your contact details and target quantity (even 1 piece). We will confirm live factory pricing, MOQ, and shipping options within 2–6 hours.
+            Prefer an email/RFQ form instead of WhatsApp? Share your target product, quantity, and contact details so our team can review your request.
           </p>
 
           <form id="gate-unlock-form" class="space-y-2.5">
@@ -146,17 +146,17 @@
               id="gate-submit-btn"
               class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
             >
-              <span>Request Factory Price &amp; Availability (Free) &rarr;</span>
+              <span>Submit Sourcing Inquiry (Free) &rarr;</span>
             </button>
 
             <a
               id="gate-direct-whatsapp-link"
-              href="https://wa.me/8613482725985?text=Hi%20SinoTradeLink%2C%20I%20would%20like%20a%20direct%20factory%20quote."
+              href="https://wa.me/8613482725985?text=Hi%20SinoTradeLink%2C%20I%20would%20like%20sourcing%20assistance."
               target="_blank"
               rel="noopener noreferrer"
               class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-center"
             >
-              <span>Or Message Us Directly on WhatsApp &rarr;</span>
+              <span>Or Inquire Directly on WhatsApp &rarr;</span>
             </a>
           </form>
 
@@ -170,15 +170,15 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-xs font-bold text-emerald-900">Quote Request Received &amp; Logged!</span>
+              <span class="text-xs font-bold text-emerald-900">Inquiry Received by SinoTradeLink!</span>
             </div>
             <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-              China Desk Assigned
+              Logged for Review
             </span>
           </div>
 
           <p class="text-xs text-emerald-900 leading-relaxed">
-            Our bilingual sourcing team has received your inquiry for <strong id="revealed-contact-person">this supplier</strong>. We verify factory stock, live RMB unit price, and shipping options anywhere in China before replying to you via WhatsApp &amp; email.
+            The SinoTradeLink desk has received your inquiry regarding <strong id="revealed-contact-person">this listing</strong>. Our team will review your commercial requirements and follow up via WhatsApp or email.
           </p>
 
           <a 
@@ -287,7 +287,7 @@
 
   function buildDeskWhatsappUrl(buyerName?: string, notes?: string): string {
     const parts = [
-      `Hi SinoTradeLink China Sourcing Desk, I want a direct factory price quote for "${currentSupplierName}" (${currentDistrict}${currentBooth ? `, Booth ${currentBooth}` : ''}).`
+      `Hi SinoTradeLink, I am inquiring about "${currentSupplierName}" (${currentDistrict}${currentBooth ? `, Booth ${currentBooth}` : ''}).`
     ];
     if (buyerName) parts.push(`Name: ${buyerName}`);
     if (notes) parts.push(`Notes: ${notes}`);
@@ -332,7 +332,7 @@
 
     currentShopId = btn.getAttribute('data-unlock-id') || '';
     currentSupplierName = btn.getAttribute('data-supplier-name') || 'Supplier';
-    currentContactPerson = btn.getAttribute('data-contact-person') || 'Factory Manager';
+    currentContactPerson = btn.getAttribute('data-contact-person') || 'SinoTradeLink Desk';
     currentDistrict = btn.getAttribute('data-district') || 'Listed Supplier';
     currentBooth = btn.getAttribute('data-booth') || '';
 
@@ -498,7 +498,7 @@
         heading.className = 'font-bold text-emerald-900';
         heading.textContent = '✅ Specifications Added!';
         const details = document.createElement('div');
-        details.textContent = `Our China sourcing desk will include these details in your quote${currentBooth ? ` for Booth ${currentBooth}` : ''}.`;
+        details.textContent = `SinoTradeLink received these additional specifications${currentBooth ? ` regarding Booth ${currentBooth}` : ''}.`;
         rfqFeedback.replaceChildren(heading, details);
         rfqForm.reset();
       } else {

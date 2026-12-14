@@ -20,42 +20,42 @@ interface SupplierCard {
 const HEADER_COPY: Record<string, { title: string; subtitle: string; notice: string }> = {
   en: {
     title: 'Sino Trade Link AI Sourcing Assistant',
-    subtitle: 'AI System (EU AI Act Art. 50) · 27,706+ Listed Suppliers',
+    subtitle: 'AI System (EU AI Act Art. 50) · Directory Discovery Reference',
     notice: 'You are interacting with an automated AI system. Outputs are informational estimates only.',
   },
   es: {
     title: 'Asistente de Compras con IA · Sino Trade Link',
-    subtitle: 'Sistema de IA (Art. 50 Ley de IA de la UE) · 27.706+ proveedores',
+    subtitle: 'Sistema de IA (Art. 50 Ley de IA de la UE) · Referencia del Directorio',
     notice: 'Está interactuando con un sistema de IA automatizado. Las respuestas son solo informativas.',
   },
   pt: {
     title: 'Assistente de Compras com IA · Sino Trade Link',
-    subtitle: 'Sistema de IA (Art. 50 AI Act da UE) · 27.706+ fornecedores',
+    subtitle: 'Sistema de IA (Art. 50 AI Act da UE) · Referência do Diretório',
     notice: 'Você está interagindo com um sistema de IA automatizado. As respostas são apenas informativas.',
   },
   fr: {
     title: 'Assistant Sourcing IA · Sino Trade Link',
-    subtitle: 'Système d’IA (Art. 50 AI Act UE) · 27 706+ fournisseurs',
+    subtitle: 'Système d’IA (Art. 50 AI Act UE) · Référence Annuaire',
     notice: 'Vous interagissez avec un système d’IA automatisé. Les réponses sont fournies à titre indicatif.',
   },
   de: {
     title: 'Sino Trade Link KI-Einkaufsassistent',
-    subtitle: 'KI-System (EU AI Act Art. 50) · 27.706+ Anbieter',
+    subtitle: 'KI-System (EU AI Act Art. 50) · Verzeichnis-Orientierung',
     notice: 'Sie interagieren mit einem automatisierten KI-System. Antworten dienen nur zur Orientierung.',
   },
   ar: {
     title: 'مساعد التوريد بالذكاء الاصطناعي · Sino Trade Link',
-    subtitle: 'نظام ذكاء اصطناعي (المادة 50 من قانون الذكاء الاصطناعي الأوروبي) · 27,706+ مورد',
+    subtitle: 'نظام ذكاء اصطناعي (المادة 50 من قانون الذكاء الاصطناعي الأوروبي) · مرجع الدليل',
     notice: 'أنت تتفاعل مع نظام ذكاء اصطناعي آلي. الردود استرشادية فقط ولا تُعد عرضاً ملزماً.',
   },
   ru: {
     title: 'ИИ-помощник по закупкам · Sino Trade Link',
-    subtitle: 'Система ИИ (ст. 50 EU AI Act) · 27 706+ поставщиков',
+    subtitle: 'Система ИИ (ст. 50 EU AI Act) · Справочный каталог',
     notice: 'Вы взаимодействуете с автоматизированной системой ИИ. Ответы носят справочный характер.',
   },
   it: {
     title: 'Assistente Acquisti IA · Sino Trade Link',
-    subtitle: 'Sistema di IA (Art. 50 AI Act UE) · 27.706+ fornitori',
+    subtitle: 'Sistema di IA (Art. 50 AI Act UE) · Riferimento Catalogo',
     notice: 'Stai interagendo con un sistema di IA automatizzato. Le risposte hanno scopo puramente informativo.',
   },
 };
@@ -72,14 +72,14 @@ const AI_REPLY_BADGE: Record<string, string> = {
 };
 
 const WELCOME: Record<string, string> = {
-  en: 'Hi! You are chatting with Sino Trade Link AI, an automated AI assistant. Tell me what product or supplier you need in China, and I can help you search our directory. AI responses are non-binding estimates.',
-  es: '¡Hola! Está conversando con Sino Trade Link IA, un asistente de inteligencia artificial. Puedo buscar entre 27.706 proveedores en Yiwu y China o preparar su solicitud. Las respuestas de IA son estimaciones no vinculantes.',
-  pt: 'Olá! Você está conversando com a IA da Sino Trade Link, um assistente de inteligência artificial. Posso pesquisar entre 27.706 fornecedores em Yiwu e China ou montar seu resumo. As respostas da IA são estimativas não vinculativas.',
-  fr: 'Bonjour ! Vous échangez avec Sino Trade Link IA, un assistant d’intelligence artificielle. Je peux rechercher parmi 27 706 fournisseurs à Yiwu et en Chine et préparer votre brief. Les réponses de l’IA sont des estimations non contractuelles.',
-  de: 'Hallo! Sie chatten mit Sino Trade Link KI, einem automatisierten KI-Assistenten. Ich suche für Sie in 27.706 gelisteten Anbietern in Yiwu & China und erstelle Ihren Anfrageentwurf. KI-Antworten sind unverbindliche Schätzungen.',
-  ar: 'مرحباً! أنت تتحدث الآن مع مساعد الذكاء الاصطناعي من Sino Trade Link. يمكنني البحث في دليل يضم 27,706 مورداً في إيوو والصين وتنظيم طلب التوريد. ردود الذكاء الاصطناعي تقديرات استرشادية غير ملزمة.',
-  ru: 'Здравствуйте! Вы общаетесь с ИИ-помощником Sino Trade Link. Помогу найти поставщиков среди 27 706 профилей Иу и фабрик Китая и подготовить запрос. Ответы ИИ являются ориентировочными и не являются офертой.',
-  it: 'Ciao! Stai chattando con Sino Trade Link IA, un assistente di intelligenza artificiale. Posso cercare tra 27.706 fornitori a Yiwu e in Cina o preparare la tua bozza. Le risposte dell’IA sono stime non vincolanti.',
+  en: 'Hi! You are chatting with Sino Trade Link AI, an automated AI assistant. Tell me what product or supplier you are looking for in China, and I can help search our market directory for reference or connect you with our Yiwu team. Directory inclusion does not imply a commercial partnership or independent verification, and AI outputs are non-binding estimates.',
+  es: '¡Hola! Está conversando con Sino Trade Link IA, un asistente de inteligencia artificial. Dígame qué producto busca en China y puedo buscar referencias en nuestro directorio o conectar con nuestro equipo en Yiwu. La inclusión en el directorio es solo referencial y las respuestas de IA son estimaciones no vinculantes.',
+  pt: 'Olá! Você está conversando com a IA da Sino Trade Link, um assistente de inteligência artificial. Diga qual produto procura na China e posso buscar referências no diretório ou ajudar a preparar seu resumo para nossa equipe em Yiwu. As listagens são apenas de referência e as respostas de IA são estimativas não vinculantes.',
+  fr: 'Bonjour ! Vous échangez avec Sino Trade Link IA, un assistant d’intelligence artificielle. Indiquez le produit recherché en Chine pour consulter des fiches de référence de l’annuaire et préparer votre demande pour notre équipe à Yiwu. L’inscription à l’annuaire est indicative et les réponses de l’IA sont des estimations non contractuelles.',
+  de: 'Hallo! Sie chatten mit Sino Trade Link KI, einem automatisierten KI-Assistenten. Nennen Sie mir das gesuchte Produkt für eine Referenzsuche im Marktverzeichnis oder die Vorbereitung Ihrer Anfrage an unser Team in Yiwu. Verzeichniseinträge dienen nur zur Orientierung und KI-Antworten sind unverbindliche Schätzungen.',
+  ar: 'مرحباً! أنت تتحدث الآن مع مساعد الذكاء الاصطناعي من Sino Trade Link. أخبرني بالمنتج الذي تبحث عنه في الصين للمساعدة في البحث في دليل السوق كمرجع وتجهيز طلبك لفريقنا في إيوو. القوائم للاستدلال فقط وردود الذكاء الاصطناعي تقديرات غير ملزمة.',
+  ru: 'Здравствуйте! Вы общаетесь с ИИ-помощником Sino Trade Link. Укажите интересующий товар для поиска справочных профилей в каталоге и подготовки запроса для нашей команды в Иу. Записи каталога носят справочный характер, а ответы ИИ не являются офертой.',
+  it: 'Ciao! Stai chattando con Sino Trade Link IA, un assistente di intelligenza artificiale. Dimmi quale prodotto cerchi in Cina per cercare riferimenti nel catalogo e preparare la tua richiesta per il nostro team di Yiwu. Le schede sono solo indicative e le risposte dell’IA sono stime non vincolanti.',
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -329,7 +329,7 @@ export function mountSinoChatPanel(
     if (!retry) addMessage(text, true);
     loading = true;
     sendBtn.disabled = true;
-    const statusPill = el('div', 'text-xs text-slate-500 px-1', 'Searching 27,706+ listed suppliers…');
+    const statusPill = el('div', 'text-xs text-slate-500 px-1', 'Searching supplier directory…');
     stream.append(statusPill);
     stream.scrollTop = stream.scrollHeight;
 

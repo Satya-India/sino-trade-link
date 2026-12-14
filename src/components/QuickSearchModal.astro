@@ -15,7 +15,7 @@
       <input 
         type="text" 
         id="spotlight-input"
-        placeholder="Quick search stalls, products, booths (e.g. 62159, Toys, Kitchen)..." 
+        placeholder="Search products, suppliers, booths (e.g. 62159, Toys, Kitchen)..." 
         class="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
         autocomplete="off"
       />
@@ -28,7 +28,7 @@
     <!-- Live Results Container -->
     <div id="spotlight-results" class="p-4 overflow-y-auto space-y-2 flex-1 divide-y divide-slate-100">
       <div class="text-center py-8 text-slate-400 text-xs">
-        <p>Type to search 27,706 listed suppliers in Yiwu.</p>
+        <p>Type to search products and suppliers in the Yiwu market directory.</p>
         <div class="flex items-center justify-center gap-1.5 mt-3">
           <span class="text-[11px] text-slate-400 font-semibold">Try:</span>
           <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Plush Toys</button>
@@ -119,7 +119,7 @@
     if (!cleanQ) {
       resultsContainer.innerHTML = `
         <div class="text-center py-8 text-slate-400 text-xs">
-          <p>Type to search 27,706 listed suppliers in Yiwu.</p>
+          <p>Type to search products and suppliers in the Yiwu market directory.</p>
           <div class="flex items-center justify-center gap-1.5 mt-3">
             <span class="text-[11px] text-slate-400 font-semibold">Try:</span>
             <button type="button" class="spotlight-suggest px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Plush Toys</button>
@@ -154,7 +154,7 @@
     if (matches.length === 0) {
       resultsContainer.innerHTML = `
         <div class="text-center py-8 text-slate-400 text-xs">
-          <p>No stalls found for "${escapeHtml(query)}".</p>
+          <p>No listings found for "${escapeHtml(query)}".</p>
           <p class="text-slate-500 mt-1">Try another category, booth number, or district name.</p>
         </div>
       `;
@@ -169,13 +169,12 @@
         <div class="min-w-0 pr-3">
           <div class="flex items-center gap-2 mb-0.5">
             <span class="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">${escapeHtml(item.name)}</span>
-            ${item.factory ? `<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200">Factory</span>` : ''}
           </div>
-          <p class="text-[11px] text-slate-500 truncate">${escapeHtml('Supplier catalog')}</p>
+          <p class="text-[11px] text-slate-500 truncate">${escapeHtml('Directory listing')}</p>
         </div>
         <div class="text-right shrink-0">
           <span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
-            Dist ${escapeHtml(item.district || '1')} • ${item.booth ? `Booth ${escapeHtml(item.booth)}` : 'Stall'}
+            Dist ${escapeHtml(item.district || '1')} • ${item.booth ? `Booth ${escapeHtml(item.booth)}` : 'Listing'}
           </span>
         </div>
       </a>

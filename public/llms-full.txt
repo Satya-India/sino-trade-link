@@ -1,18 +1,18 @@
 # Sino Trade Link (Full Specification)
 
-> China-wide B2B supplier discovery directory, wholesale market intelligence, and quotation desk operated by Longhongmaoyi Trading (龙鸿贸易).
+> International B2B trade facilitation and wholesale market discovery directory operated by Longhongmaoyi Trading (龙鸿贸易).
 
 - **Registered Business Entity:** Longhongmaoyi Trading (龙鸿贸易)
 - **Registered Office:** 711, Dingfu Plaza, Futian Street, Yiwu City, Zhejiang Province, China (`322000`)
-- **Physical Ground Team:** 5 staff members working in Yiwu, China
+- **Physical Ground Team:** Ground personnel in Yiwu, China assisting with market research, supplier visits, and inspections subject to availability and agreed arrangements
 - **Customer Support & Legal Contact:** `support@sinotradelink.com` (WhatsApp: `+86 134 8272 5985`)
 - **Operated Brands:** Sino Trade Link (`https://sinotradelink.com`) and Sino Trade AI (`https://sinotradelink.com/app`, `https://app.sinotradelink.com`)
 
-Sino Trade Link provides free-to-browse public access to 27,706 listed suppliers across Yiwu International Trade City (Futian Market Districts 1–5), Huangyuan Clothing Market, and the International Production Materials Market, along with 26 category hubs and 100 country import corridors. All listings are provided "AS-IS" without blanket verification. Dedicated supplier verification services (physical visits, business licence checks, factory/showroom inspections, sample verification, quality inspections, supplier background checks) are available strictly to qualified commercial buyers under agreed service terms.
+Sino Trade Link provides free-to-browse public market discovery access to 27,706 directory listings across Yiwu International Trade City (Futian Market Districts 1–5), Huangyuan Clothing Market, and the International Production Materials Market, along with 26 category hubs and 100 country import corridors. Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink. International buyers contact Sino Trade Link primarily via WhatsApp; administrators qualify buyer inquiries and facilitate introductions to suitable merchants, and optional Yiwu market research, supplier visits, or inspections are arranged subject to availability and agreed terms.
 
 ## Core Navigation & Credibility Pages
 
-- [Wholesale Market Directory](https://sinotradelink.com/directory): Search 27,706 listed suppliers free of charge and submit consent-logged quotation inquiries.
+- [Supplier Directory](https://sinotradelink.com/directory): Search products and suppliers across China market listings and submit secondary inquiries.
 - [About Longhongmaoyi Trading (龙鸿贸易)](https://sinotradelink.com/about): Entity disclosures, brand separation, fee clarity, and due diligence limitations.
 - [How Sino Trade Link Works](https://sinotradelink.com/how-it-works): Four-step buyer workflow and qualified-buyer verification terms.
 - [Contact & Yiwu Office](https://sinotradelink.com/contact): Direct business and verification inquiry intake (`support@sinotradelink.com`).

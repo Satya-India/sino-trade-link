@@ -30,7 +30,7 @@ const [allResult, factoryResult] = await Promise.all([
 const matchingCategories = CATEGORY_HUBS.filter((c) => c.district === district.districtId);
 const canonicalUrl = `https://sinotradelink.com/district/${district.slug}`;
 const seoTitle = `${district.headline} | Sino Trade Link`;
-const seoDescription = `Browse ${allResult.total.toLocaleString()} listed stalls and ${factoryResult.total.toLocaleString()} direct factory showrooms in ${district.name} (${district.chineseName}). Request RMB factory quotes, catalog details, and China-wide consolidation through our bilingual desk.`;
+const seoDescription = `Explore ${allResult.total.toLocaleString()} directory listings in ${district.name} (${district.chineseName}), including ${factoryResult.total.toLocaleString()} manufacturer-tagged entries. Reference booth coordinates and inquire on WhatsApp via Sino Trade Link.`;
 const seoKeywords = [
   `${district.name} suppliers`,
   `${district.name} wholesale directory`,
@@ -129,7 +129,7 @@ const districtJsonLd = {
               {district.chineseName}
             </span>
             <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs font-bold">
-              {allResult.total.toLocaleString()} Listed Suppliers &bull; {factoryResult.total.toLocaleString()} Direct Factory Listings
+              {allResult.total.toLocaleString()} Directory Listings
             </span>
           </div>
 
@@ -222,7 +222,7 @@ const districtJsonLd = {
             Featured Listed Suppliers in {district.name}
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Showing {allResult.suppliers.length} of {allResult.total.toLocaleString()} indexed booths. Open any profile to submit a direct factory quote inquiry.
+            Showing {allResult.suppliers.length} of {allResult.total.toLocaleString()} indexed listings. Directory inclusion is for reference only; inquire on WhatsApp for sourcing assistance.
           </p>
         </div>
         <a

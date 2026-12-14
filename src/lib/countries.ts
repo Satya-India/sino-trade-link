@@ -285,7 +285,7 @@ export const COUNTRIES: CountryCorridor[] = [
     airTransitDays: '4–6 Days Express / 8–11 Days Air Cargo',
     customsCompliance: 'Zona Libre de Colón (ZLC) DMX electronic movement declaration & ANA SIGA customs',
     buyerFocus: 'Colón Free Zone re-exporters, regional showroom wholesalers, and department store chains',
-    marketSummary: 'Power your Colón Free Zone (ZLC) regional re-export business with direct factory pricing from 27,706 Yiwu wholesale booths.',
+    marketSummary: 'Support your Colón Free Zone (ZLC) regional re-export sourcing with Yiwu wholesale market directory discovery and consolidation corridors.',
     corridorAdvantage: 'Direct main-line vessel calls from Ningbo to Balboa and Colón in 20–25 days with customized multi-language carton markings for regional re-export.'
   },
   {
@@ -1161,7 +1161,7 @@ export const COUNTRIES: CountryCorridor[] = [
     airTransitDays: '4–6 Days Express / 8–12 Days Air Cargo',
     customsCompliance: 'COSEC BESC Waiver, ASN Conformity Verification & GAINDE ORBUS Single Window',
     buyerFocus: 'Sandaga, Petersen & Touba wholesale merchants, hardware importers, and Sahel transit traders',
-    marketSummary: 'Senegal’s trading diaspora has deep roots in Yiwu—browse 27,706 listed suppliers and consolidate containers straight to Dakar.',
+    marketSummary: 'Senegal’s trading diaspora has deep roots in Yiwu—explore Yiwu supplier directory listings and container corridors to Dakar.',
     corridorAdvantage: 'BESC electronic waiver and ASN conformity preparation in Yiwu with high-cube container loading to Port of Dakar.'
   },
   {
@@ -1738,7 +1738,7 @@ export function getSmartCountrySeoMeta(
       `envío marítimo contenedor consolidado LCL FCL Ningbo a ${country.ports}`,
       `cómo importar de Yiwu China a ${country.name} paso a paso`
     ];
-    nativeSearchBanner = `Búsqueda Comercial LATAM (ES): Proveedores Mayoristas de Yiwu China para ${country.name} · Importación Directa sin Intermediarios · Consolidación a ${country.ports}`;
+    nativeSearchBanner = `Búsqueda Comercial LATAM (ES): Proveedores Mayoristas de Yiwu China para ${country.name} · Directorio de Proveedores · Consolidación a ${country.ports}`;
     importerChannels = `${country.buyerFocus}, vendedores de Mercado Libre / Falabella / Amazon, importadores mayoristas y cadenas de tiendas departamentales en ${country.name}`;
     freightAndCustomsEdge = `${country.corridorAdvantage} Nuestro equipo en Yiwu consolida pedidos de múltiples puestos de Futian en un solo embarque hacia ${country.ports}, verificando etiquetado en español, normas locales (${country.customsCompliance}) y certificados de origen para reducir aranceles.`;
   } else if (country.region === 'europe') {
@@ -1799,16 +1799,16 @@ export function getSmartCountrySeoMeta(
       `LCL FCL container shipping Ningbo to ${country.ports}`,
       `${country.customsCompliance} inspection Yiwu`
     ];
-    nativeSearchBanner = `Global Direct Sourcing Corridor (${country.code}): 27,706 Listed Suppliers · Sea & Air Consolidation to ${country.ports} · ${country.customsCompliance}`;
+    nativeSearchBanner = `Global Sourcing Corridor (${country.code}): Supplier Directory · Sea & Air Consolidation to ${country.ports} · ${country.customsCompliance}`;
   }
 
   const seoTitle = category
-    ? `Yiwu ${category.shortName} Wholesale Suppliers for ${country.name} (${country.flag}) — Direct Factory Prices & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`
-    : `Import from Yiwu China to ${country.name} (${country.flag}) — 27,706 Listed Suppliers, Direct Contacts & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`;
+    ? `Yiwu ${category.shortName} Wholesale Suppliers for ${country.name} (${country.flag}) — Sourcing & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`
+    : `Import from Yiwu China to ${country.name} (${country.flag}) — Wholesale Supplier Directory & Shipping to ${country.ports.split(',')[0]} | Sino Trade Link`;
 
   const seoDescription = category
-    ? `Source ${category.shortName} directly from Yiwu ${catLocation} & factories across China for ${country.name} (${country.ports}, ${country.seaTransitDays} sea transit). Verify ${country.customsCompliance} compliance, request managed factory quotes, quote Alibaba links, or discuss a supplier visit.`
-    : `Bypass 15–30% trading markups when importing from Yiwu to ${country.name} (${country.ports}). Browse 27,706 listed suppliers, verify ${country.customsCompliance} with a supplier visit, and discuss LCL/FCL shipping requirements.`;
+    ? `Explore ${category.shortName} wholesale suppliers in Yiwu ${catLocation} & Chinese sourcing hubs for ${country.name} (${country.ports}, ${country.seaTransitDays} sea transit). Check ${country.customsCompliance} requirements or message us on WhatsApp for sourcing assistance.`
+    : `Explore Yiwu wholesale suppliers and China sourcing corridors to ${country.name} (${country.ports}). Review ${country.customsCompliance} compliance notes, search directory listings for reference, and inquire on WhatsApp for trade facilitation.`;
 
   const baseKeywords = category
     ? [
@@ -1832,7 +1832,7 @@ export function getSmartCountrySeoMeta(
   const extraFaqs = [
     {
       name: `What are the top retail and wholesale buyer channels importing from Yiwu to ${country.name}?`,
-      text: `Active importers on the Yiwu–${country.name} corridor include ${importerChannels}. By sourcing directly from Futian Districts 1–5 and Huangyuan stalls, ${country.name} buyers eliminate 15%–30% trading company markups.`
+      text: `Active importers on the Yiwu–${country.name} corridor include ${importerChannels}. Comparing Yiwu Futian Districts 1–5 and Huangyuan directory listings helps ${country.name} buyers evaluate supplier options before placing orders.`
     },
     {
       name: `What is the most cost-effective freight and customs strategy from Yiwu to ${country.name} (${country.ports})?`,

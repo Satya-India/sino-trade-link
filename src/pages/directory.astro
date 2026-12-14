@@ -53,27 +53,27 @@ const activeDistrictName = activeDistrictObj && districtFilter ? activeDistrictO
 
 const pageTitleParts: string[] = [];
 if (searchQuery) {
-  pageTitleParts.push(`"${searchQuery.toUpperCase()}" Wholesale Suppliers & Factories`);
+  pageTitleParts.push(`"${searchQuery.toUpperCase()}" Wholesale Suppliers & Products`);
 } else if (districtFilter && activeDistrictObj) {
-  pageTitleParts.push(`Yiwu ${activeDistrictObj.name} Stalls & Factories`);
+  pageTitleParts.push(`Yiwu ${activeDistrictObj.name} Supplier Directory`);
 } else if (factoryFilter) {
-  pageTitleParts.push(`Yiwu Direct Factories Directory`);
+  pageTitleParts.push(`Yiwu Manufacturer-Tagged Directory`);
 } else {
-  pageTitleParts.push(`Yiwu Wholesale Market Directory — 27,706 Listed Stalls & Direct Factories`);
+  pageTitleParts.push(`Yiwu Wholesale Supplier Directory — Search Products & Suppliers`);
 }
 if (currentPage > 1) {
   pageTitleParts.push(`Page ${currentPage}`);
 }
 const seoTitle = `${pageTitleParts.join(' - ')} | Sino Trade Link`;
 
-const seoDescription = `Browse ${totalItems.toLocaleString()} listed suppliers${searchQuery ? ` for "${searchQuery}"` : ''} in ${activeDistrictName}. Request managed factory quotes, samples, and China-wide consolidation across Yiwu, Shenzhen, Guangzhou & Ningbo directly with our team.`;
+const seoDescription = `Search ${totalItems.toLocaleString()} directory listings${searchQuery ? ` for "${searchQuery}"` : ''} in ${activeDistrictName}. Directory entries are provided for market discovery and reference; message our team on WhatsApp for China sourcing assistance across Yiwu, Shenzhen, Guangzhou & Ningbo.`;
 
 const seoKeywords = [
-  searchQuery ? `${searchQuery} wholesale China, ${searchQuery} Yiwu factory, ${searchQuery} manufacturer China` : '',
+  searchQuery ? `${searchQuery} wholesale China, ${searchQuery} Yiwu supplier, ${searchQuery} manufacturer China` : '',
   districtFilter ? `Yiwu District ${districtFilter} suppliers, ${activeDistrictName} wholesale booths` : '',
   'Yiwu Futian market directory',
   'Yiwu wholesale market booth numbers',
-  'China direct factory sourcing quotes',
+  'China wholesale sourcing assistance',
   'China wholesale factory sourcing',
   'Yiwu Shenzhen Guangzhou wholesale sourcing'
 ].filter(Boolean).join(', ');
@@ -117,10 +117,10 @@ const directoryJsonLd = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-          {districtFilter && activeDistrictObj ? `Yiwu ${activeDistrictObj.name} Directory` : 'Yiwu Wholesale Market Stalls Directory'}
+          {districtFilter && activeDistrictObj ? `Yiwu ${activeDistrictObj.name} Directory` : 'Yiwu Wholesale Market Supplier Directory'}
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Search physical stalls, booths, and direct factories — request managed RMB factory quotes across Yiwu &amp; all China hubs directly from our team.
+          Search products, market stalls, and supplier listings for reference across Yiwu &amp; Chinese sourcing hubs — message our WhatsApp desk for trade facilitation and optional ground support.
         </p>
       </div>
 
@@ -162,7 +162,7 @@ const directoryJsonLd = {
               type="submit" 
               class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm"
             >
-              Filter Stalls
+              Search Products &amp; Suppliers
             </button>
           </div>
         </div>
@@ -178,7 +178,7 @@ const directoryJsonLd = {
               checked={factoryFilter}
               class="rounded border-slate-700 bg-slate-800 text-blue-600 focus:ring-0"
             />
-            <span class="font-medium">Direct Factories Only</span>
+            <span class="font-medium">Manufacturer-Tagged Listings <span class="text-slate-400 font-normal">(Catalog Tag — Unverified)</span></span>
           </label>
 
           <a href="/directory" id="dir-reset-link" class="text-blue-400 hover:text-blue-300 font-semibold underline ml-auto">
@@ -218,24 +218,27 @@ const directoryJsonLd = {
       <!-- Results Status Bar -->
       <div class="flex items-center justify-between pb-6 border-b border-slate-200 mb-6 text-xs text-slate-600">
         <div id="dir-status-text">
-          Showing <strong class="text-slate-900">{currentSuppliers.length ? offset + 1 : 0}–{currentSuppliers.length ? offset + currentSuppliers.length : 0}</strong> of <strong class="text-slate-900">{totalItems.toLocaleString()}</strong> listed suppliers
+          Showing <strong class="text-slate-900">{currentSuppliers.length ? offset + 1 : 0}–{currentSuppliers.length ? offset + currentSuppliers.length : 0}</strong> of <strong class="text-slate-900">{totalItems.toLocaleString()}</strong> directory listings
         </div>
         <div class="flex items-center gap-4">
           <div id="dir-live-badge" class="hidden text-xs font-semibold text-blue-600 items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
-            <span>Live Filter Active</span>
+            <span>Filter Active</span>
           </div>
           <div class="hidden sm:flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>China-Wide Factory Quotes via Desk</span>
+            <span>China Sourcing Assistance</span>
           </div>
         </div>
       </div>
 
-      <!-- Supplier visit contact -->
-      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-        <p class="text-xs text-slate-300">Visiting a supplier in China? Contact us for a stall visit.</p>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap">Contact us on WhatsApp</a>
+      <!-- Concise Directory Disclaimer + WhatsApp Bar -->
+      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1">
+          <p class="text-xs text-slate-200 font-medium">Need B2B sourcing coordination or Yiwu market assistance?</p>
+          <p class="text-[11px] text-slate-400">Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.</p>
+        </div>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">Inquire on WhatsApp</a>
       </div>
 
       <!-- Suppliers Grid Container -->
@@ -299,10 +302,10 @@ const directoryJsonLd = {
       <div class="pt-10 border-t border-slate-200">
         <div class="mb-6">
           <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
-            Direct Category Landing Pages
+            Category Discovery Hubs
           </span>
           <h2 class="text-xl font-black text-slate-900">
-            Browse Yiwu Wholesale Stalls by Specialized Sector ({CATEGORY_HUBS.length} Hubs)
+            Browse Yiwu Wholesale Listings by Sector ({CATEGORY_HUBS.length} Hubs)
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Each category hub includes supplier listings, typical MOQs, master carton CBM specs, and field engineer QC checklists.

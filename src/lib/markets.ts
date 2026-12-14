@@ -81,7 +81,7 @@ export const WHOLESALE_MARKETS: MarketDistrict[] = [
       { floor: 2, categories: ["Daily Necessities", "Gloves", "Hats & Caps"] },
       { floor: 3, categories: ["Shoes & Footwear", "Ribbons & Sewing Lace", "Ties"] },
       { floor: 4, categories: ["Underwear & Brassieres", "Belts & Suspenders", "Scarves & Shawls"] },
-      { floor: 5, categories: ["Tourism & Leisure Goods", "Direct Factory Showrooms"] }
+      { floor: 5, categories: ["Tourism & Leisure Goods", "Manufacturer Showrooms"] }
     ],
     heroImage: "/images/district-4.jpg",
     accentColor: "from-rose-600 to-pink-700"
@@ -308,7 +308,7 @@ export const SPECIALIZED_STREETS: SpecializedStreet[] = [
     chineseAddress: "义乌宗泽北路408号",
     tag: "Packaging & Gifts",
     products: "Custom corporate calendars, Lunar New Year couplets, red envelopes (Hongbao), and promotional paper gifts.",
-    insiderTip: "Direct factory storefronts from Wenzhou (Longgang) and Yiwu printing industrial parks."
+    insiderTip: "Printing & stationery showrooms connected to Wenzhou (Longgang) and Yiwu printing industrial parks."
   },
   {
     num: 11,
