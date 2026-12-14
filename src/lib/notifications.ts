@@ -78,13 +78,13 @@ export async function dispatchInquiryAlerts(payload: InquiryNotificationPayload,
 async function sendTelegramAlert(botToken: string, chatId: string, p: InquiryNotificationPayload): Promise<void> {
   try {
     const isUnlock = (p.serviceType || '').toLowerCase().includes('unlock');
-    const title = isUnlock ? '🔓 <b>NEW CONTACT UNLOCK ALERT</b> 🔓' : '🚨 <b>NEW WHOLESALE RFQ RECEIVED</b> 🚨';
+    const title = isUnlock ? '📋 <b>NEW LISTING SOURCING INQUIRY</b> 📋' : '🚨 <b>NEW INBOUND BUYER INQUIRY</b> 🚨';
     const text = `${title}
 
 👤 <b>Buyer:</b> ${escapeHtml(p.buyerName)}
 📧 <b>Email:</b> ${escapeHtml(p.buyerEmail)}
 ${p.buyerPhone ? `📱 <b>Phone / WA:</b> ${escapeHtml(p.buyerPhone)}\n` : ''}🌍 <b>Origin:</b> ${escapeHtml(p.buyerCountry || 'Global')}
-${p.targetBooth ? `🏬 <b>Target Stall:</b> Booth ${escapeHtml(p.targetBooth)}\n` : ''}💼 <b>Service:</b> ${escapeHtml(p.serviceType || 'General Sourcing')}
+${p.targetBooth ? `🏬 <b>Target Listing:</b> Booth ${escapeHtml(p.targetBooth)}\n` : ''}💼 <b>Service:</b> ${escapeHtml(p.serviceType || 'Trade Facilitation Inquiry')}
 
 📝 <b>Specifications:</b>
 <i>"${escapeHtml(p.message)}"</i>
@@ -140,7 +140,7 @@ async function sendResendEmail(apiKey: string, fromEmail: string, toEmail: strin
           </tr>
           ${p.targetBooth ? `
           <tr>
-            <td style="padding: 8px 0; color: #94a3b8;">Target Stall:</td>
+            <td style="padding: 8px 0; color: #94a3b8;">Target Listing:</td>
             <td style="padding: 8px 0; color: #fbbf24; font-weight: bold;">Booth ${escapeHtml(p.targetBooth)}</td>
           </tr>` : ''}
           <tr>
@@ -171,7 +171,7 @@ async function sendResendEmail(apiKey: string, fromEmail: string, toEmail: strin
       body: JSON.stringify({
         from: fromEmail.includes('<') ? fromEmail : `SinoTradeLink <${fromEmail}>`,
         to: [toEmail],
-        subject: `[New Lead] ${String(p.buyerName || '').replace(/[\r\n]+/g, ' ').slice(0, 80)} (${String(p.buyerCountry || 'Global').replace(/[\r\n]+/g, ' ').slice(0, 40)}) - ${p.targetBooth ? `Booth ${String(p.targetBooth).replace(/[\r\n]+/g, ' ').slice(0, 40)}` : 'Wholesale RFQ'}`,
+        subject: `[New Inquiry] ${String(p.buyerName || '').replace(/[\r\n]+/g, ' ').slice(0, 80)} (${String(p.buyerCountry || 'Global').replace(/[\r\n]+/g, ' ').slice(0, 40)}) - ${p.targetBooth ? `Listing ${String(p.targetBooth).replace(/[\r\n]+/g, ' ').slice(0, 40)}` : 'B2B Inquiry'}`,
         html
       })
     });

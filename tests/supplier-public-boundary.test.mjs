@@ -110,3 +110,17 @@ test('robots.txt allows approved AI search/retrieval/training crawlers while pro
   const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
   assert.match(middleware, /pathname\.endsWith\('\/'\)/);
 });
+
+test('Phase 2 legal policies keep personal WhatsApp, Draft Phase 3 notice, and non-partnership disclosures', () => {
+  const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
+  const terms = readFileSync(new URL('../src/pages/terms.astro', import.meta.url), 'utf8');
+  const refund = readFileSync(new URL('../src/pages/refund.astro', import.meta.url), 'utf8');
+  const takedown = readFileSync(new URL('../src/pages/takedown.astro', import.meta.url), 'utf8');
+  assert.match(privacy, /Draft Privacy Amendment.*Phase 3 Website-Wide WhatsApp Click Tracking/i);
+  assert.match(privacy, /NOT broadcast publicly/i);
+  assert.match(terms, /does NOT imply a commercial partnership/i);
+  assert.match(terms, /Manufacturer-Tagged/i);
+  assert.doesNotMatch(refund, /dead-contact coin refunds/i);
+  assert.match(takedown, /Listing Corrections, Removals/i);
+  assert.match(readFileSync(new URL('../src/components/WhatsAppWidget.astro', import.meta.url), 'utf8'), /8613482725985/);
+});

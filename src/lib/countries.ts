@@ -1788,7 +1788,7 @@ export function getSmartCountrySeoMeta(
       );
       nativeSearchBanner = `Import Bezpośredni Polska (PL/EN): Hurtownia i Producenci Yiwu Chiny · Pociąg Yiwu–Małaszewicze (14–18 Dni) & Port Gdańsk · Certyfikaty CE/REACH`;
     } else {
-      nativeSearchBanner = `Europe & UK Direct Sourcing Corridor: CE / REACH / RoHS / UKCA Compliance Checks · Sea Freight to ${country.ports} & Yiwu–Europe Express Block Train`;
+      nativeSearchBanner = `Europe & UK China Sourcing Corridor: CE / REACH / RoHS / UKCA Compliance Checks · Sea Freight to ${country.ports} & Yiwu–Europe Express Block Train`;
     }
     nativeTerms = euroExtra;
   } else {

@@ -20,43 +20,58 @@ const legal = await resolveLegalConfig(Astro.locals);
       </div>
 
       <section class="space-y-2">
-        <h2 class="text-base font-bold text-slate-900">1. Data Controller &amp; Contact Information</h2>
+        <h2 class="text-base font-bold text-slate-900">1. Data Controller &amp; Platform Scope</h2>
         <p>
-          Sino Trade Link (<code>sinotradelink.com</code>) and Sino Trade AI are operated by <strong>{legal.LEGAL_ENTITY_NAME}</strong>,
-          located at {legal.LEGAL_ADDRESS} (Postal Code: {legal.LEGAL_POSTAL}).
-          For privacy inquiries or data protection requests, contact <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a>.
+          <strong>{legal.LEGAL_ENTITY_NAME}</strong>, located at {legal.LEGAL_ADDRESS} (Postal Code: {legal.LEGAL_POSTAL}),
+          operates <strong>Sino Trade Link</strong> (<code>sinotradelink.com</code> — public B2B trade facilitation and wholesale market discovery website for international buyers)
+          and the separate <strong>Sino Trade AI</strong> workspace (<code>sinotradelink.com/app</code> and <code>app.sinotradelink.com</code> — administration portal and Chinese merchant sales workspace).
+          For privacy requests or data protection inquiries, email <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a>.
         </p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-bold text-slate-900">2. Information We Collect</h2>
+        <h2 class="text-base font-bold text-slate-900">2. Information Actually Collected &amp; Retained</h2>
         <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>Buyer &amp; Supplier Inquiries:</strong> Name, business email, country/region, optional phone/WhatsApp number, target booth/supplier reference, and sourcing specifications submitted through quote or supplier onboarding forms.</li>
-          <li><strong>Merchant Workspace Accounts:</strong> Company name, username, business telephone, physical business address, target trade corridors, and business categories.</li>
-          <li><strong>Consent &amp; Security Audit Records:</strong> Versioned consent records (<code>user_consents</code>) storing subject identifier, consent type, policy version, timestamp, one-way SHA-256 IP hash, and User-Agent. Raw client IP addresses are not stored in inquiry or consent records.</li>
+          <li><strong>Public Buyer Inquiries &amp; Supplier Applications:</strong> Full name, business email, country/region, optional phone/WhatsApp number, target listing reference, and sourcing details voluntarily submitted via inquiry or directory application forms (<code>/api/inquiry</code>, <code>/api/unlock-contact</code>).</li>
+          <li><strong>Public AI Sourcing Assistant &amp; Handover Clicks:</strong> Messages submitted to the optional AI sourcing assistant and first-party chatbot handover-button click events are processed through <code>chatbot.sinotradelink.com</code> with automated PII log redaction and a <strong>30-day automatic TTL purge</strong> (visitors can erase their active session directly inside the assistant interface). Website-wide WhatsApp link click tracking is <strong>not active</strong> at this time.</li>
+          <li><strong>Direct Personal WhatsApp Communications:</strong> When international buyers initiate contact via our personal WhatsApp channel (+86 134 8272 5985), message history is processed under WhatsApp&rsquo;s platform terms separately from automated directory logs and separately from merchant WhatsApp Cloud API accounts inside <code>/app</code>.</li>
+          <li><strong>Consent &amp; Abuse-Prevention Records:</strong> Versioned consent records (<code>user_consents</code>) storing subject identifier, consent type, policy version, timestamp, one-way SHA-256 hashed IP address, and truncated User-Agent, plus short-window server rate-limit counters. Raw IP addresses are not persisted in inquiry or consent records.</li>
+          <li><strong>Merchant Workspace Accounts (<code>/app</code>):</strong> Company name, username, telephone, business address, business categories, target trade corridors, and workspace activity as governed on <code>/app/privacy</code>.</li>
         </ul>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-bold text-slate-900">3. Cross-Border Data Transfer Disclosure (PIPL)</h2>
+        <h2 class="text-base font-bold text-slate-900">3. Third-Party Service Providers, Cross-Border Processing &amp; Contact-Sharing Safeguards</h2>
         <p>
-          To facilitate international B2B trade matchmaking between global buyers and Chinese suppliers/factories, inquiry details and business contact information may be processed across borders via Cloudflare global edge infrastructure, transactional email providers (Resend), and WhatsApp Business messaging channels. Under the Personal Information Protection Law of the People's Republic of China (PIPL), we disclose this cross-border processing and require your explicit affirmative consent prior to submission.
+          Sino Trade Link processes website requests and notifications through global infrastructure providers including <strong>Cloudflare</strong> (Workers, Pages, D1, KV, Workers AI) and <strong>Resend</strong> (transactional email alerts), alongside Telegram operations alerts for inbound inquiries. Under China&rsquo;s Personal Information Protection Law (PIPL) and applicable privacy standards, we disclose this cross-border processing and require explicit consent before public form submissions.
+        </p>
+        <p>
+          <strong>Buyer Contact-Sharing Safeguards:</strong> Inbound buyer inquiries are received by Sino Trade Link administrators for review and commercial qualification—they are NOT broadcast publicly to directory listings. Planned manual admin assignment of qualified inquiries to suitable registered Chinese merchants in <code>/app</code> is an upcoming workflow and is not automated across all merchants.
         </p>
       </section>
 
       <section class="space-y-2">
         <h2 class="text-base font-bold text-slate-900">4. AI-Assisted Features Disclosure</h2>
         <p>
-          Where AI tools are used inside Sino Trade AI or the public chat assistant, AI-generated summaries, drafts, and suggestions are clearly labeled and subject to human review. Automated responses do not execute binding commercial contracts.
+          Where the public AI assistant or workspace AI drafting tools are used, outputs are clearly labeled as automated AI assistance for informational guidance only. AI tools do not independently verify supplier credentials or execute binding contracts.
         </p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-bold text-slate-900">5. Data Retention, Account Deletion &amp; Public Erasure</h2>
+        <h2 class="text-base font-bold text-slate-900">5. Data Retention, Account Deletion &amp; Self-Service Erasure</h2>
         <p>
-          Public buyers and suppliers who submitted an inquiry or listing request can request immediate erasure of inquiry PII via our self-service tool on the <a href="/takedown" class="text-blue-700 underline">Takedown &amp; Privacy Erasure</a> page (<code>DELETE /api/privacy/erase</code>) or by emailing <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a>. Registered Sino Trade AI merchants can self-delete their accounts in My Profile (<code>DELETE /api/auth/me</code>), while anonymized legally required billing/wallet ledger entries are retained.
+          Public visitors and suppliers who submitted an inquiry or listing application may delete personal inquiry records and consent identifiers immediately on the <a href="/takedown" class="text-blue-700 underline">Takedown &amp; Privacy Erasure</a> page (<code>DELETE /api/privacy/erase</code>) or request assistance at <a href={`mailto:${legal.LEGAL_EMAIL}`} class="text-blue-700 underline">{legal.LEGAL_EMAIL}</a>. Registered <code>/app</code> merchants may delete their accounts in My Profile (<code>DELETE /api/auth/me</code>), excluding anonymized legally required financial ledger rows. Chatbot conversation records expire automatically after 30 days.
         </p>
       </section>
+
+      <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 space-y-1.5">
+        <p class="font-bold uppercase tracking-wider text-amber-900">
+          Draft Privacy Amendment — Phase 3 Website-Wide WhatsApp Click Tracking (Not Currently Active)
+        </p>
+        <p>
+          <em>For future review and activation only when Phase 3 tracking launches:</em> Upon owner approval and deployment of first-party WhatsApp CTA click measurement on <code>sinotradelink.com</code>, Sino Trade Link will record non-sensitive click events (origin page URL/slug, locale, timestamp, and hashed network metadata) to measure buyer acquisition performance without recording third-party WhatsApp chat contents. No website-wide WhatsApp click tracking is active under the current policy version.
+        </p>
+      </aside>
 
       <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold text-blue-700">
         <a href="/terms" class="hover:underline">Terms of Service &rarr;</a>

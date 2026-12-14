@@ -176,7 +176,7 @@ export function mountSinoChatPanel(
     mkLink('Directory', `${dirLocPrefix}/directory`, 'px-2 py-1 rounded-full bg-white border border-slate-200 font-semibold text-slate-800'),
     mkLink('Market Map', '/market-map', 'px-2 py-1 rounded-full bg-white border border-slate-200 font-semibold text-slate-700'),
     mkLink('OEM & Freight Guide', '/sourcing-guide', 'px-2 py-1 rounded-full bg-white border border-slate-200 font-semibold text-slate-700'),
-    mkLink('WhatsApp +86', 'https://wa.me/8613482725985', 'px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800', true, 'whatsapp'),
+    mkLink('Inquire on WhatsApp', 'https://wa.me/8613482725985', 'px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800', true, 'whatsapp'),
     mkLink('Email Desk', 'mailto:support@sinotradelink.com', 'px-2 py-1 rounded-full bg-white border border-slate-200 font-semibold text-slate-700', false, 'email')
   );
 
