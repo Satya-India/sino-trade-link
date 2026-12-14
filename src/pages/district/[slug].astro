@@ -107,37 +107,37 @@ const districtJsonLd = {
   jsonLd={districtJsonLd}
   activePage="directory"
 >
-  <section class="bg-slate-900 text-white py-12 border-b border-slate-800">
+  <section class="market-interior-hero py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-slate-300 mb-4">
-        <a href="/" class="hover:text-white">Home</a>
-        <span>/</span>
-        <a href="/directory" class="hover:text-white">Directory</a>
-        <span>/</span>
-        <a href="/market-map" class="hover:text-white">Market Map</a>
-        <span>/</span>
-        <span class="text-white">{district.name}</span>
+      <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs text-[#d7e0ec] mb-4">
+        <a href="/" class="inline-flex items-center min-h-9 hover:text-white">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/directory" class="inline-flex items-center min-h-9 hover:text-white">Directory</a>
+        <span aria-hidden="true">/</span>
+        <a href="/market-map" class="inline-flex items-center min-h-9 hover:text-white">Market Map</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#ffd26b] font-semibold">{district.name}</span>
       </nav>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/40 text-xs font-bold">
+            <span class="px-3 py-1 rounded-lg bg-[#e8dff7] text-[#4c316d] text-xs font-extrabold">
               {district.locationNote}
             </span>
-            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 text-xs font-mono">
+            <span class="px-3 py-1 rounded-lg bg-[#f7e7c9] text-[#503717] text-xs font-mono font-extrabold">
               {district.chineseName}
             </span>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs font-bold">
+            <span class="px-3 py-1 rounded-lg bg-[#d3e7e3] text-[#175349] text-xs font-extrabold">
               {allResult.total.toLocaleString()} Directory Listings
             </span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-            {district.headline}
+          <h1 class="text-2xl sm:text-4xl font-black text-[#fffdf5] tracking-tight leading-tight">
+            <span class="market-headline-gradient">{district.headline}</span>
           </h1>
 
-          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+          <p class="mt-3 text-sm sm:text-base text-[#e1e8f1] leading-relaxed max-w-3xl">
             {district.description}
           </p>
 
@@ -146,29 +146,29 @@ const districtJsonLd = {
               href={whatsappDistrictUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="whatsapp-action px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all"
+              class="whatsapp-action px-5 py-3 rounded-xl font-black text-xs shadow-lg transition-all"
             >
               WhatsApp Bilingual Sourcing Desk &rarr;
             </a>
             <a
               href="/directory"
-              class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-colors"
+              class="market-cta-secondary px-5 py-3 rounded-xl text-xs transition-colors"
             >
               Open Interactive Directory Search
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-4 bg-slate-950/70 border border-slate-800 rounded-3xl p-5 space-y-4">
+        <div class="lg:col-span-4 market-interior-panel rounded-3xl p-5 space-y-4">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block mb-1">District Floor Guide</span>
-            <p class="text-xs text-slate-300">{district.boothScale}</p>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd26b] block mb-1">District Floor Guide</span>
+            <p class="text-xs text-[#e1e8f1]">{district.boothScale}</p>
           </div>
           <div class="space-y-2">
             {district.floors.map((fl) => (
-              <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800 text-xs">
-                <span class="font-bold text-white">{fl.level}:</span>{' '}
-                <span class="text-slate-300">{fl.categories.join(', ')}</span>
+              <div class="bg-[#101b30] rounded-xl p-2.5 border border-[#2b3d5c] text-xs">
+                <span class="font-bold text-[#ffd26b]">{fl.level}:</span>{' '}
+                <span class="text-[#e1e8f1]">{fl.categories.join(', ')}</span>
               </div>
             ))}
           </div>
@@ -177,35 +177,35 @@ const districtJsonLd = {
     </div>
   </section>
 
-  <section class="py-10 bg-white border-b border-slate-200">
+  <section class="market-surface-champagne py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {matchingCategories.length > 0 && (
         <div>
-          <h2 class="text-lg font-black text-slate-900 mb-3">
+          <h2 class="text-lg font-black text-[#101b30] mb-3">
             Specialized Sector Hubs in {district.name}
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {matchingCategories.map((hub) => (
               <a
                 href={`/category/${hub.slug}`}
-                class="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-blue-50/70 hover:border-blue-300 transition-all group"
+                class="market-card market-accent-card p-4 rounded-2xl hover:border-[#101b30] transition-all group min-h-11"
               >
-                <span class="text-xs font-bold text-slate-900 group-hover:text-blue-700 block">{hub.shortName}</span>
-                <span class="text-[11px] text-slate-500 mt-1 block">{hub.floor} &bull; {hub.gateGuide}</span>
+                <span class="text-xs font-bold text-[#101b30] group-hover:underline block">{hub.shortName}</span>
+                <span class="text-[11px] text-slate-600 mt-1 block">{hub.floor} &bull; {hub.gateGuide}</span>
               </a>
             ))}
           </div>
         </div>
       )}
 
-      <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6">
-        <h2 class="text-base font-black text-slate-900 mb-3">
+      <div class="market-card rounded-3xl p-6">
+        <h2 class="text-base font-black text-[#101b30] mb-3">
           Buyer Procurement Checklist for {district.name}
         </h2>
         <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700 leading-relaxed">
           {district.buyerGuidance.map((item, idx) => (
-            <li class="bg-white rounded-2xl p-4 border border-slate-200">
-              <span class="font-black text-blue-600 block mb-1">Step {idx + 1}</span>
+            <li class="bg-[#fff9ed] rounded-2xl p-4 border border-[#dfd2bd]">
+              <span class="font-black text-blue-800 block mb-1">Step {idx + 1}</span>
               <span>{item}</span>
             </li>
           ))}
@@ -214,20 +214,20 @@ const districtJsonLd = {
     </div>
   </section>
 
-  <section class="py-12 bg-slate-50">
+  <section class="market-surface-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="text-xl sm:text-2xl font-black text-[#101b30]">
             Featured Listed Suppliers in {district.name}
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-600 mt-0.5">
             Showing {allResult.suppliers.length} of {allResult.total.toLocaleString()} indexed listings. Directory inclusion is for reference only; inquire on WhatsApp for sourcing assistance.
           </p>
         </div>
         <a
           href="/sourcing-guide"
-          class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-bold text-slate-800 transition-colors self-start"
+          class="inline-flex items-center min-h-11 px-4 py-2 rounded-xl bg-[#fffdf9] border border-[#dfd2bd] hover:border-[#101b30] text-xs font-bold text-[#101b30] transition-colors self-start"
         >
           Freight &amp; OEM Sourcing Playbook &rarr;
         </a>
@@ -239,33 +239,33 @@ const districtJsonLd = {
         ))}
       </div>
 
-      <div class="mt-14 pt-10 border-t border-slate-200">
-        <h2 class="text-lg font-black text-slate-900 mb-4">
+      <div class="mt-14 pt-10 border-t border-[#dfd2bd]">
+        <h2 class="text-lg font-black text-[#101b30] mb-4">
           Frequently Asked Questions: {district.name}
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
           {districtFaqs.map((item) => (
-            <div class="bg-white rounded-2xl border border-slate-200 p-5">
-              <h3 class="text-sm font-black text-slate-900 mb-2">{item.q}</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">{item.a}</p>
+            <div class="market-card rounded-2xl p-5">
+              <h3 class="text-sm font-black text-[#101b30] mb-2">{item.q}</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">{item.a}</p>
             </div>
           ))}
         </div>
 
-        <h2 class="text-lg font-black text-slate-900 mb-4">
+        <h2 class="text-lg font-black text-[#101b30] mb-4">
           Explore Other Yiwu Wholesale Market Districts
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {DISTRICT_HUBS.filter((d) => d.slug !== district.slug).map((other) => (
             <a
               href={`/district/${other.slug}`}
-              class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all flex items-center justify-between gap-3"
+              class="market-card p-4 rounded-2xl hover:border-[#101b30] hover:shadow-sm transition-all flex items-center justify-between gap-3 min-h-11"
             >
               <div>
-                <span class="text-xs font-bold text-slate-900 block">{other.name}</span>
-                <span class="text-[11px] text-slate-500">{other.primarySectors.slice(0, 3).join(', ')}</span>
+                <span class="text-xs font-bold text-[#101b30] block">{other.name}</span>
+                <span class="text-[11px] text-slate-600">{other.primarySectors.slice(0, 3).join(', ')}</span>
               </div>
-              <span class="text-xs font-bold text-blue-600 shrink-0">&rarr;</span>
+              <span class="text-xs font-bold text-blue-800 shrink-0">&rarr;</span>
             </a>
           ))}
         </div>

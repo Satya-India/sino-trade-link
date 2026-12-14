@@ -113,13 +113,18 @@ const directoryJsonLd = {
   activePage="directory"
 >
   <!-- Directory Header & Controls -->
-  <section class="bg-slate-900 text-white py-10 border-b border-slate-800">
+  <section class="market-interior-hero market-directory-hero py-10 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-          {districtFilter && activeDistrictObj ? `Yiwu ${activeDistrictObj.name} Directory` : 'Yiwu Wholesale Market Supplier Directory'}
+        <p class="market-kicker mb-2">China Wholesale Discovery · Market Directory</p>
+        <h1 class="text-2xl sm:text-4xl font-black text-[#fffdf5] tracking-tight">
+          {districtFilter && activeDistrictObj ? (
+            <>Yiwu <span class="market-headline-gradient">{activeDistrictObj.name}</span> Directory</>
+          ) : (
+            <>Yiwu Wholesale Market <span class="market-headline-gradient">Supplier Directory</span></>
+          )}
         </h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+        <p class="text-xs sm:text-sm text-[#e1e8f1] mt-2 leading-relaxed">
           Search products, market stalls, and supplier listings for reference across Yiwu &amp; Chinese sourcing hubs — message our WhatsApp desk for trade facilitation and optional ground support.
         </p>
       </div>
@@ -133,10 +138,11 @@ const directoryJsonLd = {
               type="text" 
               name="q" 
               id="dir-search-input"
+              aria-label="Search product, stall name, or booth number"
               value={searchQuery}
               maxlength={MAX_SUPPLIER_QUERY_LENGTH}
               placeholder="Search product, stall name, or booth number (e.g. Toys, 62159)..."
-              class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+              class="w-full min-h-11 pl-4 pr-4 py-2.5 rounded-xl bg-[#fffdf8] border border-[#dfd2bd] text-[#101b30] placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none"
               autocomplete="off"
             />
           </div>
@@ -146,7 +152,8 @@ const directoryJsonLd = {
             <select 
               name="district" 
               id="dir-district-select"
-              class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+              aria-label="Filter by wholesale market district"
+              class="w-full min-h-11 px-3 py-2.5 rounded-xl bg-[#fffdf8] border border-[#dfd2bd] text-[#101b30] text-xs sm:text-sm font-medium focus:outline-none"
             >
               {districts.map(d => (
                 <option value={d.id} selected={districtFilter === d.id}>
@@ -160,35 +167,35 @@ const directoryJsonLd = {
           <div class="sm:col-span-2">
             <button 
               type="submit" 
-              class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm"
+              class="market-cta-primary w-full py-2.5 px-3 text-xs sm:text-sm rounded-xl transition-colors shadow-sm cursor-pointer"
             >
-              Search Products &amp; Suppliers
+              Search Directory
             </button>
           </div>
         </div>
 
         <!-- Filter Tags / Quick Toggles -->
         <div class="flex items-center flex-wrap gap-4 text-xs pt-1">
-          <label class="flex items-center gap-2 cursor-pointer select-none text-slate-300 hover:text-white">
+          <label class="flex items-center gap-2 min-h-9 cursor-pointer select-none text-[#e1e8f1] hover:text-white">
             <input 
               type="checkbox" 
               name="factory" 
               id="dir-factory-check"
               value="true" 
               checked={factoryFilter}
-              class="rounded border-slate-700 bg-slate-800 text-blue-600 focus:ring-0"
+              class="h-4 w-4 rounded border-[#3c5074] bg-[#182841] text-[#ffd26b]"
             />
-            <span class="font-medium">Manufacturer-Tagged Listings <span class="text-slate-400 font-normal">(Catalog Tag — Unverified)</span></span>
+            <span class="font-medium">Manufacturer-Tagged Listings <span class="text-[#d7e0ec] font-normal">(Catalog Tag — Unverified)</span></span>
           </label>
 
-          <a href="/directory" id="dir-reset-link" class="text-blue-400 hover:text-blue-300 font-semibold underline ml-auto">
+          <a href="/directory" id="dir-reset-link" class="inline-flex items-center min-h-9 text-[#ffd26b] hover:text-white font-semibold underline ml-auto">
             Reset all filters
           </a>
         </div>
 
         <!-- Popular Category Quick Pills -->
-        <div class="flex items-center flex-wrap gap-2 pt-2 border-t border-slate-800">
-          <span class="text-[11px] uppercase font-bold text-slate-400">Trending Niches:</span>
+        <div class="flex items-center flex-wrap gap-2 pt-3 border-t border-[#263858]">
+          <span class="text-[11px] uppercase font-bold text-[#ffd26b]">Trending Niches:</span>
           {[
             { label: 'Plush & Toys', q: 'toy' },
             { label: 'Hardware & Tools', q: 'hardware' },
@@ -202,7 +209,7 @@ const directoryJsonLd = {
             <button 
               type="button"
               data-q={cat.q}
-              class="dir-niche-pill px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 hover:border-slate-500 transition-colors cursor-pointer"
+              class="dir-niche-pill min-h-9 px-3 py-1.5 rounded-lg bg-[#182841] hover:bg-[#223656] text-[#e1e8f1] text-xs font-medium border border-[#3c5074] transition-colors cursor-pointer"
             >
               {cat.label}
             </button>
@@ -213,32 +220,32 @@ const directoryJsonLd = {
   </section>
 
   <!-- Results Content Area -->
-  <section class="py-10 bg-slate-50 min-h-screen">
+  <section class="market-surface-ivory py-10 min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Results Status Bar -->
-      <div class="flex items-center justify-between pb-6 border-b border-slate-200 mb-6 text-xs text-slate-600">
+      <div class="flex items-center justify-between pb-6 border-b border-[#dfd2bd] mb-6 text-xs text-slate-700">
         <div id="dir-status-text">
           Showing <strong class="text-slate-900">{currentSuppliers.length ? offset + 1 : 0}–{currentSuppliers.length ? offset + currentSuppliers.length : 0}</strong> of <strong class="text-slate-900">{totalItems.toLocaleString()}</strong> directory listings
         </div>
         <div class="flex items-center gap-4">
-          <div id="dir-live-badge" class="hidden text-xs font-semibold text-blue-600 items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+          <div id="dir-live-badge" class="hidden text-xs font-semibold text-blue-700 items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-blue-700 animate-ping"></span>
             <span>Filter Active</span>
           </div>
           <div class="hidden sm:flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
             <span>China Sourcing Assistance</span>
           </div>
         </div>
       </div>
 
       <!-- Concise Directory Disclaimer + WhatsApp Bar -->
-      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+      <div class="market-interior-panel mb-6 p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
         <div class="space-y-1">
-          <p class="text-xs text-slate-200 font-medium">Need B2B sourcing coordination or Yiwu market assistance?</p>
-          <p class="text-[11px] text-slate-400">Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.</p>
+          <p class="text-xs text-white font-semibold">Need B2B sourcing coordination or Yiwu market assistance?</p>
+          <p class="text-[11px] text-[#d7e0ec]">Directory listings are provided for market discovery and reference. Inclusion does not imply a commercial partnership, endorsement or independent verification by SinoTradeLink.</p>
         </div>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="whatsapp-action px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">Inquire on WhatsApp</a>
+        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="whatsapp-action px-4 py-2 rounded-xl font-bold text-xs text-center transition shadow-sm whitespace-nowrap shrink-0">Inquire on WhatsApp</a>
       </div>
 
       <!-- Suppliers Grid Container -->
@@ -249,38 +256,38 @@ const directoryJsonLd = {
       </div>
 
       <!-- Empty State -->
-      <div id="dir-empty-state" hidden={currentSuppliers.length > 0} class="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8">
-        <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400 mb-4">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div id="dir-empty-state" hidden={currentSuppliers.length > 0} class="market-card text-center py-20 rounded-3xl p-8">
+        <div class="w-16 h-16 rounded-2xl bg-[#f7e7c9] flex items-center justify-center mx-auto text-[#503717] mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <h3 class="text-lg font-bold text-slate-900">No matching market stalls found</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+        <p class="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
           Try adjusting your search keyword or clearing the district filter to view all listed stalls.
         </p>
-        <a href="/directory" id="dir-clear-empty-btn" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-colors">
+        <a href="/directory" id="dir-clear-empty-btn" class="inline-flex items-center min-h-11 mt-4 px-5 py-2.5 bg-[#101b30] hover:bg-[#182841] text-white rounded-xl text-xs font-bold transition-colors">
           Clear Filters
         </a>
       </div>
 
       <!-- Pagination Navigation Container -->
       <nav id="dir-pagination" aria-label="Supplier directory pages" class="mt-12 flex items-center justify-center gap-2">
-        {currentPage > 1 && <a href={pageLink(currentPage - 1)} class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Previous page</a>}
-        <span class="px-4 py-2 text-xs font-medium text-slate-600">Page {currentPage} of {lastPage}</span>
-        {currentPage < lastPage && <a href={pageLink(currentPage + 1)} class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Next page</a>}
+        {currentPage > 1 && <a href={pageLink(currentPage - 1)} class="inline-flex items-center min-h-11 px-4 py-2 rounded-xl bg-[#fffdf9] border border-[#dfd2bd] text-[#101b30] text-xs font-bold hover:bg-[#f7e7c9]">Previous page</a>}
+        <span class="px-4 py-2 text-xs font-medium text-slate-700">Page {currentPage} of {lastPage}</span>
+        {currentPage < lastPage && <a href={pageLink(currentPage + 1)} class="inline-flex items-center min-h-11 px-4 py-2 rounded-xl bg-[#101b30] hover:bg-[#182841] text-white text-xs font-bold">Next page</a>}
       </nav>
 
       <!-- 7 Indexable Yiwu Market District Hubs -->
-      <div class="mt-16 pt-12 border-t border-slate-200">
+      <div class="mt-16 pt-12 border-t border-[#dfd2bd]">
         <div class="mb-6">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#175349] block mb-1">
             Yiwu Market District Hubs
           </span>
-          <h2 class="text-xl font-black text-slate-900">
+          <h2 class="text-xl font-black text-[#101b30]">
             Browse Suppliers by Wholesale Market Building (7 Districts)
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-600 mt-0.5">
             Explore dedicated district directories for Futian Trade City Districts 1–5, Huangyuan Clothing Market, and Production Materials Market.
           </p>
         </div>
@@ -289,25 +296,25 @@ const directoryJsonLd = {
           {DISTRICT_HUBS.map(dist => (
             <a
               href={`/district/${dist.slug}`}
-              class="p-4 rounded-2xl border border-slate-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition-all flex flex-col justify-between group"
+              class="market-card market-accent-card p-4 rounded-2xl hover:border-[#101b30] transition-all flex flex-col justify-between group min-h-11"
             >
-              <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-700 line-clamp-1">{dist.name}</span>
-              <span class="text-[10px] text-slate-500 mt-1 line-clamp-1">{dist.primarySectors.slice(0, 3).join(', ')}</span>
+              <span class="text-xs font-bold text-[#101b30] group-hover:underline line-clamp-1">{dist.name}</span>
+              <span class="text-[11px] text-slate-600 mt-1 line-clamp-1">{dist.primarySectors.slice(0, 3).join(', ')}</span>
             </a>
           ))}
         </div>
       </div>
 
       <!-- Dedicated SEO Category Hubs Grid -->
-      <div class="pt-10 border-t border-slate-200">
+      <div class="pt-10 border-t border-[#dfd2bd]">
         <div class="mb-6">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800 block mb-1">
             Category Discovery Hubs
           </span>
-          <h2 class="text-xl font-black text-slate-900">
+          <h2 class="text-xl font-black text-[#101b30]">
             Browse Yiwu Wholesale Listings by Sector ({CATEGORY_HUBS.length} Hubs)
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-600 mt-0.5">
             Each category hub includes supplier listings, typical MOQs, master carton CBM specs, and field engineer QC checklists.
           </p>
         </div>
@@ -316,10 +323,10 @@ const directoryJsonLd = {
           {CATEGORY_HUBS.map(hub => (
             <a
               href={`/category/${hub.slug}`}
-              class="p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-blue-50/60 hover:border-blue-300 transition-all flex flex-col justify-between group"
+              class="market-card p-3.5 rounded-2xl hover:bg-[#fbf1df] hover:border-[#101b30] transition-all flex flex-col justify-between group min-h-11"
             >
-              <span class="text-xs font-bold text-slate-800 group-hover:text-blue-600 line-clamp-1">{hub.shortName}</span>
-              <span class="text-[10px] text-slate-400 mt-1">{hub.districtLabel} &bull; {hub.floor}</span>
+              <span class="text-xs font-bold text-[#101b30] group-hover:underline line-clamp-1">{hub.shortName}</span>
+              <span class="text-[11px] text-slate-600 mt-1">{hub.districtLabel} &bull; {hub.floor}</span>
             </a>
           ))}
         </div>

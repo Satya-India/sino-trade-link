@@ -31,7 +31,7 @@ function getSwitchUrl(targetCode: string): string {
 }
 ---
 
-<header class="market-navbar sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+<header class="market-navbar sticky top-0 z-50 border-b border-[#2b3d5c] text-white">
   <!-- Top ticker banner -->
   <div class="market-navbar-banner text-white text-xs py-1.5 px-4 font-medium text-center flex items-center justify-center gap-2">
     <span class="inline-block w-2 h-2 rounded-full bg-amber-300"></span>
@@ -41,35 +41,35 @@ function getSwitchUrl(targetCode: string): string {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Sino Trade Link -->
-      <a href={homeHref} class="flex items-center gap-3 group shrink-0">
+      <a href={homeHref} class="flex items-center gap-3 group shrink-0 min-h-11 rounded-lg">
         <img src="/brand/logo-dark.svg" width="44" height="44" alt="" aria-hidden="true" class="shrink-0" />
         <div>
           <span class="text-lg font-black tracking-tight text-white flex items-center">
             Sino Trade Link
           </span>
-          <span class="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-slate-400 -mt-1">
+          <span class="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-[#d7e0ec] -mt-1">
             China Sourcing &amp; Market Intelligence
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1">
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
         <a 
           href={`${localePrefix}/directory`} 
-          class={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activePage === 'directory' ? 'text-white bg-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'}`}
+          class={`min-h-11 inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activePage === 'directory' ? 'text-[#101b30] bg-[#ffd26b] font-bold' : 'text-[#e1e8f1] hover:text-white hover:bg-[#182841]'}`}
         >
           {ui.nav.directory}
         </a>
         <a 
           href="/market-map" 
-          class={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activePage === 'map' ? 'text-white bg-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'}`}
+          class={`min-h-11 inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${activePage === 'map' ? 'text-[#101b30] bg-[#ffd26b] font-bold' : 'text-[#e1e8f1] hover:text-white hover:bg-[#182841]'}`}
         >
           {ui.nav.marketMap}
         </a>
         <a 
           href="/sourcing-guide" 
-          class={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap ${activePage === 'guide' ? 'text-white bg-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'}`}
+          class={`min-h-11 inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold transition-colors gap-1.5 whitespace-nowrap ${activePage === 'guide' ? 'text-[#101b30] bg-[#ffd26b] font-bold' : 'text-[#e1e8f1] hover:text-white hover:bg-[#182841]'}`}
         >
           <span>{ui.nav.sourcingGuide}</span>
         </a>
@@ -84,21 +84,22 @@ function getSwitchUrl(targetCode: string): string {
             id="lang-switcher-btn"
             aria-expanded="false"
             aria-haspopup="true"
-            class="min-h-11 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white bg-slate-800/90 hover:bg-slate-800 border border-slate-700 transition-colors cursor-pointer"
+            aria-controls="lang-switcher-menu"
+            class="min-h-11 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold text-[#e1e8f1] hover:text-white bg-[#182841] hover:bg-[#223656] border border-[#3c5074] transition-colors cursor-pointer"
             title="Switch Language / Cambiar Idioma / Mudar Idioma"
           >
             <span>{currentLocale.flag}</span>
             <span class="uppercase">{currentLocale.code}</span>
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#d7e0ec]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
 
           <div
             id="lang-switcher-menu"
-            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl py-2 z-50 divide-y divide-slate-800"
+            class="hidden absolute end-0 mt-2 w-64 rounded-2xl bg-[#101b30] border border-[#3c5074] shadow-2xl py-2 z-50 divide-y divide-[#263858]"
           >
-            <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ffd26b]">
               🌐 Select Global Language (8)
             </div>
             <div class="py-1 max-h-80 overflow-y-auto">
@@ -107,20 +108,21 @@ function getSwitchUrl(targetCode: string): string {
                 return (
                   <a
                     href={getSwitchUrl(loc.code)}
-                    class={`flex items-center justify-between px-3.5 py-2 text-xs transition-colors ${
+                    aria-current={isCurrent ? 'page' : undefined}
+                    class={`min-h-11 flex items-center justify-between px-3.5 py-2 text-xs transition-colors ${
                       isCurrent
-                        ? 'bg-blue-600/20 text-blue-300 font-bold'
-                        : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+                        ? 'bg-[#ffd26b]/15 text-[#ffd26b] font-bold'
+                        : 'text-[#e1e8f1] hover:bg-[#182841] hover:text-white'
                     }`}
                   >
                     <div class="flex items-center gap-2.5">
                       <span class="text-base leading-none">{loc.flag}</span>
                       <div>
                         <span class="block font-bold leading-tight">{loc.nativeName}</span>
-                        <span class="block text-[10px] text-slate-400">{loc.regionLabel}</span>
+                        <span class="block text-[10px] text-[#cbd5e1]">{loc.regionLabel}</span>
                       </div>
                     </div>
-                    <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                    <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#182841] text-[#e1e8f1] border border-[#3c5074]">
                       {loc.code}
                     </span>
                   </a>
@@ -132,23 +134,24 @@ function getSwitchUrl(targetCode: string): string {
 
         <button 
           type="button"
-          class="open-search-modal-btn hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 transition-colors border border-slate-700 cursor-pointer"
+          aria-label={ui.nav.browseStalls}
+          class="open-search-modal-btn hidden sm:inline-flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-[#e1e8f1] hover:text-white bg-[#182841] hover:bg-[#223656] transition-colors border border-[#3c5074] cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-[#ffd26b]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <span class="hidden xl:inline">{ui.nav.browseStalls}</span>
-          <kbd class="font-mono text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">⌘K</kbd>
+          <kbd class="font-mono text-[10px] text-[#ffd26b] bg-[#101b30] px-1.5 py-0.5 rounded border border-[#3c5074]">⌘K</kbd>
         </button>
       </div>
     </div>
 
     <!-- Mobile Quick Links Bar -->
-    <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-800/80 text-[11px] font-semibold no-scrollbar">
-      <a href={`${localePrefix}/directory`} class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 whitespace-nowrap shrink-0">{ui.nav.directory}</a>
-      <a href="/sourcing-guide" class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 whitespace-nowrap shrink-0">{ui.nav.sourcingGuide}</a>
-      <a href="/market-map" class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 whitespace-nowrap shrink-0">{ui.nav.marketMap}</a>
-    </div>
+    <nav aria-label="Mobile quick links" class="flex lg:hidden items-center gap-2 overflow-x-auto py-2 border-t border-[#263858] text-xs font-semibold no-scrollbar">
+      <a href={`${localePrefix}/directory`} class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-lg bg-[#182841] text-[#e1e8f1] hover:text-white whitespace-nowrap shrink-0">{ui.nav.directory}</a>
+      <a href="/sourcing-guide" class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-lg bg-[#182841] text-[#e1e8f1] hover:text-white whitespace-nowrap shrink-0">{ui.nav.sourcingGuide}</a>
+      <a href="/market-map" class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-lg bg-[#182841] text-[#e1e8f1] hover:text-white whitespace-nowrap shrink-0">{ui.nav.marketMap}</a>
+    </nav>
   </div>
 
   <script is:inline>
@@ -159,22 +162,97 @@ function getSwitchUrl(targetCode: string): string {
 
       if (!btn || !menu || !container) return;
 
+      function getMenuLinks() {
+        return Array.prototype.slice.call(menu.querySelectorAll('a'));
+      }
+
+      function isOpen() {
+        return !menu.classList.contains('hidden');
+      }
+
+      function openMenu(focusTarget) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (focusTarget === 'first') {
+          var links = getMenuLinks();
+          if (links.length) links[0].focus();
+        } else if (focusTarget === 'last') {
+          var list = getMenuLinks();
+          if (list.length) list[list.length - 1].focus();
+        }
+      }
+
+      function closeMenu(restoreFocus) {
+        if (!isOpen()) return;
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) btn.focus();
+      }
+
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
-        var isHidden = menu.classList.contains('hidden');
-        if (isHidden) {
-          menu.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
+        if (isOpen()) {
+          closeMenu(false);
         } else {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
+          openMenu(e.detail === 0 ? 'first' : null);
+        }
+      });
+
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          openMenu('first');
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          openMenu('last');
+        } else if (e.key === 'Escape' && isOpen()) {
+          e.preventDefault();
+          closeMenu(true);
+        }
+      });
+
+      menu.addEventListener('keydown', function (e) {
+        var links = getMenuLinks();
+        var idx = links.indexOf(document.activeElement);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeMenu(true);
+        } else if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          links[(idx + 1) % links.length].focus();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          links[(idx - 1 + links.length) % links.length].focus();
+        } else if (e.key === 'Home' && links.length) {
+          e.preventDefault();
+          links[0].focus();
+        } else if (e.key === 'End' && links.length) {
+          e.preventDefault();
+          links[links.length - 1].focus();
+        }
+      });
+
+      container.addEventListener('focusout', function (e) {
+        if (!isOpen()) return;
+        if (e.relatedTarget && container.contains(e.relatedTarget)) return;
+        setTimeout(function () {
+          if (!container.contains(document.activeElement)) {
+            closeMenu(false);
+          }
+        }, 0);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) {
+          e.preventDefault();
+          closeMenu(true);
         }
       });
 
       document.addEventListener('click', function (e) {
         if (!container.contains(e.target)) {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu(false);
         }
       });
     })();

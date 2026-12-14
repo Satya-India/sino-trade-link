@@ -33,7 +33,8 @@ const {
       </div>
       <button
         id="close-wa-popover"
-        class="absolute top-3.5 right-3.5 text-emerald-200 hover:text-white p-1 rounded-lg text-lg leading-none cursor-pointer"
+        type="button"
+        class="absolute top-2.5 right-2.5 min-w-9 min-h-9 grid place-items-center text-emerald-100 hover:text-white rounded-lg text-lg leading-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffcf61]"
         aria-label="Close chat"
       >
         &times;
@@ -101,7 +102,7 @@ const {
         <span>Open WhatsApp Chat</span>
       </button>
 
-      <p class="text-[10px] text-center text-slate-500">
+      <p class="text-[10px] text-center text-slate-600">
         Direct link to official sourcing desk · Instant connection
       </p>
 
@@ -146,22 +147,40 @@ const {
   const customMsg = document.getElementById('wa-custom-msg');
   const chips = document.querySelectorAll('.wa-topic-chip');
 
-  // Detect context if on a supplier profile
+  // Detect context if on a supplier profile (syncs cleanly without overwriting manual edits)
   const path = window.location.pathname;
-  if (path.includes('/supplier/')) {
-    const boothEl = document.querySelector('[data-booth]');
+  let userEditedMsg = false;
+
+  customMsg?.addEventListener('input', () => {
+    userEditedMsg = true;
+  });
+
+  function syncContextualMessage() {
+    if (userEditedMsg || !path.includes('/supplier/')) return;
+    const profileEl = document.querySelector('[data-supplier-profile]');
+    const attrName = profileEl?.getAttribute('data-supplier-name')?.trim() || '';
+    const attrBooth = profileEl?.getAttribute('data-supplier-booth')?.trim() || '';
+    const unlockBtn = document.querySelector('.unlock-contact-btn[data-supplier-name]');
     const supplierEl = document.querySelector('h1');
-    const boothNo = boothEl ? boothEl.innerText.trim() : '';
-    const supplierName = supplierEl ? supplierEl.innerText.trim() : '';
-    
-    if (customMsg) {
-      customMsg.value = `Hi SinoTradeLink, I am viewing stall "${supplierName}" ${boothNo ? `(Booth: ${boothNo})` : ''} on your directory and would like quotation/contact assistance.`;
+    const fallbackName = unlockBtn?.getAttribute('data-supplier-name')?.trim() || supplierEl?.textContent?.trim() || '';
+    const fallbackBooth = unlockBtn?.getAttribute('data-booth')?.trim() || '';
+
+    const supplierName = attrName || fallbackName;
+    const boothNo = attrName ? attrBooth : fallbackBooth;
+
+    if (customMsg && supplierName) {
+      customMsg.value = boothNo
+        ? `Hi SinoTradeLink, I am viewing stall "${supplierName}" (Booth: ${boothNo}) on your directory and would like quotation/contact assistance.`
+        : `Hi SinoTradeLink, I am viewing stall "${supplierName}" on your directory and would like quotation/contact assistance.`;
     }
   }
+
+  syncContextualMessage();
 
   let lastTrigger = triggerBtn;
 
   function setPopover(expanded, restoreFocus = false) {
+    if (expanded) syncContextualMessage();
     popover.classList.toggle('hidden', !expanded);
     triggerBtn?.setAttribute('aria-expanded', String(expanded));
     greetingPill?.setAttribute('aria-expanded', String(expanded));
@@ -181,11 +200,17 @@ const {
   popover?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setPopover(false, true);
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && popover && !popover.classList.contains('hidden')) {
+      setPopover(false, true);
+    }
+  });
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
       const msg = chip.getAttribute('data-msg');
       if (msg && customMsg) {
+        userEditedMsg = true;
         customMsg.value = msg;
       }
       chips.forEach(c => c.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-700'));

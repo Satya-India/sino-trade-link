@@ -116,16 +116,16 @@ const tipsByDistrict: Record<string, string[]> = {
   activePage="map"
 >
   <!-- Hero Section -->
-  <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+  <section class="market-interior-hero py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-bold mb-4">
+      <div class="market-kicker mb-4">
         <span>Physical Market Navigation • 6.4M m² Total Trade Area</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-4xl mx-auto">
-        Yiwu Wholesale Market <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">Floor Map & Street Directory</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#fffdf5] max-w-4xl mx-auto">
+        Yiwu Wholesale Market <span class="market-headline-gradient">Floor Map &amp; Street Directory</span>
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
-        Spanning 6.4 million square meters, 75,000+ booths, 5 specialized niche complexes, and 14 surrounding stock-lot & raw-material streets, spending 3 minutes per booth in Yiwu would take over 3 months. Use our listed booth coordinates and Chinese taxi cards to navigate directly to the source.
+      <p class="mt-4 text-sm sm:text-base text-[#e1e8f1] max-w-3xl mx-auto leading-relaxed">
+        Spanning 6.4 million square meters, 75,000+ booths, 5 specialized niche complexes, and 14 surrounding stock-lot &amp; raw-material streets, spending 3 minutes per booth in Yiwu would take over 3 months. Use our listed booth coordinates and Chinese taxi cards to navigate directly to the source.
       </p>
 
       <!-- Quick Market Jump Pills -->
@@ -133,26 +133,26 @@ const tipsByDistrict: Record<string, string[]> = {
         {WHOLESALE_MARKETS.map(m => (
           <a 
             href={`#${m.id}`}
-            class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 hover:border-slate-500 transition-all shadow-sm"
+            class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-[#182841] hover:bg-[#223656] text-xs font-bold text-[#e1e8f1] border border-[#3c5074] transition-all shadow-sm"
           >
             {m.name}
           </a>
         ))}
         <a 
           href="#niche-markets"
-          class="px-3.5 py-1.5 rounded-full bg-indigo-950/80 hover:bg-indigo-900 text-xs font-bold text-indigo-300 border border-indigo-700/60 transition-all shadow-sm"
+          class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-[#e8dff7] hover:bg-[#dcd0f3] text-xs font-extrabold text-[#4c316d] transition-all shadow-sm"
         >
           + 4 Niche Markets (Machinery, Furniture, Timber)
         </a>
         <a 
           href="#specialized-streets"
-          class="px-3.5 py-1.5 rounded-full bg-amber-950/80 hover:bg-amber-900 text-xs font-bold text-amber-300 border border-amber-700/60 transition-all shadow-sm"
+          class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-[#f7e7c9] hover:bg-[#edd7af] text-xs font-extrabold text-[#503717] transition-all shadow-sm"
         >
-          + 14 Stock-Lot & Specialty Streets
+          + 14 Stock-Lot &amp; Specialty Streets
         </a>
         <a 
           href="#field-mechanics"
-          class="px-3.5 py-1.5 rounded-full bg-emerald-950/80 hover:bg-emerald-900 text-xs font-bold text-emerald-300 border border-emerald-700/60 transition-all shadow-sm"
+          class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-[#d3e7e3] hover:bg-[#c1dcd7] text-xs font-extrabold text-[#175349] transition-all shadow-sm"
         >
           Yiwu Buyer Field Rules
         </a>
@@ -161,52 +161,53 @@ const tipsByDistrict: Record<string, string[]> = {
   </section>
 
   <!-- Core Futian Market District Guides -->
-  <section class="py-12 bg-slate-50 border-b border-slate-200">
+  <section class="market-surface-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 market-card rounded-2xl p-5 shadow-sm">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block">Primary Complex • Open Daily 09:00 – 16:30</span>
-          <h2 class="text-lg sm:text-xl font-black text-slate-900">Yiwu International Trade City (Futian Market • 义乌国际商贸城)</h2>
-          <p class="text-xs text-slate-600 mt-0.5">Main Taxi Address: <strong class="font-mono text-slate-900">No. 69, Chouzhou North Road, Yiwu (义乌市稠州北路69号)</strong></p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800 block">Primary Complex • Open Daily 09:00 – 16:30</span>
+          <h2 class="text-lg sm:text-xl font-black text-[#101b30]">Yiwu International Trade City (Futian Market • 义乌国际商贸城)</h2>
+          <p class="text-xs text-slate-700 mt-0.5">Main Taxi Address: <strong class="font-mono text-[#101b30]">No. 69, Chouzhou North Road, Yiwu (义乌市稠州北路69号)</strong></p>
         </div>
         <button 
           type="button"
           data-copy-text="义乌市稠州北路69号 (义乌国际商贸城)"
-          class="copy-taxi-btn shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer flex items-center gap-2"
+          class="copy-taxi-btn shrink-0 min-h-11 px-4 py-2.5 rounded-xl bg-[#101b30] hover:bg-[#182841] text-white font-bold text-xs transition-colors cursor-pointer flex items-center gap-2"
         >
           <span>🚕 Copy Chinese Address for Taxi</span>
         </button>
       </div>
 
-      {WHOLESALE_MARKETS.map(m => {
+      {WHOLESALE_MARKETS.map((m, mIndex) => {
         const distNum = m.id.replace('district-', '').replace('huangyuan', '6');
         const tips = tipsByDistrict[m.id] || [];
 
         return (
-          <div id={m.id} class="scroll-mt-24 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id={m.id} class="scroll-mt-24 market-card rounded-3xl shadow-sm overflow-hidden">
             <!-- Header Bar -->
-            <div class={`bg-gradient-to-r ${m.accentColor} px-6 sm:px-8 py-6 text-white`}>
+            <div class="market-interior-panel px-6 sm:px-8 py-6 text-white border-0 border-b border-[#2b3d5c]">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/80 mb-1">
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ffd26b] mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#f7e7c9] text-[#503717] font-mono">{m.id === 'huangyuan' ? 'HY' : String(mIndex + 1).padStart(2, '0')}</span>
                     <span>{m.chineseName}</span>
                     <span>•</span>
                     <span>{m.boothCount}</span>
                   </div>
                   <h2 class="text-2xl sm:text-3xl font-black text-white">{m.name}</h2>
-                  <p class="text-xs sm:text-sm text-white/90 mt-1 max-w-2xl">{m.description}</p>
+                  <p class="text-xs sm:text-sm text-[#e1e8f1] mt-1 max-w-2xl">{m.description}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     data-copy-text={`义乌${m.chineseName}`}
-                    class="copy-taxi-btn px-3.5 py-2 bg-black/25 hover:bg-black/40 text-white text-xs font-bold rounded-xl border border-white/20 transition-all cursor-pointer"
+                    class="copy-taxi-btn market-cta-secondary px-3.5 py-2 text-xs rounded-xl transition-all cursor-pointer"
                   >
                     🚕 Taxi Card: {m.chineseName}
                   </button>
                   <a 
                     href={getDistrictUrlById(distNum)} 
-                    class="px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur text-white text-xs font-bold rounded-xl border border-white/30 transition-all shadow-sm"
+                    class="market-cta-primary px-4 py-2 text-xs rounded-xl transition-all shadow-sm"
                   >
                     View All Stalls in {m.name} &rarr;
                   </a>
@@ -216,21 +217,21 @@ const tipsByDistrict: Record<string, string[]> = {
 
             <!-- Floor-by-Floor Breakdown Cards -->
             <div class="p-6 sm:p-8 space-y-6">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Floor Directory & Listed Categories
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Floor Directory &amp; Listed Categories
               </h3>
 
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {m.floors.map(f => {
                   const count = floorStats[m.id]?.[f.floor] || 0;
                   return (
-                    <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 hover:border-blue-400 transition-all hover:shadow-md flex flex-col justify-between">
+                    <div class="bg-[#fff9ed] rounded-2xl border border-[#dfd2bd] p-5 hover:border-[#101b30] transition-all hover:shadow-md flex flex-col justify-between">
                       <div>
                         <div class="flex items-center justify-between mb-3">
-                          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900 text-white font-mono font-black text-sm">
+                          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#101b30] text-[#ffd26b] font-mono font-black text-sm">
                             {f.floor}F
                           </span>
-                          <span class="text-[11px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                          <span class="text-[11px] font-bold text-slate-700 bg-[#fffdf9] px-2.5 py-0.5 rounded-full border border-[#dfd2bd]">
                             {count > 0 ? `${count} listed stalls` : 'Active Zones'}
                           </span>
                         </div>
@@ -240,9 +241,9 @@ const tipsByDistrict: Record<string, string[]> = {
                             <li>
                               <a 
                                 href={`/directory?district=${distNum}&q=${encodeURIComponent(cat.split(' ')[0])}`}
-                                class="text-xs text-slate-700 hover:text-blue-600 flex items-center gap-1.5 transition-colors group"
+                                class="text-xs text-slate-800 hover:text-blue-800 flex items-center gap-1.5 min-h-8 transition-colors group"
                               >
-                                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-700 group-hover:scale-125 transition-transform shrink-0"></span>
                                 <span class="group-hover:underline">{cat}</span>
                               </a>
                             </li>
@@ -252,7 +253,7 @@ const tipsByDistrict: Record<string, string[]> = {
 
                       <a 
                         href={`/directory?district=${distNum}`} 
-                        class="text-[11px] font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 pt-2 border-t border-slate-200"
+                        class="min-h-10 text-xs font-bold text-blue-800 hover:text-blue-900 flex items-center gap-1 pt-2 border-t border-[#dfd2bd]"
                       >
                         <span>Browse {f.floor}F Suppliers</span>
                         <span>&rarr;</span>
@@ -264,17 +265,17 @@ const tipsByDistrict: Record<string, string[]> = {
 
               <!-- Buyer Ground Tips -->
               {tips.length > 0 && (
-                <div class="mt-6 bg-blue-50/60 rounded-2xl border border-blue-100 p-5">
-                  <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">
-                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="mt-6 bg-[#f7e7c9]/50 rounded-2xl border border-[#dfd2bd] p-5">
+                  <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#503717] mb-2">
+                    <svg class="w-4 h-4 text-[#503717]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>On-the-Ground Sourcing Tips for {m.name}</span>
                   </div>
-                  <ul class="space-y-1 text-xs text-slate-700">
+                  <ul class="space-y-1 text-xs text-slate-800">
                     {tips.map(tip => (
                       <li class="flex items-start gap-2">
-                        <span class="text-blue-500 font-bold">•</span>
+                        <span class="text-[#503717] font-bold">•</span>
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -283,21 +284,21 @@ const tipsByDistrict: Record<string, string[]> = {
               )}
 
               <!-- Stall Inspection CTA for this District -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-900 text-white mt-4">
+              <div class="market-interior-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl mt-4">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center shrink-0 text-blue-300">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div class="w-10 h-10 rounded-xl bg-[#101b30] border border-[#3c5074] flex items-center justify-center shrink-0 text-[#ffd26b]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                   </div>
                   <div>
                     <h4 class="text-xs sm:text-sm font-bold text-white">Sourcing from {m.name}?</h4>
-                    <p class="text-xs text-slate-400">Message our bilingual China sourcing desk to coordinate supplier inquiries, product specifications, and optional Yiwu visit assistance.</p>
+                    <p class="text-xs text-[#d7e0ec]">Message our bilingual China sourcing desk to coordinate supplier inquiries, product specifications, and optional Yiwu visit assistance.</p>
                   </div>
                 </div>
                 <a 
                   href="https://wa.me/8613482725985" target="_blank" rel="noopener"
-                  class="whatsapp-action px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-sm transition-colors text-center shrink-0"
+                  class="whatsapp-action px-4 py-2 font-bold text-xs rounded-xl shadow-sm transition-colors text-center shrink-0"
                 >
                   Contact us on WhatsApp
                 </a>
@@ -310,45 +311,45 @@ const tipsByDistrict: Record<string, string[]> = {
   </section>
 
   <!-- 4 Additional Specialized Niche Wholesale Markets in Yiwu -->
-  <section id="niche-markets" class="py-16 bg-white border-b border-slate-200 scroll-mt-20">
+  <section id="niche-markets" class="market-surface-champagne py-16 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block mb-1">
-          Beyond Futian & Huangyuan • Specialized Industrial Complexes
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 block mb-1">
+          Beyond Futian &amp; Huangyuan • Specialized Industrial Complexes
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h2 class="text-2xl sm:text-4xl font-black text-[#101b30] tracking-tight">
           4 Specialized Niche Wholesale Markets in Yiwu
         </h2>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        <p class="text-sm text-slate-700 mt-2 leading-relaxed">
           While Futian Districts 1–5 cover small commodities and Huangyuan covers garments, Yiwu operates four additional government-backed wholesale complexes dedicated to industrial machinery, commercial furniture, building materials, and raw timber. All are within a 15–20 minute drive of Futian.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {NICHE_MARKETS.map(nm => (
-          <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 sm:p-7 flex flex-col justify-between hover:border-indigo-400 transition-all shadow-sm">
+          <div class="market-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-[#101b30] transition-all shadow-sm">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#e8dff7] text-[#4c316d]">
                   {nm.scale}
                 </span>
-                <span class="text-xs font-mono font-bold text-slate-500">{nm.chineseName}</span>
+                <span class="text-xs font-mono font-bold text-slate-700">{nm.chineseName}</span>
               </div>
 
-              <h3 class="text-xl font-black text-slate-900 mb-2">{nm.name}</h3>
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">{nm.focus}</p>
+              <h3 class="text-xl font-black text-[#101b30] mb-2">{nm.name}</h3>
+              <p class="text-xs text-slate-700 leading-relaxed mb-4">{nm.focus}</p>
 
               <!-- Taxi Address Box -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-5 flex items-center justify-between gap-3">
+              <div class="bg-[#fff9ed] rounded-2xl border border-[#dfd2bd] p-3.5 mb-5 flex items-center justify-between gap-3">
                 <div class="text-xs">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Taxi Destination Card</span>
-                  <span class="font-bold text-slate-900 block">{nm.chineseAddress}</span>
-                  <span class="text-[11px] text-slate-500">{nm.address}</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">Taxi Destination Card</span>
+                  <span class="font-bold text-[#101b30] block">{nm.chineseAddress}</span>
+                  <span class="text-[11px] text-slate-600">{nm.address}</span>
                 </div>
                 <button
                   type="button"
                   data-copy-text={`${nm.chineseName} (${nm.chineseAddress})`}
-                  class="copy-taxi-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] cursor-pointer transition-colors"
+                  class="copy-taxi-btn shrink-0 min-h-10 px-3 py-1.5 rounded-xl bg-[#101b30] hover:bg-[#182841] text-white font-bold text-xs cursor-pointer transition-colors"
                 >
                   Copy Chinese
                 </button>
@@ -356,28 +357,28 @@ const tipsByDistrict: Record<string, string[]> = {
 
               <!-- Floor / Zone Breakdown -->
               <div class="space-y-2 mb-6">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Floor & Zone Directory</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">Floor &amp; Zone Directory</span>
                 {nm.floors.map(fl => (
-                  <div class="flex items-start gap-2.5 text-xs bg-white rounded-xl p-2.5 border border-slate-200/70">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-mono font-bold text-[11px] shrink-0">
+                  <div class="flex items-start gap-2.5 text-xs bg-[#fff9ed] rounded-xl p-2.5 border border-[#dfd2bd]">
+                    <span class="px-2 py-0.5 rounded-md bg-[#101b30] text-[#ffd26b] font-mono font-bold text-[11px] shrink-0">
                       {fl.level}
                     </span>
-                    <span class="text-slate-700 leading-snug">{fl.items}</span>
+                    <span class="text-slate-800 leading-snug">{fl.items}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-200/80">
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-[#dfd2bd]">
               <a
                 href="https://wa.me/8613482725985" target="_blank" rel="noopener"
-                class="text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                class="inline-flex items-center min-h-10 text-xs font-bold text-indigo-800 hover:underline"
               >
                 Ask about visiting {nm.name} &rarr;
               </a>
               <a
                 href="/directory?district=7"
-                class="text-xs font-bold text-slate-600 hover:text-slate-900"
+                class="inline-flex items-center min-h-10 text-xs font-bold text-slate-700 hover:text-[#101b30]"
               >
                 Search Directory &rarr;
               </a>
@@ -389,37 +390,37 @@ const tipsByDistrict: Record<string, string[]> = {
   </section>
 
   <!-- 14 Specialized Wholesale & Stock-Lot Streets -->
-  <section id="specialized-streets" class="py-16 bg-slate-900 text-white border-b border-slate-800 scroll-mt-20">
+  <section id="specialized-streets" class="market-process py-16 border-b border-[#2b3d5c] scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold mb-3">
-            <span>Insider Street-Level Clusters • Up to 80% Off Factory Overruns</span>
+          <span class="market-kicker inline-block mb-3">
+            Insider Street-Level Clusters • Up to 80% Off Factory Overruns
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-            14 Specialized Wholesale & Stock-Lot Streets in Yiwu
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight market-warm-gradient">
+            14 Specialized Wholesale &amp; Stock-Lot Streets in Yiwu
           </h2>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          <p class="text-sm text-[#e1e8f1] mt-2 leading-relaxed">
             Thousands of Yiwu's lowest-priced suppliers operate from street-level storefronts outside the main market complexes. These 14 specialized streets cluster <strong class="text-white">stock-lot liquidators</strong> (selling cancelled export runs and overproduction at up to 80% off factory cost), raw jewelry findings, and custom gift packaging mills.
           </p>
         </div>
 
         <!-- Category Filter Pills -->
-        <div class="flex flex-wrap gap-1.5" id="street-filter-bar">
-          <button type="button" data-street-filter="all" class="street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer transition-colors">
+        <div class="flex flex-wrap gap-2" id="street-filter-bar">
+          <button type="button" data-street-filter="all" class="street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ffd26b] text-[#101b30] cursor-pointer transition-colors">
             All 14 Streets
           </button>
-          <button type="button" data-street-filter="Stock Lots (80% Off)" class="street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition-colors">
+          <button type="button" data-street-filter="Stock Lots (80% Off)" class="street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#101b30] text-[#e1e8f1] hover:bg-[#223656] border border-[#3c5074] cursor-pointer transition-colors">
             Stock Lots (80% Off)
           </button>
-          <button type="button" data-street-filter="Raw Materials & Findings" class="street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition-colors">
+          <button type="button" data-street-filter="Raw Materials & Findings" class="street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#101b30] text-[#e1e8f1] hover:bg-[#223656] border border-[#3c5074] cursor-pointer transition-colors">
             Jewelry Findings
           </button>
-          <button type="button" data-street-filter="Packaging & Gifts" class="street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition-colors">
-            Packaging & Gifts
+          <button type="button" data-street-filter="Packaging & Gifts" class="street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#101b30] text-[#e1e8f1] hover:bg-[#223656] border border-[#3c5074] cursor-pointer transition-colors">
+            Packaging &amp; Gifts
           </button>
-          <button type="button" data-street-filter="Apparel & Accessories" class="street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition-colors">
-            Apparel & Wigs
+          <button type="button" data-street-filter="Apparel & Accessories" class="street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#101b30] text-[#e1e8f1] hover:bg-[#223656] border border-[#3c5074] cursor-pointer transition-colors">
+            Apparel &amp; Wigs
           </button>
         </div>
       </div>
@@ -428,44 +429,44 @@ const tipsByDistrict: Record<string, string[]> = {
         {SPECIALIZED_STREETS.map(st => (
           <div 
             data-street-tag={st.tag}
-            class="street-card rounded-2xl border border-slate-800 bg-slate-800/60 p-5 flex flex-col justify-between hover:border-amber-500/50 transition-all"
+            class="street-card rounded-2xl border border-[#2b3d5c] bg-[#101b30] p-5 flex flex-col justify-between hover:border-[#ffd26b] transition-all"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-950 text-amber-400 font-mono font-black text-xs border border-slate-700">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#182841] text-[#ffd26b] font-mono font-black text-xs border border-[#3c5074]">
                   #{st.num}
                 </span>
-                <span class={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+                <span class={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                   st.tag === 'Stock Lots (80% Off)' 
-                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' 
+                    ? 'bg-[#f9dbc2] text-[#743719]' 
                     : st.tag === 'Packaging & Gifts'
-                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                    : 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+                    ? 'bg-[#f7e7c9] text-[#503717]'
+                    : 'bg-[#d3e7e3] text-[#175349]'
                 }`}>
                   {st.tag}
                 </span>
               </div>
 
               <h3 class="text-base font-bold text-white mb-0.5">{st.name}</h3>
-              <p class="text-xs font-mono text-amber-300/90 mb-3">{st.chineseName}</p>
+              <p class="text-xs font-mono text-[#ffd26b] mb-3">{st.chineseName}</p>
 
-              <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <p class="text-xs text-[#e1e8f1] leading-relaxed mb-3">
                 <strong class="text-white">Core Products:</strong> {st.products}
               </p>
 
-              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 text-[11px] text-slate-400 leading-relaxed mb-4">
-                <strong class="text-emerald-400">Field Tip:</strong> {st.insiderTip}
+              <div class="p-3 rounded-xl bg-[#182841] border border-[#2b3d5c] text-[11px] text-[#e1e8f1] leading-relaxed mb-4">
+                <strong class="text-[#ffd26b]">Field Tip:</strong> {st.insiderTip}
               </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-700/60 flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 truncate" title={st.address}>
+            <div class="pt-3 border-t border-[#2b3d5c] flex items-center justify-between gap-2">
+              <div class="text-[11px] text-[#d7e0ec] truncate" title={st.address}>
                 📍 {st.chineseAddress}
               </div>
               <button
                 type="button"
                 data-copy-text={`${st.chineseName} — ${st.chineseAddress}`}
-                class="copy-taxi-btn shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-white font-bold text-[11px] transition-colors cursor-pointer"
+                class="copy-taxi-btn shrink-0 min-h-9 px-3 py-1.5 rounded-lg bg-[#ffd26b] hover:bg-[#ffe19a] text-[#101b30] font-extrabold text-[11px] transition-colors cursor-pointer"
               >
                 🚕 Copy Taxi
               </button>
@@ -477,16 +478,16 @@ const tipsByDistrict: Record<string, string[]> = {
   </section>
 
   <!-- On-the-Ground Yiwu Buyer Mechanics & Field Rules -->
-  <section id="field-mechanics" class="py-16 bg-slate-50 scroll-mt-20">
+  <section id="field-mechanics" class="market-surface-ivory py-16 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 block mb-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#175349] block mb-1">
           Practical Local Insights
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <h2 class="text-2xl sm:text-4xl font-black text-[#101b30] tracking-tight">
           How Business Actually Works Inside Yiwu Market
         </h2>
-        <p class="text-sm text-slate-600 mt-2">
+        <p class="text-sm text-slate-700 mt-2">
           Over 600,000 international buyers visit Yiwu annually and 21,000+ resident foreign merchants live in the city. Know these 4 ground rules before you negotiate, pay, or ship.
         </p>
       </div>
@@ -591,9 +592,9 @@ const tipsByDistrict: Record<string, string[]> = {
       filterBtns[j].addEventListener('click', function () {
         var activeTag = this.getAttribute('data-street-filter') || 'all';
         for (var k = 0; k < filterBtns.length; k++) {
-          filterBtns[k].className = 'street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition-colors';
+          filterBtns[k].className = 'street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#101b30] text-[#e1e8f1] hover:bg-[#223656] border border-[#3c5074] cursor-pointer transition-colors';
         }
-        this.className = 'street-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer transition-colors';
+        this.className = 'street-filter-btn min-h-10 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ffd26b] text-[#101b30] cursor-pointer transition-colors';
 
         for (var m = 0; m < streetCards.length; m++) {
           var card = streetCards[m];
