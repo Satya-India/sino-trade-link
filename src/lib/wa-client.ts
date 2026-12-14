@@ -79,11 +79,19 @@ export function extractExternalTrafficSource(referrer: string | null | undefined
   }
 }
 
+export type WhatsAppConsentState = 'signal' | 'granted' | 'denied' | 'unset';
+
+export function isPrivacySignalActive(
+  envOpts?: { nav?: Navigator }
+): boolean {
+  const nav = envOpts?.nav ?? (typeof navigator !== 'undefined' ? navigator : undefined);
+  return Boolean(nav && ((nav as any).globalPrivacyControl === true || (nav as any).doNotTrack === '1'));
+}
+
 export function isWhatsAppTrackingWithdrawn(
   envOpts?: { doc?: Document; win?: Window; nav?: Navigator }
 ): boolean {
-  const nav = envOpts?.nav ?? (typeof navigator !== 'undefined' ? navigator : undefined);
-  if (nav && ((nav as any).globalPrivacyControl === true || (nav as any).doNotTrack === '1')) {
+  if (isPrivacySignalActive(envOpts)) {
     return true;
   }
   const win = envOpts?.win ?? (typeof window !== 'undefined' ? window : undefined);
@@ -100,6 +108,31 @@ export function isWhatsAppTrackingWithdrawn(
     }
   } catch {}
   return false;
+}
+
+export function getWhatsAppConsentState(
+  envOpts?: { doc?: Document; win?: Window; nav?: Navigator }
+): WhatsAppConsentState {
+  if (isPrivacySignalActive(envOpts)) {
+    return 'signal';
+  }
+  if (isWhatsAppTrackingWithdrawn(envOpts)) {
+    return 'denied';
+  }
+  const win = envOpts?.win ?? (typeof window !== 'undefined' ? window : undefined);
+  const doc = envOpts?.doc ?? (typeof document !== 'undefined' ? document : undefined);
+  if (win && (win as any).__STL_WA_CONSENT_GRANTED === true) {
+    return 'granted';
+  }
+  if (doc?.documentElement?.getAttribute('data-stl-wa-consent') === 'granted') {
+    return 'granted';
+  }
+  try {
+    if (win?.localStorage?.getItem('stl_wa_consent') === 'granted') {
+      return 'granted';
+    }
+  } catch {}
+  return 'unset';
 }
 
 export function hasWhatsAppTrackingConsent(
@@ -318,7 +351,101 @@ export function setWhatsAppTrackingConsent(granted: boolean | null): void {
       document.documentElement?.removeAttribute('data-stl-wa-consent');
       window.localStorage?.removeItem('stl_wa_consent');
     }
+    if (typeof CustomEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('stl:wa-consent-changed', { detail: { granted } }));
+    }
   } catch {}
+}
+
+export function initWhatsAppConsentUi(config: WhatsAppClientConfig): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  if (!config.enabled || !config.consentRequired) return;
+
+  const banner = document.getElementById('stl-wa-consent-banner');
+  if (!banner) return;
+
+  const statusEl = document.getElementById('stl-wa-consent-status');
+  const acceptBtn = document.getElementById('stl-wa-consent-accept') as HTMLButtonElement | null;
+  const refuseBtn = document.getElementById('stl-wa-consent-refuse') as HTMLButtonElement | null;
+  const withdrawBtn = document.getElementById('stl-wa-consent-withdraw') as HTMLButtonElement | null;
+  const closeBtn = document.getElementById('stl-wa-consent-close') as HTMLButtonElement | null;
+  const manageBtn = document.getElementById('stl-wa-consent-manage') as HTMLButtonElement | null;
+
+  let manualOpen = false;
+
+  const syncUi = (openBanner?: boolean) => {
+    const state = getWhatsAppConsentState();
+    banner.setAttribute('data-consent-state', state);
+
+    if (statusEl) {
+      const attrMap: Record<WhatsAppConsentState, string> = {
+        unset: 'data-status-pending',
+        granted: 'data-status-accepted',
+        denied: 'data-status-refused',
+        signal: 'data-status-signal',
+      };
+      const text = banner.getAttribute(attrMap[state]) || '';
+      if (text) statusEl.textContent = text;
+    }
+
+    if (acceptBtn) {
+      const hideAccept = state === 'signal' || state === 'granted';
+      acceptBtn.disabled = state === 'signal';
+      acceptBtn.classList.toggle('hidden', hideAccept);
+    }
+    if (refuseBtn) {
+      refuseBtn.classList.toggle('hidden', state !== 'unset');
+    }
+    if (withdrawBtn) {
+      withdrawBtn.classList.toggle('hidden', state !== 'granted');
+    }
+    if (closeBtn) {
+      const allowHide = manualOpen || state !== 'unset';
+      closeBtn.classList.toggle('hidden', !allowHide);
+    }
+
+    if (openBanner === true) {
+      banner.classList.remove('hidden');
+    } else if (openBanner === false) {
+      banner.classList.add('hidden');
+    } else if (!manualOpen) {
+      banner.classList.toggle('hidden', state !== 'unset');
+    }
+  };
+
+  acceptBtn?.addEventListener('click', () => {
+    manualOpen = false;
+    setWhatsAppTrackingConsent(true);
+    syncUi(false);
+  });
+
+  refuseBtn?.addEventListener('click', () => {
+    manualOpen = false;
+    setWhatsAppTrackingConsent(false);
+    syncUi(false);
+  });
+
+  withdrawBtn?.addEventListener('click', () => {
+    manualOpen = true;
+    setWhatsAppTrackingConsent(false);
+    syncUi(true);
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    manualOpen = false;
+    banner.classList.add('hidden');
+  });
+
+  manageBtn?.addEventListener('click', () => {
+    manualOpen = true;
+    syncUi(true);
+  });
+
+  window.addEventListener('stl:wa-consent-changed', () => {
+    syncUi(manualOpen ? true : undefined);
+  });
+
+  syncUi();
 }
 
 export function initWhatsAppClickTracking(config: WhatsAppClientConfig): void {
@@ -358,6 +485,8 @@ export function initWhatsAppClickTracking(config: WhatsAppClientConfig): void {
   };
 
   if (!config.enabled) return;
+
+  initWhatsAppConsentUi(config);
 
   document.addEventListener(
     'click',

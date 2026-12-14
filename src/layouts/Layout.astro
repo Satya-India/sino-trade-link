@@ -5,6 +5,7 @@ import SourcingListDrawer from '../components/SourcingListDrawer.astro';
 import QuickSearchModal from '../components/QuickSearchModal.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import SinoChatLauncher from '../components/SinoChatLauncher.astro';
+import WhatsAppConsentPreference from '../components/WhatsAppConsentPreference.astro';
 import { getLocaleConfig, SUPPORTED_LOCALES } from '../lib/i18n';
 import { resolveWhatsAppTrackingFlags, classifyRecognizedSearchKeyword } from '../lib/whatsapp-tracking';
 import { env as cfEnv } from 'cloudflare:workers';
@@ -41,6 +42,7 @@ const {
 
 const currentLocale = getLocaleConfig(locale);
 const waFlags = resolveWhatsAppTrackingFlags((cfEnv || {}) as Record<string, unknown>);
+const showConsentUi = waFlags.trackingEnabled && waFlags.requireConsent;
 const sanitizedKw = classifyRecognizedSearchKeyword(waContext?.searchKeyword);
 const waClientConfig = {
   enabled: waFlags.trackingEnabled,
@@ -137,10 +139,11 @@ const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, 'https://s
     <main class="flex-grow">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={currentLocale.code} showConsentManage={showConsentUi} />
     <SourcingListDrawer />
     <QuickSearchModal />
     {activePage !== 'home' && <WhatsAppWidget />}
+    {showConsentUi && <WhatsAppConsentPreference locale={currentLocale.code} dir={currentLocale.dir} />}
     <SinoChatLauncher locale={currentLocale.code} />
     <script>
       import { initWhatsAppClickTracking } from '../lib/wa-client';

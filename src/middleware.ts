@@ -318,7 +318,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   // 7. Check Cloudflare Edge Cache API (caches.default) using deploy + feature-flag versioned key
-  const EDGE_CACHE_VERSION = '20261214-phase3-wa-tracking-v2';
+  const EDGE_CACHE_VERSION = '20261214-phase3-wa-tracking-v3';
   const waFlags = resolveWhatsAppTrackingFlags((cfEnv || {}) as Record<string, unknown>);
   const waCacheSuffix = `wa${waFlags.trackingEnabled ? 1 : 0}${waFlags.referenceEnabled ? 1 : 0}${waFlags.requireConsent ? 1 : 0}`;
   const cache = typeof globalThis !== 'undefined' && 'caches' in globalThis ? (globalThis as any).caches?.default : null;

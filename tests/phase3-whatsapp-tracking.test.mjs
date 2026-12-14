@@ -33,14 +33,21 @@ const {
   classifyRecognizedSearchKeyword,
   generateWhatsAppReferenceId,
   queryActiveWebsiteWhatsAppClicks,
+  resolveWhatsAppTrackingFlags,
   runScheduledWhatsAppRetentionCleanup,
   sanitizeTrafficSource,
   sanitizeWhatsAppPagePath,
 } = await import('../src/lib/whatsapp-tracking.ts');
 
 const {
+  WA_CONSENT_COPY,
+  getWhatsAppConsentCopy,
+} = await import('../src/lib/wa-consent-copy.ts');
+
+const {
   appendReferenceToWhatsAppUrl,
   emitWhatsAppTrackingEvent,
+  getWhatsAppConsentState,
   handleWhatsAppNavigationEvent,
   hasWhatsAppTrackingConsent,
   isChatbotHandoverElement,
@@ -561,4 +568,77 @@ test('All public templates preserve personal WhatsApp number, cover entry points
   const chatPanelSrc = readFileSync(new URL('../src/components/sino-chat-panel.ts', import.meta.url), 'utf8');
   assert.match(chatPanelSrc, /data-wa-chatbot-handover/);
   assert.match(chatPanelSrc, /action: 'handover-click'/);
+});
+
+test('Explicit opt-in preference UI supports all 8 languages, honors refusal/withdrawal/GPC, avoids anonymity overclaims, and stays inactive when tracking is off', async () => {
+  const expectedLocales = ['en', 'es', 'pt', 'fr', 'de', 'ar', 'ru', 'it'];
+  assert.deepEqual(Object.keys(WA_CONSENT_COPY).sort(), [...expectedLocales].sort());
+  const forbiddenAnonRe = /\b(anonymous|anonymously|anonimo|anónimo|anonyme|anonym|anonim)\b|مجهول|аноним/i;
+
+  for (const locale of expectedLocales) {
+    const copy = getWhatsAppConsentCopy(locale);
+    for (const [k, v] of Object.entries(copy)) {
+      assert.equal(typeof v, 'string', `${locale}.${k} must be a string`);
+      assert.ok(v.trim().length >= 3, `${locale}.${k} must be non-empty`);
+      assert.equal(forbiddenAnonRe.test(v), false, `${locale}.${k} must not claim guaranteed anonymity`);
+    }
+    assert.ok(copy.description.includes('90'), `${locale} disclosure must state 90-day retention`);
+  }
+
+  // No preselected consent; explicit opt-in required; refusal/withdrawal/GPC never grant consent
+  const makeEnv = (stored, nav = {}) => ({
+    nav,
+    doc: { documentElement: { getAttribute: () => null } },
+    win: {
+      localStorage: { getItem: (k) => (k === 'stl_wa_consent' ? stored : null) },
+    },
+  });
+  const optInCfg = { enabled: true, referenceEnabled: true, consentRequired: true, locale: 'en' };
+  assert.equal(getWhatsAppConsentState(makeEnv(null)), 'unset');
+  assert.equal(hasWhatsAppTrackingConsent(optInCfg, makeEnv(null)), false);
+  assert.equal(getWhatsAppConsentState(makeEnv('denied')), 'denied');
+  assert.equal(hasWhatsAppTrackingConsent(optInCfg, makeEnv('denied')), false);
+  assert.equal(getWhatsAppConsentState(makeEnv('granted')), 'granted');
+  assert.equal(hasWhatsAppTrackingConsent(optInCfg, makeEnv('granted')), true);
+  assert.equal(getWhatsAppConsentState(makeEnv('granted', { globalPrivacyControl: true })), 'signal');
+  assert.equal(hasWhatsAppTrackingConsent(optInCfg, makeEnv('granted', { globalPrivacyControl: true })), false);
+  assert.equal(getWhatsAppConsentState(makeEnv('granted', { doNotTrack: '1' })), 'signal');
+  assert.equal(hasWhatsAppTrackingConsent(optInCfg, makeEnv('granted', { doNotTrack: '1' })), false);
+
+  // Retention cleanup flag operates independently when new capture is disabled
+  const splitFlags = resolveWhatsAppTrackingFlags({
+    PUBLIC_WA_TRACKING_ENABLED: 'false',
+    PUBLIC_WA_REFERENCE_ENABLED: 'false',
+    PUBLIC_WA_TRACKING_REQUIRE_CONSENT: 'true',
+    PUBLIC_WA_CLEANUP_ENABLED: 'true',
+  });
+  assert.equal(splitFlags.trackingEnabled, false);
+  assert.equal(splitFlags.referenceEnabled, false);
+  assert.equal(splitFlags.cleanupEnabled, true);
+
+  const mock = createD1SqliteMock();
+  const nowSec = Math.floor(Date.now() / 1000);
+  mock.sqlite.prepare(
+    `INSERT INTO whatsapp_clicks (event_id, reference_id, clicked_at, expires_at, source_page, cta_source)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).run('evt-split-exp', 'STL-SPLITEXP', nowSec - 86400 * 95, nowSec - 10, '/directory', 'supplier_card');
+  const cleanupRes = await runScheduledWhatsAppRetentionCleanup(
+    { PUBLIC_WA_TRACKING_ENABLED: 'false', PUBLIC_WA_CLEANUP_ENABLED: 'true', DB: mock.db },
+    nowSec
+  );
+  assert.equal(cleanupRes.executed, true);
+  assert.equal(cleanupRes.deleted, 1);
+
+  // Layout, Footer & Preference component wiring
+  const layoutSrc = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  assert.match(layoutSrc, /WhatsAppConsentPreference/);
+  assert.match(layoutSrc, /waFlags\.trackingEnabled && waFlags\.requireConsent/);
+  const prefSrc = readFileSync(new URL('../src/components/WhatsAppConsentPreference.astro', import.meta.url), 'utf8');
+  assert.match(prefSrc, /dir=\{dir\}/);
+  assert.match(prefSrc, /stl-wa-consent-accept/);
+  assert.match(prefSrc, /stl-wa-consent-refuse/);
+  assert.match(prefSrc, /stl-wa-consent-withdraw/);
+  const footerSrc = readFileSync(new URL('../src/components/Footer.astro', import.meta.url), 'utf8');
+  assert.match(footerSrc, /stl-wa-consent-manage/);
+  assert.equal(prefSrc.includes('checkbox') && /checked/.test(prefSrc), false);
 });

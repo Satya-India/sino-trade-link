@@ -1,6 +1,16 @@
 ---
+import { getWhatsAppConsentCopy } from '../lib/wa-consent-copy';
+
+interface Props {
+  locale?: string;
+  showConsentManage?: boolean;
+}
+
 const localeMatch = Astro.url.pathname.match(/^\/(es|pt|fr|de|ar|ru|it)(\/|$)/);
 const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
+const resolvedLocale = Astro.props.locale || (localeMatch ? localeMatch[1] : 'en');
+const showConsentManage = Boolean(Astro.props.showConsentManage);
+const consentManageLabel = getWhatsAppConsentCopy(resolvedLocale).manageBtn;
 ---
 
 <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 text-sm">
@@ -73,6 +83,15 @@ const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
         <a href="/terms" class="hover:text-white transition-colors">Terms</a>
         <a href="/refund" class="hover:text-white transition-colors">Refund Policy</a>
         <a href="/takedown" class="hover:text-white transition-colors">Takedown &amp; Opt-Out</a>
+        {showConsentManage && (
+          <button
+            id="stl-wa-consent-manage"
+            type="button"
+            class="hover:text-white underline underline-offset-2 transition-colors cursor-pointer"
+          >
+            {consentManageLabel}
+          </button>
+        )}
       </nav>
     </div>
 
