@@ -110,3 +110,19 @@ test('robots.txt allows approved AI search/retrieval/training crawlers while pro
   const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
   assert.match(middleware, /pathname\.endsWith\('\/'\)/);
 });
+
+test('Phase 2 factual public copy keeps personal WhatsApp and published 2026-12-07 legal policies unchanged pending review', () => {
+  const legal = readFileSync(new URL('../src/lib/legal.ts', import.meta.url), 'utf8');
+  const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
+  const about = readFileSync(new URL('../src/pages/about.astro', import.meta.url), 'utf8');
+  const howItWorks = readFileSync(new URL('../src/pages/how-it-works.astro', import.meta.url), 'utf8');
+  const notifs = readFileSync(new URL('../src/lib/notifications.ts', import.meta.url), 'utf8');
+  assert.match(legal, /LEGAL_POLICY_VERSION = '2026-12-07'/);
+  assert.match(legal, /LEGAL_EMAIL:\s*'support@sinotradelink\.com'/);
+  assert.doesNotMatch(privacy, /Draft Amendment/i);
+  assert.match(about, /B2B trade facilitation/i);
+  assert.doesNotMatch(about, /Request Factory Quote/i);
+  assert.match(howItWorks, /Inquire on WhatsApp/i);
+  assert.match(notifs, /NEW INBOUND BUYER INQUIRY/);
+  assert.match(readFileSync(new URL('../src/components/WhatsAppWidget.astro', import.meta.url), 'utf8'), /8613482725985/);
+});
