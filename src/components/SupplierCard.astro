@@ -42,17 +42,18 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
 <article 
   itemscope 
   itemtype="https://schema.org/WholesaleStore"
-  class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group hover:border-blue-400"
+  class="market-supplier-card p-4 sm:p-5 flex flex-col justify-between group"
+  data-market-district={supplier.district}
 >
   <div>
     <!-- Top Meta Row -->
-    <div class="flex items-start justify-between gap-3 mb-3">
+    <div class="market-supplier-meta flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
         <a 
           href={getDistrictUrlById(supplier.district)}
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/60 hover:bg-blue-100 transition-colors"
+          class="market-supplier-district"
         >
-          <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
@@ -64,7 +65,7 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
         {supplier.booth_no && (
           <a 
             href={`/supplier/${supplier.shop_id}`}
-            class="text-xs font-mono font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700 px-2 py-0.5 rounded border border-slate-200 transition-colors"
+            class="market-booth"
           >
             {dict.supplier.boothLabel} {supplier.booth_no}
           </a>
@@ -77,7 +78,7 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
           data-phone=""
           data-district={districtName}
           data-booth={supplier.booth_no}
-          class="shortlist-toggle-btn p-1 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-amber-500 hover:border-amber-300 transition-colors cursor-pointer"
+          class="shortlist-toggle-btn min-h-11 min-w-11 grid place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-amber-700 hover:border-amber-400 transition-colors cursor-pointer"
           title="Save to Sourcing List"
           aria-label="Save to Sourcing List"
         >
@@ -89,7 +90,7 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
     </div>
 
     <!-- Company Name (Crawlable Anchor to Supplier Profile) -->
-    <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 mb-1">
+    <h3 class="market-supplier-title mb-1">
       <a 
         href={`/supplier/${supplier.shop_id}`}
         itemprop="url"
@@ -101,13 +102,13 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
     </h3>
 
     {supplier.company_name && supplier.company_name !== supplier.clean_name && (
-      <p itemprop="legalName" class="text-xs text-slate-600 line-clamp-1 mb-1.5 font-medium">
+      <p itemprop="legalName" class="text-xs text-slate-600 mb-1.5 font-medium">
         {supplier.company_name}
       </p>
     )}
 
     {translatedCategory && (
-      <p class="text-[11px] font-semibold text-indigo-700 bg-indigo-50/70 border border-indigo-100 rounded-lg px-2 py-1 mb-2.5 truncate" title={translatedCategory}>
+      <p class="market-supplier-category" title={translatedCategory}>
         {translatedCategory}
       </p>
     )}
@@ -121,15 +122,15 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
 
     <!-- Sample Products Section -->
     {sampleProducts.length > 0 && (
-      <div class="mb-4 bg-slate-50/80 rounded-xl p-2.5 border border-slate-100 text-xs">
+      <div class="market-supplier-products mb-4 rounded-lg p-3 text-xs">
         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
           {dict.supplier.mainProducts}
         </span>
         <div class="space-y-1">
           {sampleProducts.slice(0, 2).map(prod => (
-            <p itemprop="knowsAbout" class="text-slate-700 truncate flex items-center gap-1.5">
+            <p itemprop="knowsAbout" class="text-slate-700 flex items-baseline gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
-              <span class="truncate">{prod}</span>
+              <span class="min-w-0 wrap-anywhere">{prod}</span>
             </p>
           ))}
         </div>
@@ -139,21 +140,18 @@ const whatsappSupplierUrl = `https://wa.me/8613482725985?text=${whatsappPrefill}
 
   <!-- Card Action Footer -->
   <div class="pt-3 border-t border-slate-100 mt-2">
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-stretch gap-2">
       <a
         href={whatsappSupplierUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5"
+        class="whatsapp-action flex-1 basis-32 py-2.5 rounded-lg font-bold text-xs transition-colors"
       >
-        <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.771.82 2.791.82 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm3.364 8.167c-.14.394-.816.732-1.129.779-.313.047-.692.179-2.285-.48-1.593-.66-2.582-2.247-2.661-2.352-.079-.105-.643-.855-.643-1.63 0-.776.406-1.157.55-1.314.143-.157.313-.196.417-.196.104 0 .209.002.3.007.096.005.225-.037.352.268.13.313.444 1.082.483 1.161.039.078.065.17.013.274-.052.104-.078.17-.156.261-.078.092-.165.205-.235.275-.079.078-.161.163-.069.32.091.157.406.67.871 1.084.599.533 1.103.698 1.26.776.157.078.248.065.34-.039.091-.104.391-.456.495-.613.104-.157.209-.13.352-.078.143.052.912.43 1.069.508.157.078.261.117.3.183.039.065.039.378-.101.772z" />
-        </svg>
-        <span class="truncate">{dict.supplier.unlockBtn || 'Inquire on WhatsApp'}</span>
+        <span class="min-w-0">{dict.supplier.unlockBtn || 'Inquire on WhatsApp'}</span>
       </a>
       <a 
         href={`/supplier/${supplier.shop_id}`}
-        class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors shrink-0"
+        class="market-listing-link"
         title={`View listing details for ${supplierDisplayName}`}
       >
         {dict.supplier.viewListing || 'View Listing'} &rarr;

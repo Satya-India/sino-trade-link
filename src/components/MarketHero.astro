@@ -1,0 +1,54 @@
+---
+import { t, type LocaleCode } from '../lib/i18n';
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = 'en' } = Astro.props;
+const prefix = locale === 'en' ? '' : `/${locale}`;
+const { nav } = t(locale);
+---
+
+<section class="market-hero">
+  <div class="market-hero-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="market-hero-copy">
+      <slot />
+    </div>
+    <figure class="market-hero-photo">
+      <img
+        src="/images/yiwu-market-800.webp"
+        srcset="/images/yiwu-market-480.webp 480w, /images/yiwu-market-800.webp 800w, /images/yiwu-market-1200.webp 1200w"
+        sizes="(min-width: 1280px) 540px, (min-width: 960px) 44vw, (min-width: 640px) 620px, 94vw"
+        width="800"
+        height="688"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption lang="en">
+        <strong>Product displays at Yiwu International Trade Mart</strong>
+        <small>
+          <a href="https://commons.wikimedia.org/wiki/File:Tourist_goods_in_Yiwu_International_Trade_Mart.jpg">iamdanw</a>
+          · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped
+        </small>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<div class="market-browse-band">
+  <div class="market-browse-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <a class="market-browse-label" href="/market-map">{nav.marketMap} <span aria-hidden="true">→</span></a>
+      <p>Yiwu · Shenzhen · Guangzhou · Ningbo</p>
+    </div>
+    <div>
+      <a class="market-browse-label" href={`${prefix}/countries`}>{nav.countries} <span aria-hidden="true">→</span></a>
+      <div class="market-browse-links">
+        <a href={`${prefix}/country/usa`}>United States</a>
+        <a href={`${prefix}/country/uae`}>UAE</a>
+        <a href={`${prefix}/country/kenya`}>Kenya</a>
+      </div>
+    </div>
+  </div>
+</div>

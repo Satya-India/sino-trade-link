@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MarketHero from '../../components/MarketHero.astro';
 import SupplierCard from '../../components/SupplierCard.astro';
 import ContactUnlockModal from '../../components/ContactUnlockModal.astro';
 import { getFeaturedSuppliers } from '../../lib/data';
@@ -74,76 +75,69 @@ const homeJsonLd = {
   locale={locale}
 >
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white pt-16 pb-24 overflow-hidden border-b border-slate-800">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/30 via-transparent to-transparent"></div>
-    
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-bold mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>{ui.hero.badge}</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight">
-        {ui.hero.title}
-      </h1>
-
-      <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-        {ui.hero.subtitle}
-      </p>
-
-      <!-- Search Bar -->
-      <div class="mt-8 max-w-2xl mx-auto">
-        <form action={`/${locale}/directory`} method="GET" class="relative flex items-center bg-white rounded-2xl p-2 shadow-2xl border border-slate-200">
-          <div class="pl-3 pr-2 text-slate-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-          <input 
-            type="text" 
-            name="q" 
-            placeholder={ui.hero.searchPlaceholder}
-            class="w-full py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
-          />
-          <button 
-            type="submit" 
-            class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0"
-          >
-            {ui.hero.searchBtn}
-          </button>
-        </form>
-        <div class="flex items-center justify-center flex-wrap gap-2 mt-3 text-xs text-slate-400">
-          <a href={`/${locale}/directory?q=toy`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🧸 Toys</a>
-          <span>•</span>
-          <a href={`/${locale}/directory?q=hardware`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🔧 Hardware</a>
-          <span>•</span>
-          <a href={`/${locale}/directory?q=kitchen`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🍳 Kitchenware</a>
-          <span>•</span>
-          <a href={`/${locale}/directory?q=jewelry`} rel="nofollow" class="hover:text-white underline decoration-slate-600">💎 Jewelry</a>
-          <span>•</span>
-          <a href={`/${locale}/directory?q=textile`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🛏️ Textiles</a>
-        </div>
-        <p class="mt-5 text-sm text-slate-300">{ui.hero.trustGuarantee}</p>
-        <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-3 px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all">{ui.supplier.whatsappBtn}</a>
-      </div>
-
-      <!-- On-Ground Trust Bar -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">📍</span> {ui.hero.trustLocation}</span>
-        <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-blue-400">📞</span> {ui.hero.trustTeam}</span>
-        <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400">✅</span> {ui.hero.trustData}</span>
-        <span class="hidden sm:block text-slate-700">|</span>
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">🔁</span> {ui.hero.trustGuarantee}</span>
-      </div>
+  <MarketHero locale={locale}>
+    <!-- Badge -->
+    <div class="market-kicker">
+      <span>{ui.hero.badge}</span>
     </div>
-  </section>
+
+    <!-- Main Headline -->
+    <h1 class="market-headline">
+      <span class="market-headline-gradient">{ui.hero.title}</span>
+    </h1>
+
+    <p class="market-hero-description">
+      {ui.hero.subtitle}
+    </p>
+
+    <!-- Search Bar -->
+    <div class="market-search-shell">
+      <form action={`/${locale}/directory`} method="GET" class="market-search">
+        <div class="pl-3 pr-2 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          name="q"
+          aria-label={ui.hero.searchPlaceholder}
+          placeholder={ui.hero.searchPlaceholder}
+          class="w-full py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
+        />
+        <button
+          type="submit"
+          class="market-search-submit"
+        >
+          {ui.hero.searchBtn}
+        </button>
+      </form>
+      <div class="market-popular">
+        <a href={`/${locale}/directory?q=toy`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🧸 Toys</a>
+        <span>•</span>
+        <a href={`/${locale}/directory?q=hardware`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🔧 Hardware</a>
+        <span>•</span>
+        <a href={`/${locale}/directory?q=kitchen`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🍳 Kitchenware</a>
+        <span>•</span>
+        <a href={`/${locale}/directory?q=jewelry`} rel="nofollow" class="hover:text-white underline decoration-slate-600">💎 Jewelry</a>
+        <span>•</span>
+        <a href={`/${locale}/directory?q=textile`} rel="nofollow" class="hover:text-white underline decoration-slate-600">🛏️ Textiles</a>
+      </div>
+      <p class="mt-5 text-sm text-slate-300">{ui.hero.trustGuarantee}</p>
+      <a href="https://wa.me/8613482725985" target="_blank" rel="noopener" class="whatsapp-action market-hero-whatsapp">{ui.supplier.whatsappBtn}</a>
+    </div>
+
+    <!-- On-Ground Trust Bar -->
+    <div class="market-trust">
+      <span class="flex items-center gap-1.5"><span class="text-emerald-400">📍</span> {ui.hero.trustLocation}</span>
+      <span class="flex items-center gap-1.5"><span class="text-blue-400">📞</span> {ui.hero.trustTeam}</span>
+      <span class="flex items-center gap-1.5"><span class="text-amber-400">✅</span> {ui.hero.trustData}</span>
+      <span class="flex items-center gap-1.5"><span class="text-emerald-400">🔁</span> {ui.hero.trustGuarantee}</span>
+    </div>
+  </MarketHero>
 
   <!-- Market District Breakdown Section -->
-  <section class="py-16 bg-slate-50 border-b border-slate-200">
+  <section id="market-districts" class="market-districts py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
         <div>
@@ -163,14 +157,15 @@ const homeJsonLd = {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {WHOLESALE_MARKETS.map(market => (
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all hover:border-blue-400 flex flex-col justify-between group">
+        {WHOLESALE_MARKETS.map((market, index) => (
+          <div class="market-district-card p-5 sm:p-6 flex flex-col justify-between group">
             <div>
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span aria-hidden="true" class="market-district-marker">{market.id === 'huangyuan' ? 'HY' : String(index + 1).padStart(2, '0')}</span>
                 <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
                   {market.boothCount}
                 </span>
-                <span class="text-xs font-medium text-slate-400 font-mono">
+                <span class="text-xs font-medium text-slate-600 font-mono">
                   {market.chineseName}
                 </span>
               </div>
@@ -179,15 +174,15 @@ const homeJsonLd = {
                 {market.name}
               </h3>
 
-              <p class="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">
+              <p class="text-xs text-slate-600 mb-4 leading-relaxed">
                 {market.description}
               </p>
 
               <div class="space-y-1.5 pt-3 border-t border-slate-100 mb-6">
-                {market.floors.slice(0, 3).map(f => (
-                  <div class="text-xs flex items-center justify-between text-slate-600">
+                {market.floors.map(f => (
+                  <div class="text-xs flex flex-wrap items-baseline gap-x-2 text-slate-600">
                     <span class="font-bold text-slate-800">{ui.supplier.floorLabel} {f.floor}:</span>
-                    <span class="text-[11px] text-slate-500 truncate max-w-[180px]">{f.categories.join(', ')}</span>
+                    <span class="text-[11px] text-slate-600">{f.categories.join(', ')}</span>
                   </div>
                 ))}
               </div>
@@ -195,7 +190,7 @@ const homeJsonLd = {
 
             <a 
               href={getDistrictUrlById(market.id === 'huangyuan' ? '6' : market.id.replace('district-', ''))}
-              class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 font-bold text-xs text-center transition-colors block"
+              class="market-district-link"
             >
               {market.name} &rarr;
             </a>
@@ -206,7 +201,7 @@ const homeJsonLd = {
   </section>
 
   <!-- Featured Supplier Listings Section -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <section class="market-featured py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
         <div>
@@ -225,20 +220,21 @@ const homeJsonLd = {
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {featuredSuppliers.map(s => (
           <SupplierCard supplier={s} locale={locale} />
         ))}
       </div>
+      <p class="mt-6 text-sm text-slate-700">{ui.supplier.disclaimer}</p>
     </div>
   </section>
 
   <!-- Objection-Handling FAQ -->
-  <section class="py-16 bg-slate-50 border-b border-slate-200">
+  <section class="market-process py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">{ui.faq.badge}</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{ui.faq.title}</h2>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight market-warm-gradient">{ui.faq.title}</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
