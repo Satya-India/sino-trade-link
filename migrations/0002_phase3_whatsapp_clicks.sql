@@ -1,13 +1,11 @@
 -- Migration 0002: Phase 3 First-Party WhatsApp Click Telemetry (sinotradelink-db)
--- Additive schema only. Production capture remains inactive until PUBLIC_WA_TRACKING_ENABLED="true"
--- following privacy disclosure and legal review.
+-- Additive schema only. Production capture and scheduled cleanup remain inactive until
+-- PUBLIC_WA_TRACKING_ENABLED="true" and PUBLIC_WA_CLEANUP_ENABLED="true" following legal review.
 --
--- Rollback (only after disabling PUBLIC_WA_TRACKING_ENABLED and verifying no Phase 4 dependencies):
---   DROP INDEX IF EXISTS idx_whatsapp_clicks_supplier_id;
---   DROP INDEX IF EXISTS idx_whatsapp_clicks_cta_source;
---   DROP INDEX IF EXISTS idx_whatsapp_clicks_expires_at;
---   DROP INDEX IF EXISTS idx_whatsapp_clicks_clicked_at;
---   DROP TABLE IF EXISTS whatsapp_clicks;
+-- Rollback policy:
+--   1. Disable PUBLIC_WA_TRACKING_ENABLED, PUBLIC_WA_REFERENCE_ENABLED, and PUBLIC_WA_CLEANUP_ENABLED first.
+--   2. Preserve already-collected click records under the approved 90-day retention policy;
+--      do NOT automatically drop whatsapp_clicks on application rollback.
 
 CREATE TABLE IF NOT EXISTS whatsapp_clicks (
   event_id TEXT PRIMARY KEY,

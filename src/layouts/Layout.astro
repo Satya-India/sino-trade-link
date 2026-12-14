@@ -6,7 +6,7 @@ import QuickSearchModal from '../components/QuickSearchModal.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import SinoChatLauncher from '../components/SinoChatLauncher.astro';
 import { getLocaleConfig, SUPPORTED_LOCALES } from '../lib/i18n';
-import { resolveWhatsAppTrackingFlags, sanitizeSearchKeyword } from '../lib/whatsapp-tracking';
+import { resolveWhatsAppTrackingFlags, classifyRecognizedSearchKeyword } from '../lib/whatsapp-tracking';
 import { env as cfEnv } from 'cloudflare:workers';
 import '../styles/global.css';
 
@@ -41,7 +41,7 @@ const {
 
 const currentLocale = getLocaleConfig(locale);
 const waFlags = resolveWhatsAppTrackingFlags((cfEnv || {}) as Record<string, unknown>);
-const sanitizedKw = sanitizeSearchKeyword(waContext?.searchKeyword);
+const sanitizedKw = classifyRecognizedSearchKeyword(waContext?.searchKeyword);
 const waClientConfig = {
   enabled: waFlags.trackingEnabled,
   referenceEnabled: waFlags.referenceEnabled,

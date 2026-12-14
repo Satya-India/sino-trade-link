@@ -5,7 +5,6 @@ import { getD1Database } from '../../../lib/data';
 import { enforcePublicRateLimit } from '../../../lib/rate-limit';
 import {
   WA_TRACKING_MAX_BODY_BYTES,
-  purgeExpiredWhatsAppClicks,
   recordWhatsAppClick,
   resolveWhatsAppTrackingFlags,
   validateWhatsAppClickPayload,
@@ -134,6 +133,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return jsonRes({ ok: true, active: true, recorded: false, reason: 'gpc_respected' }, 202);
   }
 
+  if (validated.data.consentWithdrawn) {
+    return jsonRes({ ok: true, active: true, recorded: false, reason: 'consent_withdrawn' }, 202);
+  }
+
   if (flags.requireConsent && !validated.data.consentGranted) {
     return jsonRes({ ok: true, active: true, recorded: false, reason: 'consent_required' }, 202);
   }
@@ -160,17 +163,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
   try {
     const nowSec = Math.floor(Date.now() / 1000);
     const saved = await recordWhatsAppClick(db, validated.data, nowSec);
-
-    // Opportunistic batched purge of expired 90-day rows without adding a standalone Cron service
-    const cleanupPromise = purgeExpiredWhatsAppClicks(db, nowSec, 100).catch((err) => {
-      console.warn('[WA Tracking Retention Purge Warn]:', err);
-    });
-    const cfCtx = (locals as any)?.cfContext;
-    if (cfCtx && typeof cfCtx.waitUntil === 'function') {
-      cfCtx.waitUntil(cleanupPromise);
-    } else {
-      await cleanupPromise;
-    }
 
     return jsonRes(
       {

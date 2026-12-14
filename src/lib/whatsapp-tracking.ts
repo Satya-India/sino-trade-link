@@ -1,7 +1,6 @@
-function cleanSingleLine(val: unknown, maxLen: number): string {
-  if (typeof val !== 'string') return '';
-  return val.replace(/[\r\n\0]+/g, ' ').trim().slice(0, maxLen);
-}
+import { CATEGORY_HUBS } from './categories';
+import { COUNTRIES } from './countries';
+import { CHINESE_CATEGORY_MAP, LOCALIZED_CATEGORY_TERMS } from './i18n';
 
 export const WA_CLICK_RETENTION_DAYS = 90;
 export const WA_CLICK_RETENTION_SECONDS = WA_CLICK_RETENTION_DAYS * 86_400;
@@ -33,24 +32,174 @@ export const WA_CTA_SOURCES = new Set([
   'other_public',
 ]);
 
-const FORBIDDEN_PII_FIELDS = [
-  'phone',
-  'buyer_phone',
-  'whatsapp_number',
-  'email',
-  'buyer_email',
-  'name',
-  'buyer_name',
-  'message',
-  'wa_message',
-  'ip',
-  'raw_ip',
-  'ip_address',
-  'user_agent',
-  'fingerprint',
-  'token',
-  'authorization',
+export const VALID_CATEGORY_SLUGS = new Set(CATEGORY_HUBS.map((c) => c.slug));
+export const VALID_COUNTRY_CORRIDOR_SLUGS = new Set(COUNTRIES.map((c) => c.slug));
+
+const ALLOWED_PAYLOAD_KEYS = new Set([
+  'event_id',
+  'reference_id',
+  'source_page',
+  'cta_source',
+  'locale',
+  'search_keyword',
+  'supplier_id',
+  'product_category',
+  'country_corridor',
+  'traffic_source',
+  'consent_granted',
+  'consent_withdrawn',
+]);
+
+const GENERIC_NON_PRODUCT_WORDS = new Set([
+  'and',
+  'the',
+  'for',
+  'with',
+  'all',
+  'other',
+  'general',
+  'daily',
+  'items',
+  'goods',
+  'products',
+  'product',
+  'supplies',
+  'supply',
+  'parts',
+  'materials',
+  'accessories',
+  'accessory',
+  'equipment',
+  'merchandise',
+  'wholesale',
+  'home',
+  'mens',
+  'men',
+  'womens',
+  'women',
+  'kids',
+  'children',
+  'childrens',
+  'adult',
+  'use',
+  'care',
+  'industry',
+  'industrial',
+  'personal',
+  'small',
+  'mini',
+  'manual',
+  'custom',
+  'new',
+  'hot',
+]);
+
+const SUPPLEMENTAL_RECOGNIZED_KEYWORDS = [
+  'toy',
+  'toys',
+  'plush',
+  'plush toys',
+  'hardware',
+  'kitchen',
+  'kitchenware',
+  'jewelry',
+  'socks',
+  'textile',
+  'textiles',
+  'bedding',
+  'watches',
+  'watch',
+  'shoes',
+  'footwear',
+  'electronics',
+  'lighting',
+  'led',
+  'led lighting',
+  'cosmetics',
+  'beauty',
+  'stationery',
+  'sports',
+  'outdoor',
+  'bags',
+  'luggage',
+  'eyewear',
+  'glasses',
+  'pet',
+  'pets',
+  'auto',
+  'automotive',
+  'crafts',
+  'gifts',
+  'furniture',
+  'appliances',
+  'machinery',
+  'packaging',
+  'fitness',
+  'fitness balls',
+  'flowers',
+  'hair',
+  'apparel',
+  'clothing',
+  'hats',
+  'belts',
+  'curtains',
+  'curtain',
 ];
+
+function normalizeKeywordKey(val: string): string {
+  return val
+    .toLowerCase()
+    .replace(/['’`]/g, '')
+    .replace(/[\r\n\t\0]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildRecognizedSearchKeywords(): Map<string, string> {
+  const map = new Map<string, string>();
+  const register = (raw: string, canonical?: string) => {
+    const key = normalizeKeywordKey(raw);
+    if (!key || key.length < 2 || key.length > 80) return;
+    if (GENERIC_NON_PRODUCT_WORDS.has(key)) return;
+    if (/^\d+$/.test(key)) return;
+    if (!map.has(key)) {
+      map.set(key, (canonical || key).slice(0, 80));
+    }
+  };
+
+  for (const hub of CATEGORY_HUBS) {
+    register(hub.searchQuery);
+    register(hub.slug.replace(/-/g, ' '), hub.shortName.toLowerCase());
+    register(hub.shortName);
+    const zhLabel = hub.chineseCategory.split('(')[0]?.trim();
+    if (zhLabel) register(zhLabel, hub.searchQuery);
+    for (const part of hub.shortName.split(/[&,/\s]+/)) {
+      if (part.length >= 3) register(part);
+    }
+  }
+
+  for (const [zh, en] of Object.entries(CHINESE_CATEGORY_MAP)) {
+    register(zh, en.toLowerCase());
+    register(en);
+    for (const part of en.split(/[&,/\s]+/)) {
+      if (part.length >= 3) register(part);
+    }
+  }
+
+  for (const terms of Object.values(LOCALIZED_CATEGORY_TERMS)) {
+    for (const [en, localized] of Object.entries(terms)) {
+      register(localized, en.toLowerCase());
+    }
+  }
+
+  for (const kw of SUPPLEMENTAL_RECOGNIZED_KEYWORDS) {
+    register(kw);
+  }
+
+  return map;
+}
+
+const RECOGNIZED_SEARCH_KEYWORDS = buildRecognizedSearchKeywords();
 
 const tableReady = new WeakSet<object>();
 
@@ -58,6 +207,7 @@ export interface WhatsAppTrackingFlags {
   trackingEnabled: boolean;
   referenceEnabled: boolean;
   requireConsent: boolean;
+  cleanupEnabled: boolean;
 }
 
 export interface SanitizedWhatsAppClick {
@@ -74,6 +224,12 @@ export interface SanitizedWhatsAppClick {
   channel: 'website_whatsapp';
   status: 'WhatsApp Clicked';
   consentGranted: boolean;
+  consentWithdrawn: boolean;
+}
+
+function cleanSingleLine(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val.replace(/[\r\n\0]+/g, ' ').trim().slice(0, maxLen);
 }
 
 function readEnvFlag(env: Record<string, unknown> | undefined, key: string): string | undefined {
@@ -89,11 +245,13 @@ export function resolveWhatsAppTrackingFlags(env?: Record<string, unknown>): Wha
   const enabledVal = readEnvFlag(env, 'PUBLIC_WA_TRACKING_ENABLED');
   const referenceVal = readEnvFlag(env, 'PUBLIC_WA_REFERENCE_ENABLED');
   const consentVal = readEnvFlag(env, 'PUBLIC_WA_TRACKING_REQUIRE_CONSENT');
+  const cleanupVal = readEnvFlag(env, 'PUBLIC_WA_CLEANUP_ENABLED');
 
   return {
     trackingEnabled: enabledVal === 'true',
     referenceEnabled: enabledVal === 'true' && referenceVal === 'true',
     requireConsent: consentVal !== 'false',
+    cleanupEnabled: cleanupVal === 'true',
   };
 }
 
@@ -141,30 +299,27 @@ export function sanitizeTrafficSource(raw: unknown): string {
   }
 }
 
-export function sanitizeSearchKeyword(raw: unknown): string {
+/**
+ * Strictly classify search keywords against the static sourcing catalog allowlist.
+ * Any unrecognized free-text query (including names, emails, phones, or company strings)
+ * is omitted ('') so arbitrary personal information is never persisted.
+ */
+export function classifyRecognizedSearchKeyword(raw: unknown): string {
   const clean = cleanSingleLine(raw, 80);
   if (!clean) return '';
-  // Guard against accidentally copied email addresses or phone numbers in search inputs
-  if (clean.includes('@') || /\d{7,}/.test(clean.replace(/[\s()-]/g, ''))) {
+  if (clean.includes('@') || /\d{5,}/.test(clean.replace(/[\s()-]/g, ''))) {
     return '';
   }
-  return clean;
-}
-
-function sanitizeOptionalSlug(raw: unknown, maxLen: number): string | null {
-  if (raw === undefined || raw === null || raw === '') return '';
-  if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return '';
-  if (trimmed.length > maxLen || !/^[A-Za-z0-9_-]+$/.test(trimmed)) return null;
-  return trimmed;
+  const normalized = normalizeKeywordKey(clean);
+  if (!normalized) return '';
+  return RECOGNIZED_SEARCH_KEYWORDS.get(normalized) ?? '';
 }
 
 export function validateWhatsAppClickPayload(
   raw: Record<string, unknown>
 ): { ok: true; data: SanitizedWhatsAppClick } | { ok: false; error: string } {
-  for (const key of FORBIDDEN_PII_FIELDS) {
-    if (key in raw && raw[key] !== undefined && raw[key] !== null && raw[key] !== '') {
+  for (const key of Object.keys(raw)) {
+    if (!ALLOWED_PAYLOAD_KEYS.has(key)) {
       return { ok: false, error: `Unsupported field: ${key}.` };
     }
   }
@@ -200,14 +355,35 @@ export function validateWhatsAppClickPayload(
     return { ok: false, error: 'Invalid search_keyword.' };
   }
 
-  const supplierId = sanitizeOptionalSlug(raw.supplier_id, 32);
-  if (supplierId === null) return { ok: false, error: 'Invalid supplier_id.' };
+  let supplierId = '';
+  if (raw.supplier_id !== undefined && raw.supplier_id !== null && raw.supplier_id !== '') {
+    if (typeof raw.supplier_id !== 'string') return { ok: false, error: 'Invalid supplier_id.' };
+    const trimmed = raw.supplier_id.trim();
+    if (trimmed && !/^\d{1,16}$/.test(trimmed)) {
+      return { ok: false, error: 'Invalid supplier_id.' };
+    }
+    supplierId = trimmed;
+  }
 
-  const productCategory = sanitizeOptionalSlug(raw.product_category, 80);
-  if (productCategory === null) return { ok: false, error: 'Invalid product_category.' };
+  let productCategory = '';
+  if (raw.product_category !== undefined && raw.product_category !== null && raw.product_category !== '') {
+    if (typeof raw.product_category !== 'string') return { ok: false, error: 'Invalid product_category.' };
+    const trimmed = raw.product_category.trim();
+    if (trimmed && !VALID_CATEGORY_SLUGS.has(trimmed)) {
+      return { ok: false, error: 'Invalid product_category.' };
+    }
+    productCategory = trimmed;
+  }
 
-  const countryCorridor = sanitizeOptionalSlug(raw.country_corridor, 64);
-  if (countryCorridor === null) return { ok: false, error: 'Invalid country_corridor.' };
+  let countryCorridor = '';
+  if (raw.country_corridor !== undefined && raw.country_corridor !== null && raw.country_corridor !== '') {
+    if (typeof raw.country_corridor !== 'string') return { ok: false, error: 'Invalid country_corridor.' };
+    const trimmed = raw.country_corridor.trim();
+    if (trimmed && !VALID_COUNTRY_CORRIDOR_SLUGS.has(trimmed)) {
+      return { ok: false, error: 'Invalid country_corridor.' };
+    }
+    countryCorridor = trimmed;
+  }
 
   if (raw.traffic_source !== undefined && raw.traffic_source !== null && typeof raw.traffic_source !== 'string') {
     return { ok: false, error: 'Invalid traffic_source.' };
@@ -221,7 +397,7 @@ export function validateWhatsAppClickPayload(
       sourcePage,
       ctaSource,
       locale: rawLocale,
-      searchKeyword: sanitizeSearchKeyword(raw.search_keyword),
+      searchKeyword: classifyRecognizedSearchKeyword(raw.search_keyword),
       supplierId,
       productCategory,
       countryCorridor,
@@ -229,6 +405,7 @@ export function validateWhatsAppClickPayload(
       channel: 'website_whatsapp',
       status: 'WhatsApp Clicked',
       consentGranted: raw.consent_granted === true,
+      consentWithdrawn: raw.consent_withdrawn === true,
     },
   };
 }
@@ -333,4 +510,93 @@ export async function purgeExpiredWhatsAppClicks(
     .bind(nowSec, safeLimit)
     .run();
   return Number(res?.meta?.changes ?? 0);
+}
+
+export async function purgeAllExpiredWhatsAppClicks(
+  db: any,
+  nowSec = Math.floor(Date.now() / 1000),
+  opts: { batchLimit?: number; maxBatches?: number } = {}
+): Promise<{ deleted: number; batches: number }> {
+  if (!db) return { deleted: 0, batches: 0 };
+  const batchLimit = Math.max(1, Math.min(500, Math.floor(opts.batchLimit ?? 200)));
+  const maxBatches = Math.max(1, Math.min(100, Math.floor(opts.maxBatches ?? 25)));
+  let totalDeleted = 0;
+  let batches = 0;
+
+  while (batches < maxBatches) {
+    const deleted = await purgeExpiredWhatsAppClicks(db, nowSec, batchLimit);
+    batches += 1;
+    totalDeleted += deleted;
+    if (deleted < batchLimit) break;
+  }
+
+  return { deleted: totalDeleted, batches };
+}
+
+export async function runScheduledWhatsAppRetentionCleanup(
+  env: Record<string, unknown> | undefined,
+  nowSec = Math.floor(Date.now() / 1000)
+): Promise<{ executed: boolean; reason?: string; deleted: number; batches: number }> {
+  const flags = resolveWhatsAppTrackingFlags(env);
+  if (!flags.cleanupEnabled) {
+    return { executed: false, reason: 'cleanup_disabled', deleted: 0, batches: 0 };
+  }
+  const db = env?.DB;
+  if (!db) {
+    return { executed: false, reason: 'db_unavailable', deleted: 0, batches: 0 };
+  }
+  const result = await purgeAllExpiredWhatsAppClicks(db, nowSec);
+  console.info(JSON.stringify({ event: 'wa_retention_cleanup', deleted: result.deleted, batches: result.batches }));
+  return { executed: true, ...result };
+}
+
+/**
+ * Phase 4 helper contract: exclude expired records (expires_at <= nowSec) on all admin reads
+ * and filter strictly to channel = 'website_whatsapp' so CHATBOT_DB.handover_clicks remain distinct.
+ */
+export async function queryActiveWebsiteWhatsAppClicks(
+  db: any,
+  opts: {
+    nowSec?: number;
+    referenceId?: string;
+    ctaSource?: string;
+    locale?: string;
+    limit?: number;
+  } = {}
+): Promise<Record<string, unknown>[]> {
+  if (!db) return [];
+  await ensureWhatsAppClicksTable(db);
+  const nowSec = opts.nowSec ?? Math.floor(Date.now() / 1000);
+  const clauses = ["channel = 'website_whatsapp'", 'expires_at > ?'];
+  const params: unknown[] = [nowSec];
+
+  if (opts.referenceId) {
+    clauses.push('reference_id = ?');
+    params.push(opts.referenceId.trim().toUpperCase());
+  }
+  if (opts.ctaSource && WA_CTA_SOURCES.has(opts.ctaSource)) {
+    clauses.push('cta_source = ?');
+    params.push(opts.ctaSource);
+  }
+  if (opts.locale && WA_ALLOWED_LOCALES.has(opts.locale)) {
+    clauses.push('locale = ?');
+    params.push(opts.locale);
+  }
+
+  const limit = Math.max(1, Math.min(200, Math.floor(opts.limit ?? 50)));
+  params.push(limit);
+
+  const res = await db
+    .prepare(
+      `SELECT event_id, reference_id, clicked_at, expires_at, source_page, cta_source,
+              locale, search_keyword, supplier_id, product_category, country_corridor,
+              traffic_source, channel, status
+       FROM whatsapp_clicks
+       WHERE ${clauses.join(' AND ')}
+       ORDER BY clicked_at DESC
+       LIMIT ?`
+    )
+    .bind(...params)
+    .all();
+  return Array.isArray(res?.results) ? res.results : [];
 }

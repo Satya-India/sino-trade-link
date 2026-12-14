@@ -23,6 +23,7 @@ declare namespace App {
 }
 
 interface Window {
+  __stlSetWhatsAppTrackingConsent?: (granted: boolean | null) => void;
   __stlTrackWhatsAppAction?: (opts: {
     ctaSource: string;
     url: string;

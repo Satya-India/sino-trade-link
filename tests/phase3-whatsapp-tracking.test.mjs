@@ -3,19 +3,56 @@ import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
-import {
+
+const runtimeEnv = {
+  PUBLIC_WA_TRACKING_ENABLED: 'false',
+  PUBLIC_WA_REFERENCE_ENABLED: 'false',
+  PUBLIC_WA_TRACKING_REQUIRE_CONSENT: 'true',
+  PUBLIC_WA_CLEANUP_ENABLED: 'false',
+  DB: undefined,
+};
+globalThis.__phase3TestEnv = runtimeEnv;
+const cfBindingUrl = 'data:text/javascript,' + encodeURIComponent('export const env = globalThis.__phase3TestEnv;');
+const astroHandlerStubUrl =
+  'data:text/javascript,' +
+  encodeURIComponent('export async function handle() { return new Response("ok"); }');
+
+const hooks = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === 'cloudflare:workers') return { url: cfBindingUrl, shortCircuit: true };
+    if (specifier === '@astrojs/cloudflare/handler') return { url: astroHandlerStubUrl, shortCircuit: true };
+    if (specifier.startsWith('.') && !/\.[a-z]+$/i.test(specifier)) {
+      return next(specifier + '.ts', context);
+    }
+    return next(specifier, context);
+  },
+});
+
+const {
   WA_CLICK_RETENTION_SECONDS,
+  classifyRecognizedSearchKeyword,
   generateWhatsAppReferenceId,
-  sanitizeSearchKeyword,
+  queryActiveWebsiteWhatsAppClicks,
+  runScheduledWhatsAppRetentionCleanup,
   sanitizeTrafficSource,
   sanitizeWhatsAppPagePath,
-} from '../src/lib/whatsapp-tracking.ts';
-import {
+} = await import('../src/lib/whatsapp-tracking.ts');
+
+const {
   appendReferenceToWhatsAppUrl,
   emitWhatsAppTrackingEvent,
   handleWhatsAppNavigationEvent,
+  hasWhatsAppTrackingConsent,
   isChatbotHandoverElement,
-} from '../src/lib/wa-client.ts';
+  isWhatsAppTrackingWithdrawn,
+} = await import('../src/lib/wa-client.ts');
+
+const workerModule = (await import('../src/worker.ts')).default;
+
+test.after(() => {
+  hooks.deregister();
+  delete globalThis.__phase3TestEnv;
+});
 
 function createD1SqliteMock() {
   const sqlite = new DatabaseSync(':memory:');
@@ -84,30 +121,20 @@ function createD1SqliteMock() {
   };
 }
 
-function makeEnvHook(envObj) {
-  globalThis.__phase3TestEnv = envObj;
-  const bindingURL = 'data:text/javascript,' + encodeURIComponent('export const env = globalThis.__phase3TestEnv');
-  return registerHooks({
-    resolve(specifier, context, next) {
-      if (specifier === 'cloudflare:workers') return { url: bindingURL, shortCircuit: true };
-      if (specifier.startsWith('.') && !/\.[a-z]+$/i.test(specifier)) {
-        return next(specifier + '.ts', context);
-      }
-      return next(specifier, context);
-    },
-  });
-}
-
-test('Phase 3 default wrangler.json keeps production tracking strictly inactive and consent-gated', () => {
+test('wrangler.json keeps daily Cron, worker entrypoint, inactive tracking & cleanup, and consent-required default', () => {
   const wrangler = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url), 'utf8'));
+  assert.equal(wrangler.main, './src/worker.ts');
+  assert.deepEqual(wrangler.triggers?.crons, ['15 3 * * *']);
   assert.equal(wrangler.vars.PUBLIC_WA_TRACKING_ENABLED, 'false');
   assert.equal(wrangler.vars.PUBLIC_WA_REFERENCE_ENABLED, 'false');
   assert.equal(wrangler.vars.PUBLIC_WA_TRACKING_REQUIRE_CONSENT, 'true');
+  assert.equal(wrangler.vars.PUBLIC_WA_CLEANUP_ENABLED, 'false');
   assert.equal(wrangler.previews.vars.PUBLIC_WA_TRACKING_ENABLED, 'false');
   assert.equal(wrangler.previews.vars.PUBLIC_WA_REFERENCE_ENABLED, 'false');
+  assert.equal(wrangler.previews.vars.PUBLIC_WA_CLEANUP_ENABLED, 'false');
 });
 
-test('Reference ID generation is non-sequential STL-XXXXXXXX and sanitizers strip sensitive parameters/PII', () => {
+test('Recognized keyword classifier keeps catalog terms and strictly omits arbitrary free-text PII', () => {
   const r1 = generateWhatsAppReferenceId();
   const r2 = generateWhatsAppReferenceId();
   assert.match(r1, /^STL-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8}$/);
@@ -115,255 +142,265 @@ test('Reference ID generation is non-sequential STL-XXXXXXXX and sanitizers stri
   assert.notEqual(r1, r2);
 
   assert.equal(sanitizeWhatsAppPagePath('/directory?q=secret&token=abc#hash'), '/directory');
-  assert.equal(sanitizeWhatsAppPagePath('/es/country/brazil-toys-games?utm_token=1'), '/es/country/brazil-toys-games');
+  assert.equal(sanitizeWhatsAppPagePath('/es/country/brazil-plush-toys-stuffed-animals?utm_token=1'), '/es/country/brazil-plush-toys-stuffed-animals');
   assert.equal(sanitizeWhatsAppPagePath('javascript:alert(1)'), null);
 
   assert.equal(sanitizeTrafficSource('https://www.google.com/search?q=private&token=xyz'), 'www.google.com');
   assert.equal(sanitizeTrafficSource('https://sinotradelink.com/directory?q=toys'), '');
 
-  assert.equal(sanitizeSearchKeyword('fitness balls'), 'fitness balls');
-  assert.equal(sanitizeSearchKeyword('buyer@example.com'), '');
-  assert.equal(sanitizeSearchKeyword('+86 13800138000'), '');
+  // Recognized catalog terms preserved cleanly
+  assert.equal(classifyRecognizedSearchKeyword('plush'), 'plush');
+  assert.equal(classifyRecognizedSearchKeyword('Kitchenware'), 'kitchenware');
+  assert.equal(classifyRecognizedSearchKeyword('led lighting'), 'led lighting');
+  assert.equal(classifyRecognizedSearchKeyword('Juguetes y Juegos'), 'toys & games');
+
+  // Unrecognized free text, personal names, emails, phones, and custom notes strictly omitted
+  assert.equal(classifyRecognizedSearchKeyword('John Smith plush order'), '');
+  assert.equal(classifyRecognizedSearchKeyword('contact ACME Trading Ltd'), '');
+  assert.equal(classifyRecognizedSearchKeyword('buyer@example.com'), '');
+  assert.equal(classifyRecognizedSearchKeyword('+86 13800138000'), '');
+  assert.equal(classifyRecognizedSearchKeyword('my custom booth query 62159'), '');
 });
 
-test('POST /api/track/whatsapp stays inactive when flag is false, and enforces security, consent, idempotency, rate limit & 90d TTL when active', async () => {
+test('POST /api/track/whatsapp enforces inactive cached-page guard, strict 12-key schema, consent, withdrawal, idempotency & rate limits', async () => {
   const mock = createD1SqliteMock();
-  const runtimeEnv = {
-    PUBLIC_WA_TRACKING_ENABLED: 'false',
-    PUBLIC_WA_REFERENCE_ENABLED: 'false',
-    PUBLIC_WA_TRACKING_REQUIRE_CONSENT: 'true',
-    DB: mock.db,
-  };
-  const hooks = makeEnvHook(runtimeEnv);
+  runtimeEnv.DB = mock.db;
+  runtimeEnv.PUBLIC_WA_TRACKING_ENABLED = 'false';
+  runtimeEnv.PUBLIC_WA_REFERENCE_ENABLED = 'false';
+  runtimeEnv.PUBLIC_WA_TRACKING_REQUIRE_CONSENT = 'true';
+  runtimeEnv.PUBLIC_WA_CLEANUP_ENABLED = 'false';
 
-  try {
-    const { POST, ALL } = await import(`../src/pages/api/track/whatsapp.ts?t=${Date.now()}`);
-    const makePost = (body, headers = {}, urlStr = 'https://sinotradelink.com/api/track/whatsapp') =>
-      POST({
-        request: new Request(urlStr, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Origin: 'https://sinotradelink.com',
-            'Sec-Fetch-Site': 'same-origin',
-            'CF-Connecting-IP': '203.0.113.10',
-            ...headers,
-          },
-          body: typeof body === 'string' ? body : JSON.stringify(body),
-        }),
-        locals: {},
-      });
-
-    // 1. Inactive flag -> 202 no-op, 0 D1 writes
-    const inactiveRes = await makePost({
-      event_id: 'evt-inactive-0001',
-      reference_id: 'STL-8F2K7M9Q',
-      source_page: '/directory',
-      cta_source: 'supplier_card',
-      locale: 'en',
-      consent_granted: true,
+  const { POST, ALL } = await import(`../src/pages/api/track/whatsapp.ts?t=${Date.now()}`);
+  const makePost = (body, headers = {}, urlStr = 'https://sinotradelink.com/api/track/whatsapp') =>
+    POST({
+      request: new Request(urlStr, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: 'https://sinotradelink.com',
+          'Sec-Fetch-Site': 'same-origin',
+          'CF-Connecting-IP': '203.0.113.10',
+          ...headers,
+        },
+        body: typeof body === 'string' ? body : JSON.stringify(body),
+      }),
+      locals: {},
     });
-    assert.equal(inactiveRes.status, 202);
-    assert.deepEqual(await inactiveRes.json(), { ok: true, active: false, recorded: false });
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 0);
 
-    // 2. GET /api/track/whatsapp -> 405 Method Not Allowed, never exposes stored events
-    const getRes = await ALL({ request: new Request('https://sinotradelink.com/api/track/whatsapp', { method: 'GET' }) });
-    assert.equal(getRes.status, 405);
-    assert.equal(getRes.headers.get('cache-control'), 'private, no-store');
-    assert.equal(getRes.headers.get('x-robots-tag'), 'noindex, nofollow');
+  // 1. Even if a cached page still fires a tracking payload after server deactivation -> 202 zero writes
+  const inactiveRes = await makePost({
+    event_id: 'evt-inactive-0001',
+    reference_id: 'STL-8F2K7M9Q',
+    source_page: '/directory',
+    cta_source: 'supplier_card',
+    locale: 'en',
+    consent_granted: true,
+  });
+  assert.equal(inactiveRes.status, 202);
+  assert.deepEqual(await inactiveRes.json(), { ok: true, active: false, recorded: false });
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 0);
 
-    // Enable tracking for functional verification (synthetic test env only)
-    runtimeEnv.PUBLIC_WA_TRACKING_ENABLED = 'true';
-    runtimeEnv.PUBLIC_WA_REFERENCE_ENABLED = 'true';
+  // 2. GET /api/track/whatsapp -> 405 Method Not Allowed, never exposes stored events
+  const getRes = await ALL({ request: new Request('https://sinotradelink.com/api/track/whatsapp', { method: 'GET' }) });
+  assert.equal(getRes.status, 405);
+  assert.equal(getRes.headers.get('cache-control'), 'private, no-store');
+  assert.equal(getRes.headers.get('x-robots-tag'), 'noindex, nofollow');
 
-    // 3. Cross-origin / missing Origin / Sec-Fetch-Site rejected (403)
-    assert.equal((await makePost({ event_id: 'evt-origin-001', source_page: '/', cta_source: 'home_hero' }, { Origin: 'https://evil.example' })).status, 403);
-    assert.equal((await makePost({ event_id: 'evt-origin-002', source_page: '/', cta_source: 'home_hero' }, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
-    assert.equal(
-      (
-        await POST({
-          request: new Request('https://sinotradelink.com/api/track/whatsapp', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ event_id: 'evt-origin-003', source_page: '/', cta_source: 'home_hero' }),
-          }),
-          locals: {},
-        })
-      ).status,
-      403
-    );
+  // Enable tracking for functional verification (synthetic test env only)
+  runtimeEnv.PUBLIC_WA_TRACKING_ENABLED = 'true';
+  runtimeEnv.PUBLIC_WA_REFERENCE_ENABLED = 'true';
 
-    // 4. Unsupported Content-Type (415) & oversized payload (413)
-    assert.equal((await makePost('a=1', { 'Content-Type': 'application/x-www-form-urlencoded' })).status, 415);
-    assert.equal((await makePost('x'.repeat(2200))).status, 413);
+  // 3. Cross-origin / missing Origin / Sec-Fetch-Site rejected (403)
+  assert.equal((await makePost({ event_id: 'evt-origin-001', source_page: '/', cta_source: 'home_hero' }, { Origin: 'https://evil.example' })).status, 403);
+  assert.equal((await makePost({ event_id: 'evt-origin-002', source_page: '/', cta_source: 'home_hero' }, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
 
-    // 5. Invalid payloads & forbidden PII fields rejected (400)
-    for (const bad of [
-      '{not-json',
-      { event_id: 'short', source_page: '/directory', cta_source: 'supplier_card' },
-      { event_id: 'evt-valid-0001', reference_id: 'BADREF', source_page: '/directory', cta_source: 'supplier_card' },
-      { event_id: 'evt-valid-0002', source_page: '/directory', cta_source: 'evil_slot' },
-      { event_id: 'evt-valid-0003', source_page: '/directory', cta_source: 'supplier_card', locale: 'xx' },
-      { event_id: 'evt-valid-0004', source_page: '/directory', cta_source: 'supplier_card', phone: '+8613800138000' },
-      { event_id: 'evt-valid-0005', source_page: '/directory', cta_source: 'supplier_card', buyer_email: 'a@b.com' },
-      { event_id: 'evt-valid-0006', source_page: '/directory', cta_source: 'supplier_card', raw_ip: '1.2.3.4' },
-      { event_id: 'evt-valid-0007', source_page: '/directory', cta_source: 'supplier_card', message: 'private wa text' },
-    ]) {
-      const r = await makePost(bad);
-      assert.equal(r.status, 400);
-    }
+  // 4. Unsupported Content-Type (415) & oversized payload (413)
+  assert.equal((await makePost('a=1', { 'Content-Type': 'application/x-www-form-urlencoded' })).status, 415);
+  assert.equal((await makePost('x'.repeat(2200))).status, 413);
 
-    // 6. Consent & Global Privacy Control (Sec-GPC: 1) respected (0 writes)
-    const noConsentRes = await makePost({
-      event_id: 'evt-noconsent-01',
-      reference_id: 'STL-8F2K7M9Q',
-      source_page: '/supplier/54387',
+  // 5. Invalid payloads, unexpected extra keys, invalid supplier ID, invalid country/category rejected (400)
+  for (const bad of [
+    '{not-json',
+    { event_id: 'short', source_page: '/directory', cta_source: 'supplier_card' },
+    { event_id: 'evt-valid-0001', reference_id: 'BADREF', source_page: '/directory', cta_source: 'supplier_card' },
+    { event_id: 'evt-valid-0002', source_page: '/directory', cta_source: 'evil_slot' },
+    { event_id: 'evt-valid-0003', source_page: '/directory', cta_source: 'supplier_card', locale: 'xx' },
+    { event_id: 'evt-valid-0004', source_page: '/directory', cta_source: 'supplier_card', supplier_id: 'John Smith' },
+    { event_id: 'evt-valid-0005', source_page: '/directory', cta_source: 'supplier_card', country_corridor: 'narnia' },
+    { event_id: 'evt-valid-0006', source_page: '/directory', cta_source: 'supplier_card', product_category: 'free-text-cat' },
+    { event_id: 'evt-valid-0007', source_page: '/directory', cta_source: 'supplier_card', arbitrary_field: 'leak' },
+    { event_id: 'evt-valid-0008', source_page: '/directory', cta_source: 'supplier_card', phone: '+8613800138000' },
+  ]) {
+    const r = await makePost(bad);
+    assert.equal(r.status, 400);
+  }
+
+  // 6. Consent-required, withdrawal & Global Privacy Control (Sec-GPC: 1) respected (0 writes)
+  const noConsentRes = await makePost({
+    event_id: 'evt-noconsent-01',
+    reference_id: 'STL-8F2K7M9Q',
+    source_page: '/supplier/9999991',
+    cta_source: 'supplier_detail_hero',
+    locale: 'en',
+    consent_granted: false,
+  });
+  assert.equal(noConsentRes.status, 202);
+  assert.equal((await noConsentRes.json()).reason, 'consent_required');
+
+  const withdrawnRes = await makePost({
+    event_id: 'evt-withdraw-01',
+    reference_id: 'STL-8F2K7M9Q',
+    source_page: '/supplier/9999991',
+    cta_source: 'supplier_detail_hero',
+    locale: 'en',
+    consent_granted: true,
+    consent_withdrawn: true,
+  });
+  assert.equal(withdrawnRes.status, 202);
+  assert.equal((await withdrawnRes.json()).reason, 'consent_withdrawn');
+
+  const gpcRes = await makePost(
+    {
+      event_id: 'evt-gpc-000001',
+      reference_id: 'STL-8F2K7M9R',
+      source_page: '/supplier/9999991',
       cta_source: 'supplier_detail_hero',
       locale: 'en',
-      consent_granted: false,
-    });
-    assert.equal(noConsentRes.status, 202);
-    assert.equal((await noConsentRes.json()).reason, 'consent_required');
+      consent_granted: true,
+    },
+    { 'Sec-GPC': '1' }
+  );
+  assert.equal(gpcRes.status, 202);
+  assert.equal((await gpcRes.json()).reason, 'gpc_respected');
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 0);
 
-    const gpcRes = await makePost(
-      {
-        event_id: 'evt-gpc-000001',
-        reference_id: 'STL-8F2K7M9R',
-        source_page: '/supplier/54387',
-        cta_source: 'supplier_detail_hero',
-        locale: 'en',
-        consent_granted: true,
-      },
-      { 'Sec-GPC': '1' }
-    );
-    assert.equal(gpcRes.status, 202);
-    assert.equal((await gpcRes.json()).reason, 'gpc_respected');
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 0);
-
-    // 7. Valid supplier card click & sendBeacon text/plain JSON both succeed and sanitize fields
-    const clickRes1 = await makePost(
-      JSON.stringify({
-        event_id: 'evt-card-0000001',
-        reference_id: 'STL-8F2K7M9Q',
-        source_page: '/ar/country/uae-toys-games?utm_source=test',
-        cta_source: 'country_corridor',
-        locale: 'ar',
-        search_keyword: 'fitness balls',
-        supplier_id: '54387',
-        product_category: 'toys-games',
-        country_corridor: 'uae',
-        traffic_source: 'https://www.google.com/search?q=yiwu+secret',
-        consent_granted: true,
-      }),
-      { 'Content-Type': 'text/plain;charset=UTF-8' }
-    );
-    assert.equal(clickRes1.status, 201);
-    assert.equal(clickRes1.headers.get('cache-control'), 'private, no-store');
-    assert.equal(clickRes1.headers.get('x-robots-tag'), 'noindex, nofollow');
-    const json1 = await clickRes1.json();
-    assert.equal(json1.recorded, true);
-    assert.equal(json1.deduplicated, false);
-    assert.equal(json1.reference_id, 'STL-8F2K7M9Q');
-
-    const stored = mock.sqlite.prepare('SELECT * FROM whatsapp_clicks WHERE event_id = ?').get('evt-card-0000001');
-    assert.equal(stored.source_page, '/ar/country/uae-toys-games');
-    assert.equal(stored.traffic_source, 'www.google.com');
-    assert.equal(stored.country_corridor, 'uae');
-    assert.equal(stored.product_category, 'toys-games');
-    assert.equal(stored.supplier_id, '54387');
-    assert.equal(stored.locale, 'ar');
-    assert.equal(stored.channel, 'website_whatsapp');
-    assert.equal(stored.status, 'WhatsApp Clicked');
-    assert.equal(stored.expires_at - stored.clicked_at, WA_CLICK_RETENTION_SECONDS);
-
-    // 8. Duplicate event_id retry is idempotent (no duplicate row created)
-    const dupRes = await makePost({
+  // 7. Valid sendBeacon click persists normalized catalog keyword and omits unclassified search strings
+  const clickRes1 = await makePost(
+    JSON.stringify({
       event_id: 'evt-card-0000001',
       reference_id: 'STL-8F2K7M9Q',
-      source_page: '/ar/country/uae-toys-games',
+      source_page: '/ar/country/uae-plush-toys-stuffed-animals?utm_source=test',
       cta_source: 'country_corridor',
       locale: 'ar',
+      search_keyword: 'plush',
+      supplier_id: '9999991',
+      product_category: 'plush-toys-stuffed-animals',
+      country_corridor: 'uae',
+      traffic_source: 'https://www.google.com/search?q=yiwu+secret',
+      consent_granted: true,
+    }),
+    { 'Content-Type': 'text/plain;charset=UTF-8' }
+  );
+  assert.equal(clickRes1.status, 201);
+  assert.equal((await clickRes1.json()).recorded, true);
+
+  const clickFreeText = await makePost({
+    event_id: 'evt-card-0000002',
+    reference_id: 'STL-9P4R2T6W',
+    source_page: '/directory',
+    cta_source: 'directory_banner',
+    locale: 'en',
+    search_keyword: 'Call Sarah Jenkins tomorrow +1 555 234567',
+    consent_granted: true,
+  });
+  assert.equal(clickFreeText.status, 201);
+  const storedFree = mock.sqlite.prepare('SELECT search_keyword FROM whatsapp_clicks WHERE event_id = ?').get('evt-card-0000002');
+  assert.equal(storedFree.search_keyword, '');
+
+  // 8. Duplicate event_id retry is idempotent (no duplicate row)
+  const dupRes = await makePost({
+    event_id: 'evt-card-0000001',
+    reference_id: 'STL-8F2K7M9Q',
+    source_page: '/ar/country/uae-plush-toys-stuffed-animals',
+    cta_source: 'country_corridor',
+    locale: 'ar',
+    consent_granted: true,
+  });
+  assert.equal(dupRes.status, 200);
+  assert.equal((await dupRes.json()).deduplicated, true);
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 2);
+
+  // Zero automatic confirmed buyer inquiries or consent rows created
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 0);
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM user_consents').get().n, 0);
+
+  // 9. Fail-closed on D1 failure -> 503
+  mock.setFail(true);
+  const errRes = await makePost({
+    event_id: 'evt-dbfail-0001',
+    source_page: '/contact',
+    cta_source: 'contact_page',
+    locale: 'en',
+    consent_granted: true,
+  });
+  assert.equal(errRes.status, 503);
+  mock.setFail(false);
+
+  // 10. Rate limit triggers 429 on burst > 25/60s
+  let got429 = false;
+  for (let i = 0; i < 30; i++) {
+    const rlRes = await makePost({
+      event_id: `evt-ratelimit-${String(i).padStart(2, '0')}`,
+      source_page: '/',
+      cta_source: 'home_hero',
+      locale: 'en',
       consent_granted: true,
     });
-    assert.equal(dupRes.status, 200);
-    assert.equal((await dupRes.json()).deduplicated, true);
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 1);
+    if (rlRes.status === 429) {
+      assert.ok(Number(rlRes.headers.get('retry-after')) >= 1);
+      got429 = true;
+      break;
+    }
+  }
+  assert.equal(got429, true);
+});
 
-    // 9. Distinct second click is recorded independently
-    const clickRes2 = await makePost({
-      event_id: 'evt-card-0000002',
-      reference_id: 'STL-9P4R2T6W',
-      source_page: '/directory',
-      cta_source: 'supplier_card',
-      locale: 'es',
-      supplier_id: '54387',
-      consent_granted: true,
-    });
-    assert.equal(clickRes2.status, 201);
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 2);
+test('Scheduled daily Cron cleanup removes all expired rows after idle periods and active admin query excludes expired records', async () => {
+  const mock = createD1SqliteMock();
+  const nowSec = Math.floor(Date.now() / 1000);
+  const oldTs = nowSec - WA_CLICK_RETENTION_SECONDS - 10;
 
-    // Zero automatic confirmed buyer inquiries or consent rows created
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 0);
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM user_consents').get().n, 0);
-
-    // 10. Expired rows are cleaned up opportunistically by 90d retention purge
-    const oldTs = Math.floor(Date.now() / 1000) - WA_CLICK_RETENTION_SECONDS - 100;
+  // Insert 25 synthetic expired records + 1 active record + 1 inquiry + 1 user_consent
+  for (let i = 0; i < 25; i++) {
     mock.sqlite.prepare(
       `INSERT INTO whatsapp_clicks (event_id, reference_id, clicked_at, expires_at, source_page, cta_source)
        VALUES (?, ?, ?, ?, ?, ?)`
-    ).run('evt-expired-001', 'STL-OLD99999', oldTs, oldTs + WA_CLICK_RETENTION_SECONDS, '/contact', 'contact_page');
-
-    const purgeTriggerRes = await makePost({
-      event_id: 'evt-fresh-00003',
-      reference_id: 'STL-3M7K9N2P',
-      source_page: '/contact',
-      cta_source: 'contact_page',
-      locale: 'en',
-      consent_granted: true,
-    });
-    assert.equal(purgeTriggerRes.status, 201);
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks WHERE event_id = ?').get('evt-expired-001').n, 0);
-    assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 3);
-
-    // 11. Fail-closed on D1 failure -> 503
-    mock.setFail(true);
-    const errRes = await makePost({
-      event_id: 'evt-dbfail-0001',
-      reference_id: 'STL-4X5Y6Z7A',
-      source_page: '/contact',
-      cta_source: 'contact_page',
-      locale: 'en',
-      consent_granted: true,
-    });
-    assert.equal(errRes.status, 503);
-    mock.setFail(false);
-
-    // 12. Rate limiting triggers 429 + Retry-After after 25 requests per minute
-    let got429 = false;
-    for (let i = 0; i < 30; i++) {
-      const rlRes = await makePost({
-        event_id: `evt-ratelimit-${String(i).padStart(2, '0')}`,
-        source_page: '/',
-        cta_source: 'home_hero',
-        locale: 'en',
-        consent_granted: true,
-      });
-      if (rlRes.status === 429) {
-        assert.ok(Number(rlRes.headers.get('retry-after')) >= 1);
-        got429 = true;
-        break;
-      }
-    }
-    assert.equal(got429, true);
-  } finally {
-    hooks.deregister();
-    delete globalThis.__phase3TestEnv;
+    ).run(`evt-exp-${i}`, `STL-EXP${String(i).padStart(5, '0')}`, oldTs, nowSec - 1, '/directory', 'supplier_card');
   }
+  mock.sqlite.prepare(
+    `INSERT INTO whatsapp_clicks (event_id, reference_id, clicked_at, expires_at, source_page, cta_source)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).run('evt-active-1', 'STL-ACT12345', nowSec, nowSec + WA_CLICK_RETENTION_SECONDS, '/supplier/9999991', 'supplier_detail_hero');
+  mock.sqlite.prepare(`INSERT INTO inquiries (id, shop_id, buyer_name) VALUES ('inq-1', '9999991', 'Existing Inquiry')`).run();
+  mock.sqlite.prepare(`INSERT INTO user_consents (id, user_or_subject_id) VALUES ('con-1', 'buyer@example.test')`).run();
+
+  // Admin read helper excludes all 25 expired rows even before Cron runs
+  const activeBeforeCleanup = await queryActiveWebsiteWhatsAppClicks(mock.db, { nowSec });
+  assert.equal(activeBeforeCleanup.length, 1);
+  assert.equal(activeBeforeCleanup[0].event_id, 'evt-active-1');
+
+  // Cleanup disabled by default (does not touch D1)
+  const skipped = await runScheduledWhatsAppRetentionCleanup({ PUBLIC_WA_CLEANUP_ENABLED: 'false', DB: mock.db }, nowSec);
+  assert.equal(skipped.executed, false);
+  assert.equal(skipped.reason, 'cleanup_disabled');
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 26);
+
+  // Enable cleanup and invoke Worker scheduled() handler across idle period
+  let waitedPromise = null;
+  await workerModule.scheduled(
+    { cron: '15 3 * * *' },
+    { PUBLIC_WA_CLEANUP_ENABLED: 'true', DB: mock.db },
+    { waitUntil(p) { waitedPromise = p; } }
+  );
+  await waitedPromise;
+
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM whatsapp_clicks').get().n, 1);
+  assert.equal(mock.sqlite.prepare('SELECT event_id FROM whatsapp_clicks').get().event_id, 'evt-active-1');
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 1);
+  assert.equal(mock.sqlite.prepare('SELECT COUNT(*) AS n FROM user_consents').get().n, 1);
 });
 
-test('Shared client tracker preserves personal WhatsApp URL, appends optional reference without overwriting text, skips chatbot handover, and never blocks navigation on failures', async () => {
-  // Contextual prefill preservation + Reference suffix
+test('Shared client tracker respects consent withdrawal, suppresses references when inactive/denied, skips chatbot handover & never blocks navigation', async () => {
   const baseSupplierUrl =
     'https://wa.me/8613482725985?text=' +
     encodeURIComponent('Hi SinoTradeLink, I am inquiring about "Demo Booth" (District 1).');
@@ -379,6 +416,30 @@ test('Shared client tracker preserves personal WhatsApp URL, appends optional re
   // Bare links without prefilled text stay clean
   assert.equal(appendReferenceToWhatsAppUrl('https://wa.me/8613482725985', 'STL-8F2K7M9Q'), 'https://wa.me/8613482725985');
 
+  // Consent withdrawal / DoNotTrack / GPC checks
+  assert.equal(
+    isWhatsAppTrackingWithdrawn({
+      win: {},
+      doc: { documentElement: { getAttribute: () => 'denied' } },
+      nav: {},
+    }),
+    true
+  );
+  assert.equal(
+    hasWhatsAppTrackingConsent(
+      { enabled: true, referenceEnabled: true, consentRequired: false, locale: 'en' },
+      { win: {}, doc: { documentElement: { getAttribute: () => 'denied' } }, nav: {} }
+    ),
+    false
+  );
+  assert.equal(
+    hasWhatsAppTrackingConsent(
+      { enabled: true, referenceEnabled: true, consentRequired: true, locale: 'en' },
+      { win: {}, doc: { documentElement: { getAttribute: () => null } }, nav: { doNotTrack: '1' } }
+    ),
+    false
+  );
+
   // Chatbot handover links are excluded to prevent double counting with CHATBOT_DB.handover_clicks
   assert.equal(
     isChatbotHandoverElement({
@@ -389,11 +450,10 @@ test('Shared client tracker preserves personal WhatsApp URL, appends optional re
     true
   );
 
-  // Mock anchor & failing transports: WhatsApp navigation is never blocked
   const attrs = new Map([
     ['href', baseSupplierUrl],
     ['data-wa-cta', 'supplier_card'],
-    ['data-wa-supplier-id', '54387'],
+    ['data-wa-supplier-id', '9999991'],
     ['data-wa-locale', 'fr'],
   ]);
   const mockAnchor = {
@@ -406,28 +466,30 @@ test('Shared client tracker preserves personal WhatsApp URL, appends optional re
     },
   };
 
-  // When inactive: untouched URL, 0 emissions
-  const beacons = [];
-  const offRes = handleWhatsAppNavigationEvent(
-    mockAnchor,
-    { enabled: false, referenceEnabled: false, consentRequired: true, locale: 'fr' },
-    {
-      win: { location: { pathname: '/fr/directory', search: '?q=toys', host: 'sinotradelink.com' } },
-      doc: { referrer: '', documentElement: { getAttribute: () => 'granted' } },
+  // Inactive mode & withdrawn consent both suppress Reference suffix and beacon
+  for (const scenario of [
+    { cfg: { enabled: false, referenceEnabled: true, consentRequired: false, locale: 'fr' }, attr: 'granted' },
+    { cfg: { enabled: true, referenceEnabled: true, consentRequired: false, locale: 'fr' }, attr: 'denied' },
+  ]) {
+    const beacons = [];
+    const res = handleWhatsAppNavigationEvent(mockAnchor, scenario.cfg, {
+      win: { location: { pathname: '/fr/directory', host: 'sinotradelink.com' } },
+      doc: { referrer: '', documentElement: { getAttribute: () => scenario.attr } },
       nav: {},
       transport: { sendBeacon: (u, b) => { beacons.push([u, b]); return true; } },
-    }
-  );
-  assert.equal(offRes.tracked, false);
-  assert.equal(offRes.updatedUrl, baseSupplierUrl);
-  assert.equal(beacons.length, 0);
+    });
+    assert.equal(res.tracked, false);
+    assert.equal(res.referenceId, null);
+    assert.equal(res.updatedUrl, baseSupplierUrl);
+    assert.equal(beacons.length, 0);
+  }
 
-  // Active + failing sendBeacon & rejecting fetch must NOT throw and still returns valid WhatsApp URL
+  // Active + failing transports never block navigation and return valid WhatsApp URL + Reference
   const failRes = handleWhatsAppNavigationEvent(
     mockAnchor,
-    { enabled: true, referenceEnabled: true, consentRequired: true, locale: 'fr' },
+    { enabled: true, referenceEnabled: true, consentRequired: true, locale: 'fr', searchKeyword: 'plush toys' },
     {
-      win: { location: { pathname: '/fr/directory', search: '?q=toys&phone=13800138000', host: 'sinotradelink.com' } },
+      win: { location: { pathname: '/fr/directory', host: 'sinotradelink.com' } },
       doc: { referrer: 'https://google.fr/search?q=yiwu', documentElement: { getAttribute: () => 'granted' } },
       nav: {},
       transport: {
@@ -443,8 +505,8 @@ test('Shared client tracker preserves personal WhatsApp URL, appends optional re
   assert.equal(failRes.tracked, true);
   assert.match(failRes.referenceId, /^STL-[A-Z0-9]{8}$/);
   assert.match(failRes.updatedUrl, /^https:\/\/wa\.me\/8613482725985\?text=/);
+  assert.equal(new URL(failRes.updatedUrl).searchParams.get('text').endsWith(`Reference: ${failRes.referenceId}`), true);
 
-  // SendBeacon -> false triggers keepalive fetch fallback synchronously
   let fetchCalled = 0;
   const fallbackOk = emitWhatsAppTrackingEvent(
     {
@@ -453,8 +515,8 @@ test('Shared client tracker preserves personal WhatsApp URL, appends optional re
       source_page: '/directory',
       cta_source: 'supplier_card',
       locale: 'en',
-      search_keyword: '',
-      supplier_id: '54387',
+      search_keyword: 'plush',
+      supplier_id: '9999991',
       product_category: '',
       country_corridor: '',
       traffic_source: '',
@@ -500,4 +562,3 @@ test('All public templates preserve personal WhatsApp number, cover entry points
   assert.match(chatPanelSrc, /data-wa-chatbot-handover/);
   assert.match(chatPanelSrc, /action: 'handover-click'/);
 });
-

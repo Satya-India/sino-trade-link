@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sino-trade-link",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
+  "triggers": {
+    "crons": [
+      "15 3 * * *"
+    ]
+  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -21,7 +27,8 @@
     "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com",
     "PUBLIC_WA_TRACKING_ENABLED": "false",
     "PUBLIC_WA_REFERENCE_ENABLED": "false",
-    "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true"
+    "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true",
+    "PUBLIC_WA_CLEANUP_ENABLED": "false"
   },
   "previews": {
     "kv_namespaces": [
@@ -38,7 +45,8 @@
       "MASTER_CHATBOT_ORIGIN": "https://chatbot.sinotradelink.com",
       "PUBLIC_WA_TRACKING_ENABLED": "false",
       "PUBLIC_WA_REFERENCE_ENABLED": "false",
-      "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true"
+      "PUBLIC_WA_TRACKING_REQUIRE_CONSENT": "true",
+      "PUBLIC_WA_CLEANUP_ENABLED": "false"
     }
   }
 }

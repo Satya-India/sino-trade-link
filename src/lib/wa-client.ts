@@ -21,6 +21,7 @@ export interface WhatsAppClickPayload {
   country_corridor: string;
   traffic_source: string;
   consent_granted: boolean;
+  consent_withdrawn?: boolean;
 }
 
 const REFERENCE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -78,12 +79,34 @@ export function extractExternalTrafficSource(referrer: string | null | undefined
   }
 }
 
+export function isWhatsAppTrackingWithdrawn(
+  envOpts?: { doc?: Document; win?: Window; nav?: Navigator }
+): boolean {
+  const nav = envOpts?.nav ?? (typeof navigator !== 'undefined' ? navigator : undefined);
+  if (nav && ((nav as any).globalPrivacyControl === true || (nav as any).doNotTrack === '1')) {
+    return true;
+  }
+  const win = envOpts?.win ?? (typeof window !== 'undefined' ? window : undefined);
+  const doc = envOpts?.doc ?? (typeof document !== 'undefined' ? document : undefined);
+  if (win && (win as any).__STL_WA_CONSENT_GRANTED === false) {
+    return true;
+  }
+  if (doc?.documentElement?.getAttribute('data-stl-wa-consent') === 'denied') {
+    return true;
+  }
+  try {
+    if (win?.localStorage?.getItem('stl_wa_consent') === 'denied') {
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
 export function hasWhatsAppTrackingConsent(
   config: WhatsAppClientConfig,
   envOpts?: { doc?: Document; win?: Window; nav?: Navigator }
 ): boolean {
-  const nav = envOpts?.nav ?? (typeof navigator !== 'undefined' ? navigator : undefined);
-  if (nav && (nav as any).globalPrivacyControl === true) {
+  if (isWhatsAppTrackingWithdrawn(envOpts)) {
     return false;
   }
   if (!config.consentRequired) {
@@ -153,23 +176,16 @@ export function buildClickPayload(params: {
   ctaSource?: string;
   config: WhatsAppClientConfig;
   pathname: string;
-  search?: string;
   referrer?: string;
   host?: string;
   consentGranted: boolean;
+  consentWithdrawn?: boolean;
   eventId?: string;
   referenceId?: string;
 }): WhatsAppClickPayload {
   const el = params.element ?? null;
   const rawLocale = el?.getAttribute('data-wa-locale') || params.config.locale || 'en';
   const locale = VALID_LOCALES.has(rawLocale) ? rawLocale : 'en';
-
-  let urlKeyword = '';
-  try {
-    if (params.search) {
-      urlKeyword = new URLSearchParams(params.search).get('q') || '';
-    }
-  } catch {}
 
   return {
     event_id: params.eventId || generateClientEventId(),
@@ -178,13 +194,14 @@ export function buildClickPayload(params: {
     cta_source: params.ctaSource || inferCtaSource(el, params.pathname || '/'),
     locale,
     search_keyword: sanitizeClientKeyword(
-      el?.getAttribute('data-wa-keyword') || params.config.searchKeyword || urlKeyword
+      el?.getAttribute('data-wa-keyword') || params.config.searchKeyword || ''
     ),
     supplier_id: (el?.getAttribute('data-wa-supplier-id') || params.config.supplierId || '').trim().slice(0, 32),
     product_category: (el?.getAttribute('data-wa-category') || params.config.productCategory || '').trim().slice(0, 80),
     country_corridor: (el?.getAttribute('data-wa-corridor') || params.config.countryCorridor || '').trim().slice(0, 64),
     traffic_source: extractExternalTrafficSource(params.referrer, params.host || ''),
     consent_granted: params.consentGranted,
+    ...(params.consentWithdrawn ? { consent_withdrawn: true } : {}),
   };
 }
 
@@ -273,10 +290,10 @@ export function handleWhatsAppNavigationEvent(
     element: anchor,
     config,
     pathname: win?.location?.pathname || '/',
-    search: win?.location?.search || '',
     referrer: doc?.referrer || '',
     host: win?.location?.host || '',
     consentGranted,
+    consentWithdrawn: isWhatsAppTrackingWithdrawn(envOpts),
     eventId,
     referenceId,
   });
@@ -285,9 +302,29 @@ export function handleWhatsAppNavigationEvent(
   return { tracked: true, referenceId, updatedUrl };
 }
 
+export function setWhatsAppTrackingConsent(granted: boolean | null): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  try {
+    if (granted === true) {
+      (window as any).__STL_WA_CONSENT_GRANTED = true;
+      document.documentElement?.setAttribute('data-stl-wa-consent', 'granted');
+      window.localStorage?.setItem('stl_wa_consent', 'granted');
+    } else if (granted === false) {
+      (window as any).__STL_WA_CONSENT_GRANTED = false;
+      document.documentElement?.setAttribute('data-stl-wa-consent', 'denied');
+      window.localStorage?.setItem('stl_wa_consent', 'denied');
+    } else {
+      delete (window as any).__STL_WA_CONSENT_GRANTED;
+      document.documentElement?.removeAttribute('data-stl-wa-consent');
+      window.localStorage?.removeItem('stl_wa_consent');
+    }
+  } catch {}
+}
+
 export function initWhatsAppClickTracking(config: WhatsAppClientConfig): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
+  (window as any).__stlSetWhatsAppTrackingConsent = setWhatsAppTrackingConsent;
   (window as any).__stlTrackWhatsAppAction = (opts: { ctaSource: string; url: string; element?: Element | null }) => {
     try {
       if (!config.enabled) return { tracked: false, referenceId: null, updatedUrl: opts.url };
@@ -305,10 +342,10 @@ export function initWhatsAppClickTracking(config: WhatsAppClientConfig): void {
         ctaSource: opts.ctaSource,
         config,
         pathname: window.location.pathname,
-        search: window.location.search,
         referrer: document.referrer,
         host: window.location.host,
         consentGranted,
+        consentWithdrawn: isWhatsAppTrackingWithdrawn(),
         eventId,
         referenceId,
       });
