@@ -62,12 +62,8 @@ async function resolveSignedSessionCookie(secret: string, cookieHeader: string):
 
 export const POST: APIRoute = async ({ request }) => {
   const env = (cfEnv || {}) as Record<string, any>;
-  let kvEmergencyDisabled = false;
-  if (env.CHATBOT_ENABLED === 'true' && env.SESSION?.get) {
-    try {
-      kvEmergencyDisabled = (await env.SESSION.get('chatbot_emergency_disabled')) === '1';
-    } catch {}
-  }
+  const { isChatbotEmergencyDisabled } = await import('../../lib/chatbot-config');
+  const kvEmergencyDisabled = env.CHATBOT_ENABLED === 'true' ? await isChatbotEmergencyDisabled(env) : false;
   if (env.CHATBOT_ENABLED !== 'true' || kvEmergencyDisabled) {
     return new Response(JSON.stringify({ error: 'Sino Trade Link assistant is not enabled on this site yet' }), {
       status: 503,

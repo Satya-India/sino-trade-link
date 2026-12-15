@@ -1,5 +1,6 @@
 ---
 import { env as cfEnv } from 'cloudflare:workers';
+import { isChatbotEmergencyDisabled } from '../lib/chatbot-config';
 
 interface Props {
   locale?: string;
@@ -8,12 +9,7 @@ interface Props {
 const { locale = 'en' } = Astro.props;
 const env = ((cfEnv || {}) as Record<string, any>);
 const envEnabled = env.CHATBOT_ENABLED === 'true';
-let kvEmergencyDisabled = false;
-if (envEnabled && env.SESSION?.get) {
-  try {
-    kvEmergencyDisabled = (await env.SESSION.get('chatbot_emergency_disabled')) === '1';
-  } catch {}
-}
+const kvEmergencyDisabled = envEnabled ? await isChatbotEmergencyDisabled(env) : false;
 const chatbotEnabled = envEnabled && !kvEmergencyDisabled;
 const pathname = Astro.url.pathname;
 const isExcluded = pathname.startsWith('/app') || pathname.includes('/admin');

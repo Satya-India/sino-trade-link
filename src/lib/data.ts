@@ -49,6 +49,44 @@ let cachedFeatured: Supplier[] | null = null;
 let lastFeaturedTime = 0;
 const FEATURED_CACHE_TTL = 3600 * 1000 * 24; // 24 hours
 
+const SUPPLIER_PAGE_CACHE_TTL_MS = 10 * 60 * 1000;
+const SUPPLIER_PAGE_CACHE_MAX = 250;
+const SUPPLIER_COUNT_CACHE_TTL_MS = 30 * 60 * 1000;
+const SUPPLIER_COUNT_CACHE_MAX = 500;
+const FLOOR_STATS_CACHE_TTL_MS = 30 * 60 * 1000;
+
+type PaginatedSuppliersResult = {
+  suppliers: Supplier[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
+
+const supplierPageCache = new Map<string, { value: PaginatedSuppliersResult; expiresAt: number }>();
+const supplierCountCache = new Map<string, { total: number; expiresAt: number }>();
+let cachedFloorStats: Record<string, Record<number, number>> | null = null;
+let lastFloorStatsTime = 0;
+
+function setBoundedCache<T>(cache: Map<string, T>, key: string, value: T, maxEntries: number): void {
+  if (cache.has(key)) {
+    cache.delete(key);
+  } else if (cache.size >= maxEntries) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(key, value);
+}
+
+export function clearSupplierQueryCache(): void {
+  supplierPageCache.clear();
+  supplierCountCache.clear();
+  cachedFloorStats = null;
+  lastFloorStatsTime = 0;
+}
+
 export async function getD1Database(): Promise<any> {
   if (d1Instance) return d1Instance;
   try {
@@ -254,6 +292,7 @@ export async function getSuppliersPaginated(options: {
   page?: number;
   pageSize?: number;
   db?: any;
+  bypassCache?: boolean;
 }): Promise<{
   suppliers: Supplier[];
   total: number;
@@ -264,6 +303,22 @@ export async function getSuppliersPaginated(options: {
   const page = Math.max(1, options.page || 1);
   const pageSize = Math.min(100, Math.max(1, options.pageSize || 24));
   const offset = (page - 1) * pageSize;
+  const normalizedQuery = (options.query || '').trim().toLowerCase();
+  const pageCacheKey = `${options.district || ''}::${options.isFactory ? '1' : '0'}::${normalizedQuery}::${page}::${pageSize}`;
+  const now = Date.now();
+
+  if (!options.bypassCache) {
+    const cachedPage = supplierPageCache.get(pageCacheKey);
+    if (cachedPage && cachedPage.expiresAt > now) {
+      // Refresh LRU position on hit.
+      supplierPageCache.delete(pageCacheKey);
+      supplierPageCache.set(pageCacheKey, cachedPage);
+      return cachedPage.value;
+    }
+    if (cachedPage) {
+      supplierPageCache.delete(pageCacheKey);
+    }
+  }
 
   const activeDb = options.db || (await getD1Database());
   if (activeDb) {
@@ -298,20 +353,55 @@ export async function getSuppliersPaginated(options: {
 
       const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
-      const countQuery = `SELECT COUNT(*) as count FROM suppliers ${whereClause}`;
-      const countRow = await activeDb.prepare(countQuery).bind(...params).first();
-      const total = Number(countRow?.count || 0);
-
+      // Execute paginated row fetch first so under-full pages skip COUNT(*) completely.
       const dataQuery = `SELECT * FROM suppliers ${whereClause} ORDER BY shop_id ASC LIMIT ? OFFSET ?`;
       const { results } = await activeDb.prepare(dataQuery).bind(...params, pageSize, offset).all();
+      const suppliers = ((results || []) as Supplier[]).map(enrichSupplierCategory);
 
-      return {
-        suppliers: ((results || []) as Supplier[]).map(enrichSupplierCategory),
+      let total: number;
+      if (suppliers.length < pageSize && (offset === 0 || suppliers.length > 0)) {
+        total = offset + suppliers.length;
+      } else {
+        const countCacheKey = `${whereClause}::${JSON.stringify(params)}`;
+        const cachedCount = !options.bypassCache ? supplierCountCache.get(countCacheKey) : undefined;
+        if (cachedCount && cachedCount.expiresAt > now) {
+          supplierCountCache.delete(countCacheKey);
+          supplierCountCache.set(countCacheKey, cachedCount);
+          total = cachedCount.total;
+        } else {
+          if (cachedCount) {
+            supplierCountCache.delete(countCacheKey);
+          }
+          const countQuery = `SELECT COUNT(*) as count FROM suppliers ${whereClause}`;
+          const countRow = await activeDb.prepare(countQuery).bind(...params).first();
+          total = Number(countRow?.count || 0);
+          if (!options.bypassCache) {
+            setBoundedCache(
+              supplierCountCache,
+              countCacheKey,
+              { total, expiresAt: now + SUPPLIER_COUNT_CACHE_TTL_MS },
+              SUPPLIER_COUNT_CACHE_MAX,
+            );
+          }
+        }
+      }
+
+      const result: PaginatedSuppliersResult = {
+        suppliers,
         total,
         page,
         pageSize,
         totalPages: Math.ceil(total / pageSize) || 1
       };
+      if (!options.bypassCache) {
+        setBoundedCache(
+          supplierPageCache,
+          pageCacheKey,
+          { value: result, expiresAt: now + SUPPLIER_PAGE_CACHE_TTL_MS },
+          SUPPLIER_PAGE_CACHE_MAX,
+        );
+      }
+      return result;
     } catch (err) {
       console.error('[D1 Error] getSuppliersPaginated failed:', err);
     }
@@ -360,6 +450,11 @@ export async function getSuppliersPaginated(options: {
  * Floor-by-floor statistics query across all wholesale markets
  */
 export async function getFloorStats(db?: any): Promise<Record<string, Record<number, number>>> {
+  const now = Date.now();
+  if (cachedFloorStats && now - lastFloorStatsTime < FLOOR_STATS_CACHE_TTL_MS) {
+    return cachedFloorStats;
+  }
+
   const stats: Record<string, Record<number, number>> = {
     'district-1': {},
     'district-2': {},
@@ -383,6 +478,8 @@ export async function getFloorStats(db?: any): Promise<Record<string, Record<num
           }
         }
       }
+      cachedFloorStats = stats;
+      lastFloorStatsTime = now;
       return stats;
     } catch (err) {
       console.error('[D1 Error] getFloorStats failed:', err);

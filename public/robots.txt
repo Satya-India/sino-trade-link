@@ -217,6 +217,22 @@ Disallow: /api/
 Disallow: /*?*
 Allow: /
 
+# Blocked Commercial SEO & Unwanted Scrapers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: ElevenlabsCrawler
+Disallow: /
+
 # XML Sitemaps
 Sitemap: https://sinotradelink.com/sitemap.xml
 Sitemap: https://sinotradelink.com/sitemaps/pages.xml
