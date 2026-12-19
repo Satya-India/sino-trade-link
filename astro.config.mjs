@@ -5,12 +5,47 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 
 /**
+ * Guard against shallow CI clones (`--depth=1`) where `git log -1` would
+ * falsely report HEAD commit time for every unchanged file in the repo.
+ */
+function ensureFullGitHistory() {
+  try {
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (shallow === 'true') {
+      try {
+        execFileSync('git', ['fetch', '--unshallow', '--quiet'], {
+          stdio: ['ignore', 'ignore', 'ignore'],
+        });
+      } catch {
+        return false;
+      }
+      return (
+        execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }).trim() === 'false'
+      );
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const HAS_FULL_GIT_HISTORY = ensureFullGitHistory();
+
+/**
  * Resolve real last-commit UTC ISO timestamp across source files at build time.
- * Never fabricates dates or falls back to build/request time.
+ * Returns undefined on shallow clones or missing history so committed baseline
+ * timestamps in src/lib/sitemap-lastmod.ts are preserved without churn.
  * @param {string[]} relPaths
  * @returns {string | undefined}
  */
 function gitLastmod(relPaths) {
+  if (!HAS_FULL_GIT_HISTORY) return undefined;
   const existing = relPaths.filter((p) => existsSync(p));
   if (existing.length === 0) return undefined;
   try {
