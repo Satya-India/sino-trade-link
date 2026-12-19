@@ -316,7 +316,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   // 7. Check Cloudflare Edge Cache API (caches.default) using deploy-versioned URL string key
-  const EDGE_CACHE_VERSION = '20261215-cost-opt-v1';
+  const EDGE_CACHE_VERSION = '20261219-sitemap-lastmod-v1';
   const cache = typeof globalThis !== 'undefined' && 'caches' in globalThis ? (globalThis as any).caches?.default : null;
   const cacheKey = `${url.origin}${url.pathname}${url.search ? `${url.search}&` : '?'}__cf_ver=${EDGE_CACHE_VERSION}`;
 
