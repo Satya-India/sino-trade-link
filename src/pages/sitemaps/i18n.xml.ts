@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { COUNTRIES } from '../../lib/countries';
 import { NON_DEFAULT_LOCALES } from '../../lib/i18n';
+import { SITEMAP_LASTMOD, renderLastmodLine } from '../../lib/sitemap-lastmod';
 
 export const GET: APIRoute = async () => {
-  const urls: { loc: string; priority: string; changefreq: string }[] = [];
+  const urls: { loc: string; priority: string; changefreq: string; lastmod?: string }[] = [];
 
   for (const loc of NON_DEFAULT_LOCALES) {
     // 3 Core Localized Pages per language (7 × 3 = 21 URLs)
@@ -12,16 +13,19 @@ export const GET: APIRoute = async () => {
         loc: `https://sinotradelink.com/${loc}`,
         priority: '0.95',
         changefreq: 'daily',
+        lastmod: SITEMAP_LASTMOD.localeHome,
       },
       {
         loc: `https://sinotradelink.com/${loc}/directory`,
         priority: '0.90',
         changefreq: 'daily',
+        lastmod: SITEMAP_LASTMOD.localeDirectory,
       },
       {
         loc: `https://sinotradelink.com/${loc}/countries`,
         priority: '0.90',
         changefreq: 'weekly',
+        lastmod: SITEMAP_LASTMOD.localeCountries,
       }
     );
 
@@ -31,6 +35,7 @@ export const GET: APIRoute = async () => {
         loc: `https://sinotradelink.com/${loc}/country/${c.slug}`,
         priority: '0.85',
         changefreq: 'weekly',
+        lastmod: SITEMAP_LASTMOD.localeCountry,
       });
     }
   }
@@ -38,7 +43,7 @@ export const GET: APIRoute = async () => {
   const xmlEntries = urls
     .map(
       (u) => `  <url>
-    <loc>${u.loc}</loc>
+    <loc>${u.loc}</loc>${renderLastmodLine(u.lastmod)}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

@@ -1,13 +1,15 @@
 import type { APIRoute } from 'astro';
 import { COUNTRIES } from '../../lib/countries';
 import { CATEGORY_HUBS } from '../../lib/categories';
+import { SITEMAP_LASTMOD, renderLastmodLine } from '../../lib/sitemap-lastmod';
 
 export const GET: APIRoute = async () => {
-  const urls: { loc: string; priority: string; changefreq: string }[] = [
+  const urls: { loc: string; priority: string; changefreq: string; lastmod?: string }[] = [
     {
       loc: 'https://sinotradelink.com/countries',
       priority: '0.9',
       changefreq: 'weekly',
+      lastmod: SITEMAP_LASTMOD.countries,
     },
   ];
 
@@ -17,6 +19,7 @@ export const GET: APIRoute = async () => {
       loc: `https://sinotradelink.com/country/${c.slug}`,
       priority: '0.85',
       changefreq: 'weekly',
+      lastmod: SITEMAP_LASTMOD.country,
     });
   }
 
@@ -27,6 +30,7 @@ export const GET: APIRoute = async () => {
         loc: `https://sinotradelink.com/country/${c.slug}-${cat.slug}`,
         priority: '0.75',
         changefreq: 'weekly',
+        lastmod: SITEMAP_LASTMOD.country,
       });
     }
   }
@@ -34,7 +38,7 @@ export const GET: APIRoute = async () => {
   const xmlEntries = urls
     .map(
       (u) => `  <url>
-    <loc>${u.loc}</loc>
+    <loc>${u.loc}</loc>${renderLastmodLine(u.lastmod)}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

@@ -1,5 +1,7 @@
 /// <reference types="astro/client" />
 
+declare const __SITEMAP_LASTMOD__: Record<string, string | undefined> | undefined;
+
 type D1Database = any;
 
 type ENV = {
